@@ -13,13 +13,11 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.cluster.loadbalance;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.rpc.Referer;
 import com.weibo.api.motan.rpc.Request;
-
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -34,12 +32,11 @@ public class RandomLoadBalance<T> extends AbstractLoadBalance<T> {
 
     @Override
     protected Referer<T> doSelect(Request request) {
-        return selectFromRandomStart(getReferers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doSelectToHolder(Request request, List<Referer<T>> refersHolder) {
-        List<Referer<T>> referers = getReferers();
-        addToSelectHolderFromStart(referers, refersHolder, ThreadLocalRandom.current().nextInt(referers.size()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,29 +13,21 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.service;
 
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
-
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 @Component
-public class UnauthorizedEntryPoint implements AuthenticationEntryPoint
-{
+public class UnauthorizedEntryPoint implements AuthenticationEntryPoint {
 
-	@Override
-	public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException)
-			throws IOException, ServletException
-	{
-		response.sendError(
-				HttpServletResponse.SC_UNAUTHORIZED,
-				"Unauthorized: Authentication token was either missing or invalid.");
-	}
-
+    @Override
+    public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

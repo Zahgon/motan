@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty;
 
 import com.weibo.api.motan.codec.Codec;
@@ -31,7 +30,6 @@ import org.jboss.netty.buffer.ChannelBuffers;
 import org.jboss.netty.channel.Channel;
 import org.jboss.netty.channel.ChannelHandlerContext;
 import org.jboss.netty.handler.codec.oneone.OneToOneEncoder;
-
 import java.io.IOException;
 
 /**
@@ -40,7 +38,9 @@ import java.io.IOException;
  */
 @SuppressWarnings("all")
 public class NettyEncoder extends OneToOneEncoder {
+
     private Codec codec;
+
     private com.weibo.api.motan.transport.Channel client;
 
     public NettyEncoder(Codec codec, com.weibo.api.motan.transport.Channel client) {
@@ -50,28 +50,8 @@ public class NettyEncoder extends OneToOneEncoder {
 
     @Override
     protected Object encode(ChannelHandlerContext ctx, Channel nettyChannel, Object message) throws Exception {
-        byte[] data = encodeMessage(message);
-        ChannelBuffer channelBuffer;
-        short type = ByteUtil.bytes2short(data, 0);
-        if (type == DefaultRpcCodec.MAGIC) {
-            channelBuffer = encodeV1(message, data);
-        } else if (type == MotanV2Header.MAGIC) {
-            channelBuffer = encodeV2(data);
-        } else {
-            throw new MotanFrameworkException("can not encode message, unknown magic:" + type);
-        }
-        if (message instanceof Request) {
-            Request request = (Request) message;
-            MotanFrameworkUtil.logEvent(request, MotanConstants.TRACE_CENCODE);
-            request.setAttachment(MotanConstants.CONTENT_LENGTH, String.valueOf(channelBuffer.readableBytes()));
-        } else if (message instanceof Response) {
-            Response response = (Response) message;
-            MotanFrameworkUtil.logEvent(response, MotanConstants.TRACE_SENCODE);
-            response.setAttachment(MotanConstants.CONTENT_LENGTH, String.valueOf(channelBuffer.readableBytes()));
-        }
-        return channelBuffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private ChannelBuffer encodeV2(byte[] data) throws Exception {
         return ChannelBuffers.wrappedBuffer(data);

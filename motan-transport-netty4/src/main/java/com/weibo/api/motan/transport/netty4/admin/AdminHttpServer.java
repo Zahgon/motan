@@ -12,7 +12,6 @@ import com.weibo.api.motan.transport.netty4.http.Netty4HttpServer;
 import com.weibo.api.motan.transport.netty4.http.NettyHttpUtil;
 import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
-
 import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -22,6 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @date 2023/11/3.
  */
 public class AdminHttpServer extends AbstractAdminServer {
+
     private final Netty4HttpServer httpServer;
 
     public AdminHttpServer(URL url, AdminHandler adminHandler) {
@@ -41,18 +41,15 @@ public class AdminHttpServer extends AbstractAdminServer {
     private Request convertRequest(FullHttpRequest httpRequest) throws IOException {
         DefaultRequest request = new DefaultRequest();
         Map<String, String> params = new ConcurrentHashMap<>();
-
         // add headers to attachments
         for (Map.Entry<String, String> entry : httpRequest.headers()) {
             request.setAttachment(entry.getKey(), entry.getValue());
         }
-
         // add method and query params
         request.setMethodName(NettyHttpUtil.addQueryParams(httpRequest.uri(), params));
-
         // add post params
         NettyHttpUtil.addPostParams(httpRequest, params);
-        request.setArguments(new Object[]{params});
+        request.setArguments(new Object[] { params });
         return request;
     }
 
@@ -71,11 +68,11 @@ public class AdminHttpServer extends AbstractAdminServer {
 
     @Override
     public boolean open() {
-        return httpServer.open();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        httpServer.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

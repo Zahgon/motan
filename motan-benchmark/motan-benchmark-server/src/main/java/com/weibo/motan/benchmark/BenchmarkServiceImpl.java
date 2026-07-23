@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.benchmark;
 
 import java.util.List;
@@ -23,20 +22,21 @@ public class BenchmarkServiceImpl implements BenchmarkService {
 
     @Override
     public Object echoService(Object request) {
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void emptyService() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<Long, Integer> getUserTypes(List<Long> uids) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long[] getLastStatusIds(long[] uids) {
-        return new long[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@ package com.weibo.api.motan.transport.async;
 import com.squareup.javapoet.*;
 import com.weibo.api.motan.common.MotanConstants;
 import com.weibo.api.motan.rpc.ResponseFuture;
-
 import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.ProcessingEnvironment;
 import javax.annotation.processing.RoundEnvironment;
@@ -38,71 +37,46 @@ import java.util.Set;
  * @date Feb 24, 2017
  */
 public class MotanAsyncProcessor extends AbstractProcessor {
+
     protected static String ASYNC = MotanConstants.ASYNC_SUFFIX;
 
     public synchronized void init(ProcessingEnvironment processingEnv) {
-        super.init(processingEnv);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SourceVersion getSupportedSourceVersion() {
-        return SourceVersion.latestSupported();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> getSupportedAnnotationTypes() {
-        HashSet<String> types = new HashSet<>();
-        types.add(MotanAsync.class.getName());
-        return types;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
-        if (!roundEnv.processingOver()) {
-            for (Element elem : roundEnv.getElementsAnnotatedWith(MotanAsync.class)) {
-                processingEnv.getMessager().printMessage(Diagnostic.Kind.NOTE, "MotanAsyncProcessor will process " + elem);
-                try {
-                    writeAsyncClass(elem);
-                    processingEnv.getMessager().printMessage(Diagnostic.Kind.NOTE, "MotanAsyncProcessor done for " + elem);
-                } catch (Exception e) {
-                    processingEnv.getMessager().printMessage(Diagnostic.Kind.WARNING,
-                            "MotanAsyncProcessor process " + elem + " fail. exception:" + e.getMessage());
-                    e.printStackTrace();
-                }
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void writeAsyncClass(Element elem) throws Exception {
-
         if (elem.getKind().isInterface()) {
             TypeElement interfaceClazz = (TypeElement) elem;
             String className = interfaceClazz.getSimpleName().toString();
-            TypeSpec.Builder classBuilder =
-                    TypeSpec.interfaceBuilder(className + ASYNC).addModifiers(Modifier.PUBLIC)
-                            .addSuperinterface(TypeName.get(elem.asType()));
-
+            TypeSpec.Builder classBuilder = TypeSpec.interfaceBuilder(className + ASYNC).addModifiers(Modifier.PUBLIC).addSuperinterface(TypeName.get(elem.asType()));
             // add class generic type
             classBuilder.addTypeVariables(getTypeNames(interfaceClazz.getTypeParameters()));
-
             // add direct method
             addMethods(interfaceClazz, classBuilder);
-
             // add method form superinterface
             addSuperInterfaceMethods(interfaceClazz.getInterfaces(), classBuilder);
-
             // write class
-            JavaFile javaFile =
-                    JavaFile.builder(processingEnv.getElementUtils().getPackageOf(interfaceClazz).getQualifiedName().toString(),
-                            classBuilder.build()).build();
-
+            JavaFile javaFile = JavaFile.builder(processingEnv.getElementUtils().getPackageOf(interfaceClazz).getQualifiedName().toString(), classBuilder.build()).build();
             // use StandardLocation.SOURCE_OUTPUT  e.g.:target/generated-sources/annotations/
             // you can set configuration <generatedSourcesDirectory> in maven-compiler-plugin to change it
             javaFile.writeTo(processingEnv.getFiler());
         } else {
-            processingEnv.getMessager().printMessage(Diagnostic.Kind.NOTE,
-                    "MotanAsyncProcessor not process, because " + elem + " not a interface.");
+            processingEnv.getMessager().printMessage(Diagnostic.Kind.NOTE, "MotanAsyncProcessor not process, because " + elem + " not a interface.");
         }
     }
 
@@ -112,15 +86,11 @@ public class MotanAsyncProcessor extends AbstractProcessor {
             for (Element e : elements) {
                 if (ElementKind.METHOD.equals(e.getKind())) {
                     ExecutableElement method = (ExecutableElement) e;
-                    MethodSpec.Builder methodBuilder =
-                            MethodSpec.methodBuilder(method.getSimpleName().toString() + ASYNC)
-                                    .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT).returns(ResponseFuture.class)
-                                    .addTypeVariables(getTypeNames(method.getTypeParameters()));
+                    MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(method.getSimpleName().toString() + ASYNC).addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT).returns(ResponseFuture.class).addTypeVariables(getTypeNames(method.getTypeParameters()));
                     // add method params
                     List<? extends VariableElement> vars = method.getParameters();
                     for (VariableElement var : vars) {
-                        methodBuilder.addParameter(ParameterSpec.builder(TypeName.get(var.asType()), var.getSimpleName().toString())
-                                .build());
+                        methodBuilder.addParameter(ParameterSpec.builder(TypeName.get(var.asType()), var.getSimpleName().toString()).build());
                     }
                     classBuilder.addMethod(methodBuilder.build());
                 }
@@ -148,12 +118,10 @@ public class MotanAsyncProcessor extends AbstractProcessor {
                         addSuperInterfaceMethods(de.getInterfaces(), classBuilder);
                     }
                 } catch (Exception e) {
-                    processingEnv.getMessager().printMessage(Diagnostic.Kind.WARNING,
-                            "MotanAsyncProcessor process superinterface " + tm.toString() + " fail. exception:" + e.getMessage());
+                    processingEnv.getMessager().printMessage(Diagnostic.Kind.WARNING, "MotanAsyncProcessor process superinterface " + tm.toString() + " fail. exception:" + e.getMessage());
                     e.printStackTrace();
                 }
             }
         }
     }
-
 }

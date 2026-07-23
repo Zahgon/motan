@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.motan.demo.server;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -29,9 +28,6 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public class Motan2ServerWithMesh {
 
     public static void main(String[] args) throws InterruptedException {
-        //需要先部署mesh agent。可以参考https://github.com/weibocom/motan-go。agent配置中需要有匹配的注册中心配置
-        ApplicationContext applicationContext = new ClassPathXmlApplicationContext(new String[]{"classpath*:motan2_demo_server_mesh.xml"});
-        MotanSwitcherUtil.setSwitcherValue(MotanConstants.REGISTRY_HEARTBEAT_SWITCHER, true);
-        System.out.println("server start...");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,35 +16,33 @@
 package com.weibo.api.motan.protocol.restful.support.servlet;
 
 import org.jboss.resteasy.spi.ResteasyDeployment;
-
 import com.weibo.api.motan.exception.MotanFrameworkException;
 import com.weibo.api.motan.protocol.restful.RestServer;
 
 public class ServletRestServer implements RestServer {
+
     private static ResteasyDeployment deployment;
 
     public static void setResteasyDeployment(ResteasyDeployment deployment) {
-        ServletRestServer.deployment = deployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkEnv() {
-        if (deployment == null) {
-            throw new MotanFrameworkException("please config <listener-class>"
-                    + RestfulServletContainerListener.class.getName() + "</listener-class> in your web.xml file");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResteasyDeployment getDeployment() {
-        return deployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

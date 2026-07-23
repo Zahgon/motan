@@ -21,7 +21,6 @@ import io.grpc.ClientCall;
 import io.grpc.stub.StreamObserver;
 
 /**
- * 
  * @Description GrpcResponseFuture
  * @author zhanglei
  * @date Oct 13, 2016
@@ -29,6 +28,7 @@ import io.grpc.stub.StreamObserver;
  * @param <RespT>
  */
 public class GrpcResponseFuture<RespT> extends DefaultResponseFuture implements StreamObserver<RespT> {
+
     private final ClientCall<?, RespT> call;
 
     public GrpcResponseFuture(Request requestObj, int timeout, URL serverUrl, ClientCall<?, RespT> call) {
@@ -38,8 +38,7 @@ public class GrpcResponseFuture<RespT> extends DefaultResponseFuture implements 
 
     @Override
     public boolean cancel() {
-        call.cancel("GrpcResponseFuture was cancelled", null);
-        return super.cancel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private long calculateProcessTime() {
@@ -48,24 +47,16 @@ public class GrpcResponseFuture<RespT> extends DefaultResponseFuture implements 
 
     @Override
     public void onNext(Object value) {
-        this.result = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable t) {
-        if (t instanceof Exception) {
-            this.exception = (Exception) t;
-        } else {
-            this.exception = new MotanServiceException("grpc response future has fatal error.", t);
-        }
-        done();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        this.processTime = calculateProcessTime();
-        done();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

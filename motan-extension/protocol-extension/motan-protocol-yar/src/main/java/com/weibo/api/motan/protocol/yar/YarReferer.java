@@ -27,21 +27,16 @@ public class YarReferer<T> extends AbstractReferer<T> {
 
     @Override
     public void destroy() {
-        // TODO Auto-generated method stub
-        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Response doCall(Request request) {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean doInit() {
-        // TODO Auto-generated method stub
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-   
 }

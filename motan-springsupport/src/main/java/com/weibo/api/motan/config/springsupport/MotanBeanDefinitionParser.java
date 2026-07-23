@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config.springsupport;
 
 import com.weibo.api.motan.config.*;
@@ -31,7 +30,6 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.HashSet;
@@ -43,7 +41,6 @@ import java.util.Set;
  * @author fishermen
  * @version V1.0 created at: 2013-7-22
  */
-
 public class MotanBeanDefinitionParser implements BeanDefinitionParser {
 
     private final Class<?> beanClass;
@@ -57,22 +54,15 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
 
     @Override
     public BeanDefinition parse(Element element, ParserContext parserContext) {
-        try {
-            return parse(element, parserContext, beanClass, required);
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private static BeanDefinition parse(Element element, ParserContext parserContext, Class<?> beanClass, boolean required)
-            throws ClassNotFoundException {
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    private static BeanDefinition parse(Element element, ParserContext parserContext, Class<?> beanClass, boolean required) throws ClassNotFoundException {
         RootBeanDefinition bd = new RootBeanDefinition();
         bd.setBeanClass(beanClass);
         // 不允许lazy init
         bd.setLazyInit(false);
-
         // 如果没有id则按照规则生成一个id,注册id到context中
         String id = element.getAttribute("id");
         if ((id == null || id.length() == 0) && required) {
@@ -98,16 +88,12 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
         bd.getPropertyValues().addPropertyValue("id", id);
         if (ProtocolConfig.class.equals(beanClass)) {
             MotanNamespaceHandler.protocolDefineNames.add(id);
-
         } else if (RegistryConfig.class.equals(beanClass)) {
             MotanNamespaceHandler.registryDefineNames.add(id);
-
         } else if (BasicServiceInterfaceConfig.class.equals(beanClass)) {
             MotanNamespaceHandler.basicServiceConfigDefineNames.add(id);
-
         } else if (BasicRefererInterfaceConfig.class.equals(beanClass)) {
             MotanNamespaceHandler.basicRefererConfigDefineNames.add(id);
-
         } else if (ServiceConfigBean.class.equals(beanClass)) {
             String className = element.getAttribute("class");
             if (className != null && className.length() > 0) {
@@ -118,15 +104,13 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
                 bd.getPropertyValues().addPropertyValue("ref", new BeanDefinitionHolder(classDefinition, id + "Impl"));
             }
         }
-
         Set<String> props = new HashSet<>();
         ManagedMap parameters = null;
         // 把配置文件中的可以set的属性放到bd中
         for (Method setter : beanClass.getMethods()) {
             String name = setter.getName();
             // 必须是setXXX
-            if (name.length() <= 3 || !name.startsWith("set") || !Modifier.isPublic(setter.getModifiers())
-                    || setter.getParameterTypes().length != 1) {
+            if (name.length() <= 3 || !name.startsWith("set") || !Modifier.isPublic(setter.getModifiers()) || setter.getParameterTypes().length != 1) {
                 continue;
             }
             String property = (name.substring(3, 4).toLowerCase() + name.substring(4)).replace("_", "-");
@@ -151,8 +135,7 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
                 if (parserContext.getRegistry().containsBeanDefinition(value)) {
                     BeanDefinition refBean = parserContext.getRegistry().getBeanDefinition(value);
                     if (!refBean.isSingleton()) {
-                        throw new IllegalStateException("The exported service ref " + value + " must be singleton! Please set the " + value
-                                + " bean scope to singleton, eg: <bean id=\"" + value + "\" scope=\"singleton\" ...>");
+                        throw new IllegalStateException("The exported service ref " + value + " must be singleton! Please set the " + value + " bean scope to singleton, eg: <bean id=\"" + value + "\" scope=\"singleton\" ...>");
                     }
                 }
                 reference = new RuntimeBeanReference(value);
@@ -164,10 +147,8 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
                 }
             } else if ("registry".equals(property)) {
                 parseMultiRef("registries", value, bd, parserContext);
-            } else if ("basicService".equals(property) || "basicReferer".equals(property)
-                    || "extConfig".equals(property) || "proxyRegistry".equals(property)) {
+            } else if ("basicService".equals(property) || "basicReferer".equals(property) || "extConfig".equals(property) || "proxyRegistry".equals(property)) {
                 reference = new RuntimeBeanReference(value);
-
             } else if ("meshClient".equals(property)) {
                 bd.getPropertyValues().addPropertyValue("meshClientString", new TypedStringValue(value));
                 if (!"default".equals(value) && !"none".equals(value)) {
@@ -176,7 +157,6 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
             } else {
                 reference = new TypedStringValue(value);
             }
-
             if (reference != null) {
                 bd.getPropertyValues().addPropertyValue(property, reference);
             }
@@ -201,7 +181,7 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
         return bd;
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     private static void parseMultiRef(String property, String value, RootBeanDefinition beanDefinition, ParserContext parserContext) {
         String[] values = value.split("\\s*[,]+\\s*");
         ManagedList list = null;
@@ -231,9 +211,7 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
                             } else if (ref != null && ref.length() > 0) {
                                 beanDefinition.getPropertyValues().addPropertyValue(name, new RuntimeBeanReference(ref));
                             } else {
-                                throw new UnsupportedOperationException("Unsupported <property name=\"" + name
-                                        + "\"> sub tag, Only supported <property name=\"" + name + "\" ref=\"...\" /> or <property name=\""
-                                        + name + "\" value=\"...\" />");
+                                throw new UnsupportedOperationException("Unsupported <property name=\"" + name + "\"> sub tag, Only supported <property name=\"" + name + "\" ref=\"...\" /> or <property name=\"" + name + "\" value=\"...\" />");
                             }
                         }
                     }
@@ -242,9 +220,8 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static void parseMethods(String id, NodeList nodeList, RootBeanDefinition beanDefinition, ParserContext parserContext)
-            throws ClassNotFoundException {
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private static void parseMethods(String id, NodeList nodeList, RootBeanDefinition beanDefinition, ParserContext parserContext) throws ClassNotFoundException {
         if (nodeList != null && nodeList.getLength() > 0) {
             ManagedList methods = null;
             for (int i = 0; i < nodeList.getLength(); i++) {
@@ -271,5 +248,4 @@ public class MotanBeanDefinitionParser implements BeanDefinitionParser {
             }
         }
     }
-
 }

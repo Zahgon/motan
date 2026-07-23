@@ -16,7 +16,6 @@
 package com.weibo.api.motan.protocol.restful.support;
 
 import javax.ws.rs.InternalServerErrorException;
-
 import org.jboss.resteasy.core.InjectorFactoryImpl;
 import org.jboss.resteasy.core.MethodInjectorImpl;
 import org.jboss.resteasy.spi.ApplicationException;
@@ -26,7 +25,6 @@ import org.jboss.resteasy.spi.HttpResponse;
 import org.jboss.resteasy.spi.MethodInjector;
 import org.jboss.resteasy.spi.ResteasyProviderFactory;
 import org.jboss.resteasy.spi.metadata.ResourceLocator;
-
 import com.weibo.api.motan.rpc.Provider;
 import com.weibo.api.motan.rpc.Response;
 import com.weibo.api.motan.util.ReflectUtil;
@@ -35,7 +33,7 @@ public class RestfulInjectorFactory extends InjectorFactoryImpl {
 
     @Override
     public MethodInjector createMethodInjector(ResourceLocator method, ResteasyProviderFactory factory) {
-        return new RestfulMethodInjector(method, factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class RestfulMethodInjector extends MethodInjectorImpl {
@@ -45,38 +43,8 @@ public class RestfulInjectorFactory extends InjectorFactoryImpl {
         }
 
         @Override
-        public Object invoke(HttpRequest request, HttpResponse httpResponse, Object resource)
-                throws Failure, ApplicationException {
-            if (!Provider.class.isInstance(resource)) {
-                return super.invoke(request, httpResponse, resource);
-            }
-
-            Object[] args = injectArguments(request, httpResponse);
-
-            RestfulContainerRequest req = new RestfulContainerRequest();
-            req.setInterfaceName(method.getResourceClass().getClazz().getName());
-            req.setMethodName(method.getMethod().getName());
-            req.setParamtersDesc(ReflectUtil.getMethodParamDesc(method.getMethod()));
-            req.setArguments(args);
-
-            req.setHttpRequest(request);
-            req.setAttachments(RestfulUtil.decodeAttachments(request.getMutableHeaders()));
-
-            try {
-                Response resp = Provider.class.cast(resource).call(req);
-
-                RestfulUtil.encodeAttachments(httpResponse.getOutputHeaders(), resp.getAttachments());
-
-                return resp.getValue();
-            } catch (Exception e) {
-                if (e != null && e instanceof RuntimeException) {
-                    throw (RuntimeException) e;
-                }
-
-                throw new InternalServerErrorException("provider call process error:" + e.getMessage(), e);
-            }
+        public Object invoke(HttpRequest request, HttpResponse httpResponse, Object resource) throws Failure, ApplicationException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -13,11 +13,9 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.switcher;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -36,83 +34,52 @@ public class LocalSwitcherService implements SwitcherService {
     private ConcurrentHashMap<String, List<SwitcherListener>> listenerMap = new ConcurrentHashMap<>();
 
     public static Switcher getSwitcherStatic(String name) {
-        return switchers.get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Switcher getSwitcher(String name) {
-        return switchers.get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Switcher> getAllSwitchers() {
-        return new ArrayList<>(switchers.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initSwitcher(String switcherName, boolean initialValue) {
-        setValue(switcherName, initialValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen(String switcherName) {
-        Switcher switcher = switchers.get(switcherName);
-        return switcher != null && switcher.isOn();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen(String switcherName, boolean defaultValue) {
-        Switcher switcher = switchers.get(switcherName);
-        if (switcher == null) {
-            switchers.putIfAbsent(switcherName, new Switcher(switcherName, defaultValue));
-            switcher = switchers.get(switcherName);
-        }
-        return switcher.isOn();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(String switcherName, boolean value) {
-        Switcher switcher = switchers.get(switcherName);
-        if (switcher == null) {
-            switchers.putIfAbsent(switcherName, new Switcher(switcherName, value));
-            switcher = switchers.get(switcherName);
-        }
-        switcher.setValue(value);
-
-        List<SwitcherListener> listeners = listenerMap.get(switcherName);
-        if (listeners != null) {
-            for (SwitcherListener listener : listeners) {
-                listener.onValueChanged(switcherName, value);
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("all")
     public void registerListener(String switcherName, SwitcherListener listener) {
-        List listeners = Collections.synchronizedList(new ArrayList());
-        List preListeners = listenerMap.putIfAbsent(switcherName, listeners);
-        if (preListeners == null) {
-            listeners.add(listener);
-        } else {
-            preListeners.add(listener);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unRegisterListener(String switcherName, SwitcherListener listener) {
-        List<SwitcherListener> listeners = listenerMap.get(switcherName);
-        if (listener == null) {
-            // keep empty listeners
-            listeners.clear();
-        } else {
-            listeners.remove(listener);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canHoldSwitcher() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,7 +14,6 @@
 package com.weibo.api.motan.protocol.yar;
 
 import java.util.concurrent.ConcurrentHashMap;
-
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.exception.MotanFrameworkException;
 import com.weibo.api.motan.protocol.AbstractProtocol;
@@ -27,58 +26,30 @@ import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
 
 /**
- * 
  * @Description yar rpc protocol
  * @author zhanglei
  * @date 2016-5-25
- *
  */
 @SpiMeta(name = "yar")
 public class YarRpcProtocol extends AbstractProtocol {
+
     private ConcurrentHashMap<String, ProviderMessageRouter> ipPort2RequestRouter = new ConcurrentHashMap<String, ProviderMessageRouter>();
 
     @Override
     protected <T> Exporter<T> createExporter(Provider<T> provider, URL url) {
-        
-        return new YarExporter<T>(url, provider, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected <T> Referer<T> createReferer(Class<T> clz, URL url, URL serviceUrl) {
-        //TODO
-        throw new MotanFrameworkException("not yet implemented!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProviderMessageRouter initRequestRouter(URL url, Provider<?> provider) {
-        String ipPort = url.getServerPortStr();
-        ProviderMessageRouter requestRouter = ipPort2RequestRouter.get(ipPort);
-        if (requestRouter == null) {
-            ipPort2RequestRouter.putIfAbsent(ipPort, new YarMessageRouter(url));
-            requestRouter = ipPort2RequestRouter.get(ipPort);
-        }
-        requestRouter.addProvider(provider);
-        return requestRouter;
-    }
-    
-    public void unexport(URL url, Provider<?> provider){
-        String protocolKey = MotanFrameworkUtil.getProtocolKey(url);
-        String ipPort = url.getServerPortStr();
-
-        Exporter<?> exporter = (Exporter<?>) exporterMap.remove(protocolKey);
-
-        if (exporter != null) {
-            exporter.destroy();
-        }
-
-        synchronized (ipPort2RequestRouter) {
-            ProviderMessageRouter requestRouter = ipPort2RequestRouter.get(ipPort);
-
-            if (requestRouter != null) {
-                requestRouter.removeProvider(provider);
-            }
-        }
-
-        LoggerUtil.info("yarRpcExporter unexport Success: url={}", url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    public void unexport(URL url, Provider<?> provider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

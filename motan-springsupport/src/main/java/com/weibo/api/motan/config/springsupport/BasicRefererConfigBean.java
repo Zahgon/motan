@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config.springsupport;
 
 import com.weibo.api.motan.config.BasicRefererInterfaceConfig;
@@ -25,7 +24,6 @@ import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
 import org.springframework.beans.factory.BeanNameAware;
 import org.springframework.beans.factory.InitializingBean;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -37,60 +35,47 @@ import java.util.List;
 public class BasicRefererConfigBean extends BasicRefererInterfaceConfig implements BeanNameAware, InitializingBean, BeanFactoryAware {
 
     private String protocolNames;
+
     private String registryNames;
+
     private BeanFactory beanFactory;
 
     @Override
     public void setBeanName(String name) {
-        setId(name);
-        MotanNamespaceHandler.basicRefererConfigDefineNames.add(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProtocol(String protocolNames) {
-        this.protocolNames = protocolNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegistry(String registryNames) {
-        this.registryNames = registryNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterPropertiesSet() throws Exception {
-        setRegistries(extractRegistries(registryNames, beanFactory));
-        setProtocols(extractProtocols(protocolNames, beanFactory));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProtocolConfig> extractProtocols(String protocols, BeanFactory beanFactory) {
-        if (protocols != null && protocols.length() > 0) {
-            List<ProtocolConfig> protocolConfigList = SpringBeanUtil.getMultiBeans(beanFactory, protocols,
-                    SpringBeanUtil.COMMA_SPLIT_PATTERN, ProtocolConfig.class);
-            return protocolConfigList;
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<RegistryConfig> extractRegistries(String registries, BeanFactory beanFactory) {
-        if (registries != null && registries.length() > 0) {
-            List<RegistryConfig> registryConfigList = SpringBeanUtil.getMultiBeans(beanFactory, registries,
-                    SpringBeanUtil.COMMA_SPLIT_PATTERN, RegistryConfig.class);
-            return registryConfigList;
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-        this.beanFactory = beanFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCheck(boolean value) {
-        setCheck(String.valueOf(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAccessLog(boolean value) {
-        setAccessLog(String.valueOf(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

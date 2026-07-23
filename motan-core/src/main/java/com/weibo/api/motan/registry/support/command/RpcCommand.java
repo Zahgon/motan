@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.support.command;
 
 import java.util.List;
@@ -23,106 +22,102 @@ public class RpcCommand {
     private List<ClientCommand> clientCommandList;
 
     public void sort() {
-        if (clientCommandList != null){
-            clientCommandList.sort((o1, o2) -> {
-                Integer i1 = o1.getIndex();
-                Integer i2 = o2.getIndex();
-                if (i1 == null) {
-                    return -1;
-                }
-                if (i2 == null) {
-                    return 1;
-                }
-                return i1.compareTo(i2);
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class ClientCommand {
+
         private Integer index;
+
         private String version;
+
         private String dc;
-        private Integer commandType; // 0:流控，1：降级，2：开关
+
+        // 0:流控，1：降级，2：开关
+        private Integer commandType;
+
         private String pattern;
+
         private List<String> mergeGroups;
+
         // 路由规则，当有多个匹配时，按顺序依次过滤结果
         private List<String> routeRules;
+
         private String remark;
 
         public Integer getIndex() {
-            return index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setIndex(Integer index) {
-            this.index = index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getVersion() {
-            return version;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setVersion(String version) {
-            this.version = version;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getDc() {
-            return dc;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setDc(String dc) {
-            this.dc = dc;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getPattern() {
-            return pattern;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setPattern(String pattern) {
-            this.pattern = pattern;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<String> getMergeGroups() {
-            return mergeGroups;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setMergeGroups(List<String> mergeGroups) {
-            this.mergeGroups = mergeGroups;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<String> getRouteRules() {
-            return routeRules;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setRouteRules(List<String> routeRules) {
-            this.routeRules = routeRules;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getRemark() {
-            return remark;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setRemark(String remark) {
-            this.remark = remark;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Integer getCommandType() {
-            return commandType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setCommandType(Integer commandType) {
-            this.commandType = commandType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public List<ClientCommand> getClientCommandList() {
-        return clientCommandList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClientCommandList(List<ClientCommand> clientCommandList) {
-        this.clientCommandList = clientCommandList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class ServerCommand {
-
     }
 }

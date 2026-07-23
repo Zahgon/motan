@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.serialize;
 
 import com.caucho.hessian.io.ClassFactory;
@@ -24,7 +23,6 @@ import com.weibo.api.motan.codec.Serialization;
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.util.LoggerUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -37,8 +35,12 @@ import java.io.IOException;
  */
 @SpiMeta(name = "hessian2")
 public class Hessian2Serialization implements Serialization {
-    private static volatile SerializerFactory serializerFactory; // global serializer factory
-    private static final Boolean canSetDeny; // does the current Hessian version support blacklist setting
+
+    // global serializer factory
+    private static volatile SerializerFactory serializerFactory;
+
+    // does the current Hessian version support blacklist setting
+    private static final Boolean canSetDeny;
 
     static {
         canSetDeny = checkCompatibility();
@@ -47,65 +49,42 @@ public class Hessian2Serialization implements Serialization {
 
     @Override
     public byte[] serialize(Object data) throws IOException {
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        Hessian2Output out = new Hessian2Output(bos);
-        out.setSerializerFactory(serializerFactory);
-        out.writeObject(data);
-        out.flush();
-        return bos.toByteArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <T> T deserialize(byte[] data, Class<T> clz) throws IOException {
-        Hessian2Input input = new Hessian2Input(new ByteArrayInputStream(data));
-        input.setSerializerFactory(serializerFactory);
-        return (T) input.readObject(clz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] serializeMulti(Object[] data) throws IOException {
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        Hessian2Output out = new Hessian2Output(bos);
-        out.setSerializerFactory(serializerFactory);
-        for (Object obj : data) {
-            out.writeObject(obj);
-        }
-        out.flush();
-        return bos.toByteArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] deserializeMulti(byte[] data, Class<?>[] classes) throws IOException {
-        Hessian2Input input = new Hessian2Input(new ByteArrayInputStream(data));
-        input.setSerializerFactory(serializerFactory);
-        Object[] objects = new Object[classes.length];
-        for (int i = 0; i < classes.length; i++) {
-            objects[i] = input.readObject(classes[i]);
-        }
-        return objects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSerializationNumber() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean deny(String pattern) {
-        if (canSetDeny && StringUtils.isNotBlank(pattern)) {
-            serializerFactory.getClassFactory().deny(pattern);
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setSerializerFactory(SerializerFactory serializerFactory) {
-        Hessian2Serialization.serializerFactory = serializerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Boolean checkCompatibility() {
         try {
-            SerializerFactory.class.getMethod("getClassFactory"); // hessian version >= 4.0.51
+            // hessian version >= 4.0.51
+            SerializerFactory.class.getMethod("getClassFactory");
             return true;
         } catch (NoSuchMethodException ignore) {
         }
@@ -117,7 +96,8 @@ public class Hessian2Serialization implements Serialization {
         if (canSetDeny) {
             try {
                 ClassFactory classFactory = defaultSerializerFactory.getClassFactory();
-                classFactory.setWhitelist(false); // blacklist mode
+                // blacklist mode
+                classFactory.setWhitelist(false);
                 classFactory.deny("ch.qos.logback.core.*");
                 classFactory.deny("clojure.*");
                 classFactory.deny("com.caucho.config.types.*");

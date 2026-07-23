@@ -13,12 +13,10 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.switcher;
 
 import com.weibo.api.motan.core.extension.Scope;
 import com.weibo.api.motan.core.extension.Spi;
-
 import java.util.List;
 
 /**
@@ -28,6 +26,7 @@ import java.util.List;
  */
 @Spi(scope = Scope.SINGLETON)
 public interface SwitcherService {
+
     /**
      * 获取接口降级开关
      *
@@ -93,7 +92,6 @@ public interface SwitcherService {
     void unRegisterListener(String switcherName, SwitcherListener listener);
 
     default boolean canHoldSwitcher() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

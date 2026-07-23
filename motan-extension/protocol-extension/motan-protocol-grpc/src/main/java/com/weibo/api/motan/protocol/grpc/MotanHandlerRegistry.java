@@ -17,7 +17,6 @@ import com.weibo.api.motan.common.URLParamType;
 import com.weibo.api.motan.rpc.Provider;
 import com.weibo.api.motan.util.LoggerUtil;
 import io.grpc.*;
-
 import java.lang.reflect.Method;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -27,49 +26,25 @@ import java.util.concurrent.ConcurrentHashMap;
  * @date Oct 13, 2016
  */
 public class MotanHandlerRegistry extends HandlerRegistry {
+
     private ConcurrentHashMap<String, ServerMethodDefinition<?, ?>> methods = new ConcurrentHashMap<String, ServerMethodDefinition<?, ?>>();
 
     @Override
     public ServerMethodDefinition<?, ?> lookupMethod(String methodName, String authority) {
-        return methods.get(methodName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addService(ServerServiceDefinition service, Provider provider) {
-
-        for (ServerMethodDefinition<?, ?> method : service.getMethods()) {
-            Method providerMethod = GrpcUtil.getMethod(method.getMethodDescriptor().getFullMethodName(), provider.getInterface());
-            MotanServerCallHandler handler;
-            if (method.getServerCallHandler() instanceof MotanServerCallHandler) {
-                handler = (MotanServerCallHandler) method.getServerCallHandler();
-            } else {
-                handler = new MotanServerCallHandler();
-                method = method.withServerCallHandler(handler);
-            }
-            handler.init(provider, providerMethod);
-            if (GrpcUtil.JSON_CODEC.equals(provider.getUrl().getParameter(URLParamType.serialize.getName()))) {
-                MethodDescriptor jsonDesc = GrpcUtil.convertJsonDescriptor(method.getMethodDescriptor(), providerMethod.getParameterTypes()[0], providerMethod.getReturnType());
-                if(jsonDesc != null){
-                    method = ServerMethodDefinition.create(jsonDesc, method.getServerCallHandler());
-                    LoggerUtil.info("grpc method " + jsonDesc.getFullMethodName() +" use codec json.");
-                }
-            }
-            methods.put(method.getMethodDescriptor().getFullMethodName(), method);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")
     public void addService(BindableService bindableService, Provider provider) {
-        addService(bindableService.bindService(), provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeService(ServerServiceDefinition service) {
-        if (service != null) {
-            for (ServerMethodDefinition<?, ?> method : service.getMethods()) {
-                methods.remove(method.getMethodDescriptor().getFullMethodName());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

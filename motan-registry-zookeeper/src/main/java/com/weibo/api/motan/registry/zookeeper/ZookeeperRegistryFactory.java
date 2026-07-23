@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.zookeeper;
 
 import com.weibo.api.motan.common.URLParamType;
@@ -27,20 +26,13 @@ import org.I0Itec.zkclient.exception.ZkException;
 
 @SpiMeta(name = "zookeeper")
 public class ZookeeperRegistryFactory extends AbstractRegistryFactory {
+
     @Override
     protected Registry createRegistry(URL registryUrl) {
-        try {
-            int timeout = registryUrl.getIntParameter(URLParamType.connectTimeout.getName(), URLParamType.connectTimeout.getIntValue());
-            int sessionTimeout = registryUrl.getIntParameter(URLParamType.registrySessionTimeout.getName(), URLParamType.registrySessionTimeout.getIntValue());
-            ZkClient zkClient = createInnerZkClient(registryUrl.getParameter("address"), sessionTimeout, timeout);
-            return new ZookeeperRegistry(registryUrl, zkClient);
-        } catch (ZkException e) {
-            LoggerUtil.error("[ZookeeperRegistry] fail to connect zookeeper, cause: " + e.getMessage());
-            throw e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ZkClient createInnerZkClient(String zkServers, int sessionTimeout, int connectionTimeout) {
-        return new ZkClient(zkServers, sessionTimeout, connectionTimeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

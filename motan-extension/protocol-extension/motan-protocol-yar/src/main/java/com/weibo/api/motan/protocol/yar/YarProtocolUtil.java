@@ -14,9 +14,7 @@
 package com.weibo.api.motan.protocol.yar;
 
 import java.lang.reflect.Method;
-
 import org.apache.commons.lang3.StringUtils;
-
 import com.weibo.api.motan.exception.MotanBizException;
 import com.weibo.api.motan.exception.MotanServiceException;
 import com.weibo.api.motan.protocol.yar.annotation.YarConfig;
@@ -30,84 +28,35 @@ import com.weibo.yar.YarRequest;
 import com.weibo.yar.YarResponse;
 
 /**
- * 
  * @Description yar protocol util.
  * @author zhanglei
  * @date 2016-6-8
- *
  */
 public class YarProtocolUtil {
 
     public static String getYarPath(Class<?> interfaceClazz, URL url) {
-        if (interfaceClazz != null) {
-            YarConfig config = interfaceClazz.getAnnotation(YarConfig.class);
-            if (config != null && StringUtils.isNotBlank(config.path())) {
-                return config.path();
-            }
-        }
-        // '/group/urlpath' as default
-        return "/" + url.getGroup() + "/" + url.getPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * convert yar request to motan rpc request
-     * 
-     * @param yarRequest
-     * @param interfaceClass
-     * @return
-     */
     public static Request convert(YarRequest yarRequest, Class<?> interfaceClass) {
-        DefaultRequest request = new DefaultRequest();
-        request.setInterfaceName(interfaceClass.getName());
-        request.setMethodName(yarRequest.getMethodName());
-        request.setRequestId(yarRequest.getId());
-        addArguments(request, interfaceClass, yarRequest.getMethodName(), yarRequest.getParameters());
-        if (yarRequest instanceof AttachmentRequest) {
-            request.setAttachments(((AttachmentRequest) yarRequest).getAttachments());
-        }
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static YarRequest convert(Request request, String packagerName) {
-        YarRequest yarRequest = new YarRequest();
-        yarRequest.setId(request.getRequestId());
-        yarRequest.setMethodName(request.getMethodName());
-        yarRequest.setPackagerName(packagerName);
-        yarRequest.setParameters(request.getArguments());
-        return yarRequest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Response convert(YarResponse yarResponse) {
-        DefaultResponse response = new DefaultResponse();
-        response.setRequestId(yarResponse.getId());
-        response.setValue(yarResponse.getRet());
-        if (StringUtils.isNotBlank(yarResponse.getError())) {
-            response.setException(new MotanBizException(yarResponse.getError()));
-        }
-
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static YarResponse convert(Response response, String packagerName) {
-        YarResponse yarResponse = new YarResponse();
-        yarResponse.setId(response.getRequestId());
-        yarResponse.setPackagerName(packagerName);
-        if (response.getException() != null) {
-            if (response.getException() instanceof MotanBizException) {
-                yarResponse.setError(response.getException().getCause().getMessage());
-            } else {
-                yarResponse.setError(response.getException().getMessage());
-            }
-        } else {
-            yarResponse.setRet(response.getValue());
-        }
-
-        return yarResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * add arguments
-     * 
+     *
      * @param interfaceClass
      * @param methodName
      * @param arguments
@@ -127,25 +76,16 @@ public class YarProtocolUtil {
         if (targetMethod == null) {
             throw new MotanServiceException("cann't find request method. method name " + methodName);
         }
-
         request.setParamtersDesc(ReflectUtil.getMethodParamDesc(targetMethod));
-
         if (arguments != null && arguments.length > 0) {
             Class<?>[] argumentClazz = targetMethod.getParameterTypes();
             request.setArguments(adaptParams(targetMethod, arguments, argumentClazz));
         }
-
-
     }
 
     public static YarResponse buildDefaultErrorResponse(String errMsg, String packagerName) {
-        YarResponse yarResponse = new YarResponse();
-        yarResponse.setPackagerName(packagerName);
-        yarResponse.setError(errMsg);
-        yarResponse.setStatus("500");
-        return yarResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     // adapt parameters to java class type
     private static Object[] adaptParams(Method method, Object[] arguments, Class<?>[] argumentClazz) {
@@ -156,7 +96,8 @@ public class YarProtocolUtil {
             try {
                 if ("int".equals(argumentClazz[i].getName()) || "java.lang.Integer".equals(argumentClazz[i].getName())) {
                     if (arguments[i] == null) {
-                        arguments[i] = 0;// default
+                        // default
+                        arguments[i] = 0;
                     } else if (arguments[i] instanceof String) {
                         arguments[i] = Integer.parseInt((String) arguments[i]);
                     } else if (arguments[i] instanceof Number) {
@@ -166,7 +107,8 @@ public class YarProtocolUtil {
                     }
                 } else if ("long".equals(argumentClazz[i].getName()) || "java.lang.Long".equals(argumentClazz[i].getName())) {
                     if (arguments[i] == null) {
-                        arguments[i] = 0;// default
+                        // default
+                        arguments[i] = 0;
                     } else if (arguments[i] instanceof String) {
                         arguments[i] = Long.parseLong((String) arguments[i]);
                     } else if (arguments[i] instanceof Number) {
@@ -176,7 +118,8 @@ public class YarProtocolUtil {
                     }
                 } else if ("float".equals(argumentClazz[i].getName()) || "java.lang.Float".equals(argumentClazz[i].getName())) {
                     if (arguments[i] == null) {
-                        arguments[i] = 0.0f;// default
+                        // default
+                        arguments[i] = 0.0f;
                     } else if (arguments[i] instanceof String) {
                         arguments[i] = Float.parseFloat((String) arguments[i]);
                     } else if (arguments[i] instanceof Number) {
@@ -186,7 +129,8 @@ public class YarProtocolUtil {
                     }
                 } else if ("double".equals(argumentClazz[i].getName()) || "java.lang.Double".equals(argumentClazz[i].getName())) {
                     if (arguments[i] == null) {
-                        arguments[i] = 0.0f;// default
+                        // default
+                        arguments[i] = 0.0f;
                     } else if (arguments[i] instanceof String) {
                         arguments[i] = Double.parseDouble((String) arguments[i]);
                     } else if (arguments[i] instanceof Number) {
@@ -205,14 +149,9 @@ public class YarProtocolUtil {
                     }
                 }
             } catch (Exception e) {
-                throw new MotanServiceException("adapt param fail! method:" + method.toString() + ", require param:"
-                        + argumentClazz[i].getName() + ", actual param:"
-                        + (arguments[i] == null ? null : arguments[i].getClass().getName() + "-" + arguments[i]));
+                throw new MotanServiceException("adapt param fail! method:" + method.toString() + ", require param:" + argumentClazz[i].getName() + ", actual param:" + (arguments[i] == null ? null : arguments[i].getClass().getName() + "-" + arguments[i]));
             }
-            
         }
         return arguments;
     }
-
-
 }

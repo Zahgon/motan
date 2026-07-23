@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.service.impl;
 
 import com.alibaba.fastjson.JSONObject;
@@ -25,7 +24,6 @@ import org.I0Itec.zkclient.ZkClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-
 import javax.annotation.PostConstruct;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,32 +34,17 @@ public class ZookeeperCommandService extends AbstractCommandService {
 
     @Autowired
     private ZkClientWrapper clientWrapper;
+
     private ZkClient zkClient;
 
     @PostConstruct
     void init() {
-        zkClient = clientWrapper.getZkClient();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 获取所有指令
-     *
-     * @return
-     */
     @Override
     public List<JSONObject> getAllCommands() {
-        List<JSONObject> commands = new ArrayList<JSONObject>();
-        List<String> groups = getChildren(MotanConstants.ZOOKEEPER_REGISTRY_NAMESPACE);
-        for (String group : groups) {
-            JSONObject node = new JSONObject();
-            String command = getCommands(group);
-            if (command != null) {
-                node.put("group", group);
-                node.put("command", RpcCommandUtil.stringToCommand(command));
-                commands.add(node);
-            }
-        }
-        return commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<String> getChildren(String path) {
@@ -72,39 +55,17 @@ public class ZookeeperCommandService extends AbstractCommandService {
         return children;
     }
 
-    /**
-     * 获取指定group的指令列表
-     *
-     * @param groupName
-     * @return
-     */
     @Override
     public String getCommands(String groupName) {
-        return zkClient.readData(getCommandPath(groupName), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getCommandPath(String groupName) {
         return MotanConstants.ZOOKEEPER_REGISTRY_NAMESPACE + MotanConstants.PATH_SEPARATOR + groupName + MotanConstants.ZOOKEEPER_REGISTRY_COMMAND;
     }
 
-    /**
-     * 更新指定group的指令列表
-     *
-     * @param command
-     * @param group
-     * @return
-     */
     @Override
     public boolean setCommand(String group, RpcCommand command) {
-        String path = getCommandPath(group);
-        if (!zkClient.exists(path)) {
-            zkClient.createPersistent(path, true);
-        }
-        try {
-            zkClient.writeData(path, RpcCommandUtil.commandToString(command));
-        } catch (Exception e) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

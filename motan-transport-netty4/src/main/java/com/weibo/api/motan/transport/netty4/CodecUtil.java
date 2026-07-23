@@ -12,7 +12,6 @@ import com.weibo.api.motan.transport.Channel;
 import com.weibo.api.motan.util.ByteUtil;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
-
 import java.io.IOException;
 
 /**
@@ -20,20 +19,9 @@ import java.io.IOException;
  */
 @SuppressWarnings("all")
 public class CodecUtil {
+
     public static byte[] encodeObjectToBytes(Channel channel, Codec codec, Object msg) {
-        try {
-            byte[] data = encodeMessage(channel, codec, msg);
-            short type = ByteUtil.bytes2short(data, 0);
-            if (type == DefaultRpcCodec.MAGIC) {
-                return encodeV1(msg, data);
-            } else if (type == MotanV2Header.MAGIC) {
-                return data;
-            } else {
-                throw new MotanFrameworkException("can not encode message, unknown magic:" + type);
-            }
-        } catch (IOException e) {
-            throw new MotanFrameworkException("encode error: isResponse=" + (msg instanceof Response), e, MotanErrorMsgConstant.FRAMEWORK_ENCODE_ERROR);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static byte[] encodeV1(Object msg, byte[] data) throws IOException {

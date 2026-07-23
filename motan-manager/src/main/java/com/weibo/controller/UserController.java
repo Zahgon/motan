@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.controller;
 
 import com.weibo.exception.CustomException;
@@ -34,7 +33,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -44,6 +42,7 @@ import java.util.Map;
 @RestController
 @RequestMapping(value = "/api/user")
 public class UserController {
+
     @Autowired
     private UserDetailsService userDetailsService;
 
@@ -51,31 +50,14 @@ public class UserController {
     @Qualifier("authenticationManager")
     private AuthenticationManager authManager;
 
-    /**
-     * Retrieves the currently logged in user.
-     *
-     * @return A transfer containing the username and the roles.
-     */
     @RequestMapping(value = "", method = RequestMethod.GET)
     public UserTransfer getUser() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        if (authentication instanceof AnonymousAuthenticationToken) {
-            throw new CustomException.UnauthorizedException();
-        }
-        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-
-        return new UserTransfer(userDetails.getUsername(), createRoleMap(userDetails));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @RequestMapping(value = "/authenticate", method = RequestMethod.POST)
     public TokenTransfer authenticate(@RequestParam("username") String username, @RequestParam("password") String password) {
-        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(username, password);
-        Authentication authentication = authManager.authenticate(authenticationToken);
-        SecurityContextHolder.getContext().setAuthentication(authentication);
-
-        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-        return new TokenTransfer(TokenUtils.createToken(userDetails));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Boolean> createRoleMap(UserDetails userDetails) {

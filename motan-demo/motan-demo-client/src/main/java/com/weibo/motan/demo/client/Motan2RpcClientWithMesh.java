@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.motan.demo.client;
 
 import com.weibo.motan.demo.service.MotanDemoService;
@@ -25,18 +24,6 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public class Motan2RpcClientWithMesh {
 
     public static void main(String[] args) throws Throwable {
-        //需要先部署mesh agent。可以参考https://github.com/weibocom/motan-go。agent配置中需要有匹配的注册中心配置
-        ApplicationContext ctx = new ClassPathXmlApplicationContext(new String[]{"classpath:motan2_demo_client_mesh.xml"});
-        MotanDemoService service;
-
-        service = (MotanDemoService) ctx.getBean("motanDemoReferer");
-        for (int i = 0; i < 30; i++) {
-            System.out.println(service.hello("motan" + i));
-            Thread.sleep(1000);
-        }
-
-        System.out.println("motan demo is finish.");
-        System.exit(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

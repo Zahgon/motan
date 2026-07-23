@@ -12,6 +12,7 @@ import org.apache.commons.lang3.StringUtils;
  * @date 2023/11/3.
  */
 public class DefaultPermissionChecker implements PermissionChecker {
+
     public static final String ADMIN_DISABLE_SWITCHER = "feature.motan.admin.disable";
 
     protected String token;
@@ -22,33 +23,15 @@ public class DefaultPermissionChecker implements PermissionChecker {
 
     @Override
     public boolean check(Request request) {
-        // check ip
-        String ip = request.getAttachment(URLParamType.host.getName());
-        if ("127.0.0.1".equals(ip) || "::1".equals(ip) || "0:0:0:0:0:0:0:1".equals(ip)) {
-            return true;
-        }
-        if (MotanSwitcherUtil.isOpen(ADMIN_DISABLE_SWITCHER)) { // disable token validation and extended validation
-            return false;
-        }
-        // check token
-        if (token != null && token.equals(getToken(request))) {
-            return true;
-        }
-        // for custom extension
-        return extendValidate(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean extendValidate(Request request) {
-        // Override this method for extended validation
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getToken(Request request) {
-        String requestToken = request.getAttachment("Token");
-        if (requestToken == null) {
-            requestToken = request.getAttachment("token");
-        }
-        return requestToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void init() {

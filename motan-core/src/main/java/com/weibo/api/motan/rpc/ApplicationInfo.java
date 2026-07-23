@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.rpc;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,25 +28,14 @@ import java.util.concurrent.ConcurrentMap;
 public class ApplicationInfo {
 
     public static final String STATISTIC = "statisitic";
+
     public static final ConcurrentMap<String, Application> applications = new ConcurrentHashMap<String, Application>();
 
     public static Application getApplication(URL url) {
-        String app = url.getApplication();
-        String module = url.getModule();
-        Application application = applications.get(app + "_" + module);
-        if (application == null) {
-            applications.putIfAbsent(app + "_" + module, new Application(app, module));
-            application = applications.get(app + "_" + module);
-        }
-        return application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void addService(URL url) {
-        String app = url.getApplication();
-        String module = url.getModule();
-        Application application = applications.get(app + "_" + module);
-        if (application == null) {
-            applications.putIfAbsent(app + "_" + module, new Application(app, module));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

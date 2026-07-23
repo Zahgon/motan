@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.registry.weibomesh;
 
 import com.alibaba.fastjson.JSON;
@@ -27,13 +26,14 @@ import com.weibo.api.motan.rpc.URL;
  * @date 2021/8/6.
  */
 public class Util {
+
     private static SimplePropertyPreFilter FILTER = new SimplePropertyPreFilter(URL.class, "protocol", "host", "port", "path", "parameters", "group");
 
     public static String UrlToJson(URL url) {
-        return JSON.toJSONString(url, FILTER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static URL JsonToUrl(String urlString) {
-        return JSON.parseObject(urlString, URL.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

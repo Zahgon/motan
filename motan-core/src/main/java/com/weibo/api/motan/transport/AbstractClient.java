@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport;
 
 import com.weibo.api.motan.codec.Codec;
@@ -25,7 +24,6 @@ import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
-
 import java.net.InetSocketAddress;
 
 /**
@@ -35,41 +33,41 @@ import java.net.InetSocketAddress;
 public abstract class AbstractClient implements Client {
 
     protected InetSocketAddress localAddress;
+
     protected InetSocketAddress remoteAddress;
 
     protected URL url;
+
     protected Codec codec;
 
     protected volatile ChannelState state = ChannelState.UNINIT;
 
     public AbstractClient(URL url) {
         this.url = url;
-        this.codec =
-                ExtensionLoader.getExtensionLoader(Codec.class).getExtension(
-                        url.getParameter(URLParamType.codec.getName(), URLParamType.codec.getValue()));
+        this.codec = ExtensionLoader.getExtensionLoader(Codec.class).getExtension(url.getParameter(URLParamType.codec.getName(), URLParamType.codec.getValue()));
         LoggerUtil.info("init nettyclient. url:" + url.getHost() + "-" + url.getPath() + ", use codec:" + codec.getClass().getSimpleName());
     }
 
     @Override
     public InetSocketAddress getLocalAddress() {
-        return localAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getRemoteAddress() {
-        return remoteAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void heartbeat(Request request) {
-        throw new MotanFrameworkException("heartbeat not support: " + MotanFrameworkUtil.toString(request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalAddress(InetSocketAddress localAddress) {
-        this.localAddress = localAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRemoteAddress(InetSocketAddress remoteAddress) {
-        this.remoteAddress = remoteAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

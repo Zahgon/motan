@@ -15,7 +15,6 @@ package com.weibo.api.motan.protocol.grpc;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
-
 import com.weibo.api.motan.common.MotanConstants;
 import com.weibo.api.motan.common.URLParamType;
 import com.weibo.api.motan.core.DefaultThreadFactory;
@@ -32,58 +31,29 @@ import com.weibo.api.motan.rpc.Response;
 import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
+
 /**
- * 
  * @Description GrpcProtocol
  * @author zhanglei
  * @date Oct 13, 2016
- *
  */
 @SpiMeta(name = "grpc")
 public class GrpcProtocol extends AbstractProtocol {
+
     protected ConcurrentHashMap<String, GrpcServer> serverMap = new ConcurrentHashMap<String, GrpcServer>();
 
     @Override
     protected <T> Exporter<T> createExporter(Provider<T> provider, URL url) {
-        String ipPort = url.getServerPortStr();
-        GrpcServer server = serverMap.get(ipPort);
-        if (server == null) {
-            boolean shareChannel =
-                    url.getBooleanParameter(URLParamType.shareChannel.getName(), URLParamType.shareChannel.getBooleanValue());
-
-            int workerQueueSize = url.getIntParameter(URLParamType.workerQueueSize.getName(), URLParamType.workerQueueSize.getIntValue());
-
-            int minWorkerThread = 0, maxWorkerThread = 0;
-
-            if (shareChannel) {
-                minWorkerThread =
-                        url.getIntParameter(URLParamType.minWorkerThread.getName(), MotanConstants.NETTY_SHARECHANNEL_MIN_WORKDER);
-                maxWorkerThread =
-                        url.getIntParameter(URLParamType.maxWorkerThread.getName(), MotanConstants.NETTY_SHARECHANNEL_MAX_WORKDER);
-            } else {
-                minWorkerThread =
-                        url.getIntParameter(URLParamType.minWorkerThread.getName(), MotanConstants.NETTY_NOT_SHARECHANNEL_MIN_WORKDER);
-                maxWorkerThread =
-                        url.getIntParameter(URLParamType.maxWorkerThread.getName(), MotanConstants.NETTY_NOT_SHARECHANNEL_MAX_WORKDER);
-            }
-
-            ExecutorService executor =
-                    new StandardThreadExecutor(minWorkerThread, maxWorkerThread, workerQueueSize, new DefaultThreadFactory("GrpcServer-"
-                            + url.getServerPortStr(), true));
-            server = new GrpcServer(url.getPort(), shareChannel, executor);
-            serverMap.putIfAbsent(ipPort, server);
-            server = serverMap.get(ipPort);
-
-        }
-        return new GrpcExporter<T>(provider, url, server);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected <T> Referer<T> createReferer(Class<T> clz, URL url, URL serviceUrl) {
-        return new GrpcReferer<T>(clz, url, serviceUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class GrpcExporter<T> extends AbstractExporter<T> {
+
         private GrpcServer server;
 
         public GrpcExporter(Provider<T> provider, URL url, GrpcServer server) {
@@ -94,37 +64,22 @@ public class GrpcProtocol extends AbstractProtocol {
         @SuppressWarnings("unchecked")
         @Override
         public void unexport() {
-            String protocolKey = MotanFrameworkUtil.getProtocolKey(url);
-            Exporter<T> exporter = (Exporter<T>) exporterMap.remove(protocolKey);
-
-            if (exporter != null) {
-                exporter.destroy();
-            }
-            LoggerUtil.info("GrpcExporter unexport Success: url={}", url);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void destroy() {
-            server.safeRelease(url);
-            LoggerUtil.info("GrpcExporter destory Success: url={}", url);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected boolean doInit() {
-            try {
-                server.init();
-                server.addExporter(this);
-                return true;
-            } catch (Exception e) {
-                LoggerUtil.error("grpc server init fail!", e);
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-
     class GrpcReferer<T> extends AbstractReferer<T> {
+
         private GrpcClient client;
 
         public GrpcReferer(Class<T> clz, URL url, URL serviceUrl) {
@@ -134,26 +89,17 @@ public class GrpcProtocol extends AbstractProtocol {
 
         @Override
         public void destroy() {
-            client.destroy();
-            LoggerUtil.info("GrpcReferer destory Success: url={}", url);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Response doCall(Request request) {
-            return client.request(request);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected boolean doInit() {
-            try {
-                client.init();
-                return true;
-            } catch (Exception e) {
-                LoggerUtil.error("grpc client init fail!", e);
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -11,6 +11,6 @@ public class NettyEncoder extends MessageToByteEncoder<byte[]> {
 
     @Override
     protected void encode(ChannelHandlerContext ctx, byte[] msg, ByteBuf out) throws Exception {
-        out.writeBytes(msg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

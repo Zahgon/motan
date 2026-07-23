@@ -4,64 +4,63 @@ import java.util.List;
 
 public class ConsulService {
 
-	private String id;
+    private String id;
 
-	private String name;
+    private String name;
 
-	private List<String> tags;
+    private List<String> tags;
 
-	private String address;
+    private String address;
 
-	private Integer port;
-	
-	private long ttl;
+    private Integer port;
 
-	public String getId() {
-		return id;
-	}
+    private long ttl;
 
-	public void setId(String id) {
-		this.id = id;
-	}
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getName() {
-		return name;
-	}
+    public void setId(String id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getTags() {
-		return tags;
-	}
+    public void setName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setTags(List<String> tags) {
-		this.tags = tags;
-	}
+    public List<String> getTags() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getAddress() {
-		return address;
-	}
+    public void setTags(List<String> tags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setAddress(String address) {
-		this.address = address;
-	}
+    public String getAddress() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Integer getPort() {
-		return port;
-	}
+    public void setAddress(String address) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setPort(Integer port) {
-		this.port = port;
-	}
+    public Integer getPort() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public long getTtl() {
-		return ttl;
-	}
+    public void setPort(Integer port) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setTtl(long ttl) {
-		this.ttl = ttl;
-	}
+    public long getTtl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public void setTtl(long ttl) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

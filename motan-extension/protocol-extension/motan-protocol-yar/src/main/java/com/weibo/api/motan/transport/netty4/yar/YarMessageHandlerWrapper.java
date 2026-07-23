@@ -30,7 +30,6 @@ import com.weibo.yar.YarResponse;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.http.*;
-
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -42,10 +41,15 @@ import java.util.Map;
  * @date 2016-5-31
  */
 public class YarMessageHandlerWrapper implements HttpMessageHandler {
+
     public static final String BAD_REQUEST = "/bad-request";
+
     public static final String ROOT_PATH = "/";
+
     public static final String STATUS_PATH = "/rpcstatus";
+
     protected String switcherName = MotanConstants.REGISTRY_HEARTBEAT_SWITCHER;
+
     private final YarMessageRouter orgHandler;
 
     public YarMessageHandlerWrapper(MessageHandler orgHandler) {
@@ -61,60 +65,7 @@ public class YarMessageHandlerWrapper implements HttpMessageHandler {
 
     @Override
     public FullHttpResponse handle(Channel channel, FullHttpRequest httpRequest) {
-        QueryStringDecoder decoder = new QueryStringDecoder(httpRequest.uri());
-        String path = decoder.path();
-
-        // check badRequest
-        if (BAD_REQUEST.equals(path)) {
-            return NettyHttpUtil.buildDefaultResponse("bad request!", HttpResponseStatus.BAD_REQUEST);
-        }
-
-        // service status
-        if (ROOT_PATH.equals(path) || STATUS_PATH.equals(path)) {
-            if (isSwitchOpen()) {// 200
-                return NettyHttpUtil.buildDefaultResponse("ok!", HttpResponseStatus.OK);
-            }
-            //503
-            return NettyHttpUtil.buildErrorResponse("service not available!");
-        }
-
-        Map<String, String> attachments = null;
-        if (!decoder.parameters().isEmpty()) {
-            attachments = new HashMap<>(decoder.parameters().size());
-            for (Map.Entry<String, List<String>> entry : decoder.parameters().entrySet()) {
-                attachments.put(entry.getKey(), entry.getValue().get(0));
-            }
-        }
-        YarResponse yarResponse;
-        String packagerName = "JSON";
-        try {
-            ByteBuf buf = httpRequest.content();
-            final byte[] contentBytes = new byte[buf.readableBytes()];
-            buf.getBytes(0, contentBytes);
-            YarRequest yarRequest = new AttachmentRequest(YarProtocol.buildRequest(contentBytes), attachments);
-            yarRequest.setRequestPath(path);
-            yarResponse = (YarResponse) orgHandler.handle(channel, yarRequest);
-        } catch (Exception e) {
-            LoggerUtil.error("YarMessageHandlerWrapper handle yar request fail.", e);
-            yarResponse = YarProtocolUtil.buildDefaultErrorResponse(e.getMessage(), packagerName);
-        }
-        byte[] responseBytes;
-        try {
-            responseBytes = YarProtocol.toProtocolBytes(yarResponse);
-        } catch (IOException e) {
-            throw new MotanFrameworkException("convert yar response to bytes fail.", e);
-        }
-        FullHttpResponse httpResponse =
-                new DefaultFullHttpResponse(HttpVersion.HTTP_1_1, HttpResponseStatus.OK, Unpooled.wrappedBuffer(responseBytes));
-        httpResponse.headers().set(HttpHeaderNames.CONTENT_TYPE, "application/x-www-form-urlencoded");
-        httpResponse.headers().set(HttpHeaderNames.CONTENT_LENGTH, httpResponse.content().readableBytes());
-
-        if (HttpUtil.isKeepAlive(httpRequest)) {
-            httpResponse.headers().set(HttpHeaderNames.CONNECTION, HttpHeaderValues.KEEP_ALIVE);
-        } else {
-            httpResponse.headers().set(HttpHeaderNames.CONNECTION, HttpHeaderValues.CLOSE);
-        }
-        return httpResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

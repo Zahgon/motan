@@ -10,15 +10,16 @@ import com.weibo.utils.ConsulClientWrapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-
 import javax.annotation.PostConstruct;
 import java.util.*;
 
 @Service
 @Lazy
 public class ConsulRegistryService implements RegistryService {
+
     @Autowired
     private ConsulClientWrapper clientWrapper;
+
     private ConsulClient consulClient;
 
     public ConsulRegistryService() {
@@ -35,35 +36,21 @@ public class ConsulRegistryService implements RegistryService {
 
     @PostConstruct
     public void init() {
-        consulClient = clientWrapper.getConsulClient();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getDatacenters() {
-        return consulClient.getCatalogDatacenters().getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getGroups() {
-        List<String> groups = new ArrayList<String>();
-        for (String dc : getDatacenters()) {
-            QueryParams queryParams = new QueryParams(dc);
-            Map<String, List<String>> serviceMap = consulClient.getCatalogServices(queryParams).getValue();
-            serviceMap.remove("consul");
-            for (String service : serviceMap.keySet()) {
-                groups.add(formatGroupName(dc, service));
-            }
-        }
-        return groups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getServicesByGroup(String dcGroup) {
-        Set<String> services = new HashSet<String>();
-        List<CatalogService> serviceList = getCatalogServicesByGroup(dcGroup);
-        for (CatalogService service : serviceList) {
-            services.add(formatServiceName(service));
-        }
-        return new ArrayList<String>(services);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<CatalogService> getCatalogServicesByGroup(String dcGroup) {
@@ -73,39 +60,12 @@ public class ConsulRegistryService implements RegistryService {
 
     @Override
     public List<JSONObject> getNodes(String dcGroup, String service, String nodeType) {
-        List<JSONObject> results = new ArrayList<JSONObject>();
-        List<Check> checks = consulClient.getHealthChecksForService(getGroupName(dcGroup), new QueryParams(getDcName(dcGroup))).getValue();
-        for (Check check : checks) {
-            String serviceId = check.getServiceId();
-            String[] strings = serviceId.split("-");
-            if (strings[1].equals(service)) {
-                Check.CheckStatus status = check.getStatus();
-                JSONObject node = new JSONObject();
-                if (nodeType.equals(status.toString())) {
-                    node.put("host", strings[0]);
-                    node.put("info", null);
-                    results.add(node);
-                }
-            }
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<JSONObject> getAllNodes(String dcGroup) {
-        List<JSONObject> results = new ArrayList<JSONObject>();
-        List<String> serviceNameSet = getServicesByGroup(dcGroup);
-        for (String dcServiceName : serviceNameSet) {
-            JSONObject service = new JSONObject();
-            service.put("service", dcServiceName);
-            List<JSONObject> availableServer = getNodes(dcGroup, dcServiceName, "PASSING");
-            service.put("server", availableServer);
-            List<JSONObject> unavailableServer = getNodes(dcGroup, dcServiceName, "CRITICAL");
-            service.put("unavailableServer", unavailableServer);
-            service.put("client", null);
-            results.add(service);
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String formatGroupName(String dc, String groupName) {

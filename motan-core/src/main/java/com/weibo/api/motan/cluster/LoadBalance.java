@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.cluster;
 
 import com.weibo.api.motan.core.extension.Scope;
@@ -21,7 +20,6 @@ import com.weibo.api.motan.core.extension.Spi;
 import com.weibo.api.motan.rpc.Referer;
 import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.rpc.URL;
-
 import java.util.List;
 
 /**
@@ -44,12 +42,14 @@ public interface LoadBalance<T> {
 
     // Whether to support obtaining multiple referers at one time
     default boolean canSelectMulti() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void init(URL clusterUrl) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void destroy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

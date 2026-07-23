@@ -17,7 +17,6 @@ package com.weibo.api.motan.protocol.restful.support.netty;
 
 import org.jboss.resteasy.plugins.server.netty.NettyJaxrsServer;
 import org.jboss.resteasy.spi.ResteasyDeployment;
-
 import com.weibo.api.motan.common.URLParamType;
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.protocol.restful.EmbedRestServer;
@@ -32,23 +31,6 @@ public class NettyEndpointFactory extends AbstractEndpointFactory {
 
     @Override
     protected RestServer innerCreateServer(URL url) {
-        NettyJaxrsServer server = new NettyJaxrsServer();
-        server.setMaxRequestSize(url.getIntParameter(URLParamType.maxContentLength.getName(),
-                URLParamType.maxContentLength.getIntValue()));
-
-        ResteasyDeployment deployment = new ResteasyDeployment();
-
-        server.setDeployment(deployment);
-        server.setExecutorThreadCount(url.getIntParameter(URLParamType.maxWorkerThread.getName(),
-                URLParamType.maxWorkerThread.getIntValue()));
-        server.setPort(url.getPort());
-        server.setRootResourcePath("");
-        server.setSecurityDomain(null);
-
-        deployment.setInjectorFactoryClass(RestfulInjectorFactory.class.getName());
-        deployment.getProviderClasses().add(RpcExceptionMapper.class.getName());
-
-        return new EmbedRestServer(server);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

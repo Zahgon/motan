@@ -13,32 +13,28 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
-
 /**
- * 
  * Base config for service and referer config.
- * 
+ *
  * @author fishermen
  * @version V1.0 created at: 2013-6-5
  */
-
 public class BasicRefererInterfaceConfig extends AbstractRefererConfig {
 
     private static final long serialVersionUID = -418351068816874749L;
-    /** 是否默认配置 */
+
+    /**
+     * 是否默认配置
+     */
     private Boolean isDefault;
 
     public void setDefault(boolean isDefault) {
-        this.isDefault = isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean isDefault() {
-        return isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
-
 }

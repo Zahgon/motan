@@ -13,7 +13,6 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-
 package com.weibo;
 
 import org.springframework.boot.SpringApplication;
@@ -28,10 +27,10 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 @SpringBootApplication
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 //@ImportResource(locations = {"classpath:spring-mybatis.xml", "classpath:spring-security.xml"})
-@ImportResource(locations = {"classpath:spring-security.xml"})
+@ImportResource(locations = { "classpath:spring-security.xml" })
 public class MotanManagerApp {
-    public static void main(String[] args) {
-        SpringApplication.run(MotanManagerApp.class, args);
-    }
 
+    public static void main(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

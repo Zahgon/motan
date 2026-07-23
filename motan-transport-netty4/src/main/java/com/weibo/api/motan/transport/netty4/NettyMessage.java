@@ -6,10 +6,15 @@ import com.weibo.api.motan.protocol.rpc.RpcProtocolVersion;
  * @author sunnights
  */
 public class NettyMessage {
+
     private boolean isRequest;
+
     private long requestId;
+
     private byte[] data;
+
     private long startTime;
+
     private RpcProtocolVersion version;
 
     public NettyMessage(boolean isRequest, long requestId, byte[] data, RpcProtocolVersion version) {
@@ -20,42 +25,42 @@ public class NettyMessage {
     }
 
     public boolean isRequest() {
-        return isRequest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequest(boolean request) {
-        isRequest = request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestId(long requestId) {
-        this.requestId = requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setData(byte[] data) {
-        this.data = data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getStartTime() {
-        return startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartTime(long startTime) {
-        this.startTime = startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RpcProtocolVersion getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(RpcProtocolVersion version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,6 @@ import com.weibo.api.motan.rpc.init.Initializable;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanGlobalConfigUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -19,49 +18,17 @@ import java.util.stream.Collectors;
  */
 @SpiMeta(name = "admin")
 public class AdminInitialization implements Initializable {
+
     // default values
     private static final String DEFAULT_ADMIN_SERVER = "netty4";
+
     private static final String SECOND_DEFAULT_ADMIN_SERVER = "netty3";
+
     private static final String DEFAULT_ADMIN_PROTOCOL = "http";
 
     @Override
     public void init() {
-        try {
-            int port = getAdminPort();
-            if (port >= 0) { // create admin server
-                String adminServerString = MotanGlobalConfigUtil.getConfig(MotanConstants.ADMIN_SERVER);
-                AdminServerFactory adminServerFactory;
-                // an exception will be thrown if AdminServerFactory is not found
-                if (StringUtils.isNotBlank(adminServerString)) {
-                    adminServerFactory = ExtensionLoader.getExtensionLoader(AdminServerFactory.class).getExtension(adminServerString);
-                } else { // use default admin server
-                    adminServerFactory = ExtensionLoader.getExtensionLoader(AdminServerFactory.class).getExtension(DEFAULT_ADMIN_SERVER, false);
-                    if (adminServerFactory == null) {
-                        adminServerFactory = ExtensionLoader.getExtensionLoader(AdminServerFactory.class).getExtension(SECOND_DEFAULT_ADMIN_SERVER);
-                    }
-                }
-
-                // build admin server url
-                URL adminUrl = new URL(MotanGlobalConfigUtil.getConfig(MotanConstants.ADMIN_PROTOCOL, DEFAULT_ADMIN_PROTOCOL), "127.0.0.1", port, "/",
-                        MotanGlobalConfigUtil.getConfigs().entrySet().stream().filter((entry) -> entry.getKey().startsWith("admin.")).collect(Collectors.toMap((entry) -> entry.getKey().substring("admin.".length()), Map.Entry::getValue)));
-
-                // add default command handlers;
-                addDefaultHandlers();
-
-                // add command handler extensions from config
-                addExtHandlers(MotanGlobalConfigUtil.getConfig(MotanConstants.ADMIN_EXT_HANDLERS));
-
-                // add command handler extensions from ENV
-                addExtHandlers(System.getenv(MotanConstants.ENV_MOTAN_ADMIN_EXT_HANDLERS));
-
-                // create admin server
-                AdminServer adminServer = adminServerFactory.createServer(adminUrl, AdminUtil.getDefaultAdminHandler());
-                adminServer.open();
-                LoggerUtil.info("admin server is open. url:" + adminUrl.toFullStr());
-            }
-        } catch (Exception e) {
-            LoggerUtil.error("admin server open fail.", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getAdminPort() {
@@ -72,8 +39,8 @@ public class AdminInitialization implements Initializable {
         }
         // get from env
         port = parsePort(System.getenv(MotanConstants.ENV_MOTAN_ADMIN_PORT));
-
-        if (port < 0) { // get from global configs
+        if (port < 0) {
+            // get from global configs
             port = parsePort(MotanGlobalConfigUtil.getConfig(MotanConstants.ADMIN_PORT));
         }
         // default admin port

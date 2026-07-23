@@ -13,12 +13,12 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.model;
 
 import java.util.Date;
 
 public class OperationRecord {
+
     private Integer id;
 
     private String operator;
@@ -34,58 +34,58 @@ public class OperationRecord {
     private Date createTime;
 
     public Integer getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(Integer id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOperator() {
-        return operator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOperator(String operator) {
-        this.operator = operator == null ? null : operator.trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type == null ? null : type.trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getGroupName() {
-        return groupName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGroupName(String groupName) {
-        this.groupName = groupName == null ? null : groupName.trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCommand() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCommand(String command) {
-        this.command = command == null ? null : command.trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Byte getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatus(Byte status) {
-        this.status = status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getCreateTime() {
-        return createTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

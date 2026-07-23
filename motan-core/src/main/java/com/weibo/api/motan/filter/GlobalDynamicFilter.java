@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.filter;
 
 import com.alibaba.fastjson.JSON;
@@ -32,40 +31,36 @@ import com.weibo.api.motan.rpc.Response;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.regex.Pattern;
 
 /**
  * @author zhanglei28
  */
 @SpiMeta(name = "globalDynamicFilter")
-@Activation(sequence = 25, key = {MotanConstants.NODE_TYPE_SERVICE, MotanConstants.NODE_TYPE_REFERER})
+@Activation(sequence = 25, key = { MotanConstants.NODE_TYPE_SERVICE, MotanConstants.NODE_TYPE_REFERER })
 public class GlobalDynamicFilter implements Filter {
-    private static volatile ConditionFilter dynamicFilter; // only supports globally unique dynamic filter。
+
+    // only supports globally unique dynamic filter。
+    private static volatile ConditionFilter dynamicFilter;
 
     @Override
     public Response filter(Caller<?> caller, Request request) {
-        Filter temp = dynamicFilter;
-        if (temp != null) {
-            return temp.filter(caller, request);
-        }
-        return caller.call(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Allow to set null to remove the filter.
     public static synchronized ConditionFilter setDynamicFilter(ConditionFilter conditionFilter) {
-        ConditionFilter old = dynamicFilter;
-        dynamicFilter = conditionFilter;
-        LoggerUtil.info("[GlobalDynamicFilter] setDynamicFilter: " + (conditionFilter == null ? "null" : conditionFilter.toString()) + ", old: " + (old == null ? "null" : old.toString()));
-        return old;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ConditionFilter getDynamicFilter() {
-        return dynamicFilter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class ConditionFilter implements Filter {
+
         private final Filter innerFilter;
+
         private final Condition condition;
 
         private final String filterName;
@@ -89,42 +84,43 @@ public class GlobalDynamicFilter implements Filter {
 
         @Override
         public Response filter(Caller<?> caller, Request request) {
-            if (condition == null || condition.match(caller, request)) {
-                return innerFilter.filter(caller, request);
-            }
-            return caller.call(request);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public JSONObject toJson() {
-            JSONObject jsonObject = new JSONObject();
-            jsonObject.put("filterName", filterName);
-            jsonObject.put("conditionString", conditionString);
-            return jsonObject;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String toString() {
-            return "[filterName:" + filterName + ", conditionString:" + conditionString + "]";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class Condition {
+
         public static final String SIDE_SERVER = "server";
+
         public static final String SIDE_CLIENT = "client";
-        private String side; // server/client. when the field is empty, it means no limit
-        private String service; // regular expression matching
-        private String method; // regular expression matching
-        private String ip; // prefix matching
+
+        // server/client. when the field is empty, it means no limit
+        private String side;
+
+        // regular expression matching
+        private String service;
+
+        // regular expression matching
+        private String method;
+
+        // prefix matching
+        private String ip;
 
         private Pattern servicePattern;
+
         private Pattern methodPattern;
 
         // build condition from json string
         public static Condition build(String jsonString) {
-            if (StringUtils.isBlank(jsonString)) {
-                return new Condition();
-            }
-            JSONObject jsonObject = JSON.parseObject(jsonString);
-            return new Condition(jsonObject.getString("side"), jsonObject.getString("service"), jsonObject.getString("method"), jsonObject.getString("ip"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Condition() {
@@ -141,67 +137,39 @@ public class GlobalDynamicFilter implements Filter {
 
         // Returns true if the condition is matched, otherwise returns false
         public boolean match(Caller<?> caller, Request request) {
-            boolean isServerSide = caller instanceof Provider;
-            // Determine whether the conditions are matched based on the four attributes of side, service, method, and ip.
-            // If the attribute is empty, the condition is matched by default.
-            if (SIDE_SERVER.equals(side) && !isServerSide
-                    || SIDE_CLIENT.equals(side) && isServerSide) {
-                // The caller does not match the specified side.
-                return false;
-            }
-
-            // Determine whether the service matches the regular expression
-            if (servicePattern != null && !servicePattern.matcher(request.getInterfaceName()).matches()) {
-                return false;
-            }
-
-            // Determine whether the method matches the regular expression
-            if (methodPattern != null && !methodPattern.matcher(request.getMethodName()).matches()) {
-                return false;
-            }
-
-            if (StringUtils.isNotBlank(ip)) {
-                String remoteIp = isServerSide ? MotanFrameworkUtil.getRemoteIpFromRequest(request) : caller.getUrl().getHost();
-                if (remoteIp != null && !remoteIp.startsWith(ip)) {
-                    return false;
-                }
-            }
-
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getSide() {
-            return side;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setSide(String side) {
-            this.side = side;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getService() {
-            return service;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setService(String service) {
-            this.service = service;
-            servicePattern = StringUtils.isBlank(service) ? null : Pattern.compile(service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getMethod() {
-            return method;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setMethod(String method) {
-            this.method = method;
-            methodPattern = StringUtils.isBlank(method) ? null : Pattern.compile(method);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getIp() {
-            return ip;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setIp(String ip) {
-            this.ip = ip;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

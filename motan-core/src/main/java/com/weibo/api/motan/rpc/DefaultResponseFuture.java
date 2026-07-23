@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.rpc;
 
 import com.weibo.api.motan.common.FutureState;
@@ -26,7 +25,6 @@ import com.weibo.api.motan.protocol.rpc.RpcProtocolVersion;
 import com.weibo.api.motan.serialize.DeserializableObject;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
-
 import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.Executor;
@@ -37,19 +35,32 @@ import java.util.concurrent.Executor;
 public class DefaultResponseFuture implements ResponseFuture, Callbackable, Traceable {
 
     protected final Object lock = new Object();
+
     protected volatile FutureState state = FutureState.DOING;
+
     protected Object result = null;
+
     protected Exception exception = null;
 
     protected long createTime = System.currentTimeMillis();
+
     protected int timeout;
+
     protected long processTime = 0;
+
     protected Request request;
+
     protected List<FutureListener> listeners;
+
     protected String remoteInfo;
+
     protected Class<?> returnType;
-    private Map<String, String> attachments;// rpc协议版本兼容时可以回传一些额外的信息
+
+    // rpc协议版本兼容时可以回传一些额外的信息
+    private Map<String, String> attachments;
+
     private final TraceableContext traceableContext = new TraceableContext();
+
     private final DefaultCallbackHolder callbackHolder = new DefaultCallbackHolder();
 
     public DefaultResponseFuture(Request requestObj, int timeout, URL serverUrl) {
@@ -64,192 +75,97 @@ public class DefaultResponseFuture implements ResponseFuture, Callbackable, Trac
         this.remoteInfo = remoteInfo;
     }
 
-
     @Override
-    // for client end
-    public void onSuccess(Response response) {
-        this.result = response.getValue();
-        this.processTime = response.getProcessTime();
-        this.attachments = response.getAttachments();
-        if (response instanceof Traceable) {
-            traceableContext.setReceiveTime(((Traceable) response).getTraceableContext().getReceiveTime());
-            traceableContext.traceInfoMap = ((Traceable) response).getTraceableContext().getTraceInfoMap();
-        }
-
-        done();
+    public // for client end
+    void onSuccess(Response response) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    // for client end
-    public void onFailure(Response response) {
-        this.exception = response.getException();
-        this.processTime = response.getProcessTime();
-        this.attachments = response.getAttachments();
-
-        done();
+    public // for client end
+    void onFailure(Response response) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    // for server end
-    public void onSuccess(Object value) {
-        this.result = value;
-        done();
+    public // for server end
+    void onSuccess(Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    // for server end
-    public void onFailure(Exception e) {
-        this.exception = e;
-        done();
+    public // for server end
+    void onFailure(Exception e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getValue() {
-        synchronized (lock) {
-            if (!isDoing()) {
-                return getValueOrThrowable();
-            }
-
-            if (timeout <= 0) {
-                try {
-                    lock.wait();
-                } catch (Exception e) {
-                    cancel(new MotanServiceException(this.getClass().getName() + " getValue InterruptedException : "
-                            + MotanFrameworkUtil.toString(request) + " cost=" + (System.currentTimeMillis() - createTime), e));
-                }
-
-                return getValueOrThrowable();
-            } else {
-                long waitTime = timeout - (System.currentTimeMillis() - createTime);
-
-                if (waitTime > 0) {
-                    for (; ; ) {
-                        try {
-                            lock.wait(waitTime);
-                        } catch (InterruptedException ignore) {
-                        }
-
-                        if (!isDoing()) {
-                            break;
-                        } else {
-                            waitTime = timeout - (System.currentTimeMillis() - createTime);
-                            if (waitTime <= 0) {
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                if (isDoing()) {
-                    timeoutSoCancel();
-                }
-            }
-            return getValueOrThrowable();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Exception getException() {
-        return exception;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean cancel() {
-        Exception e =
-                new MotanServiceException(this.getClass().getName() + " task cancel: remote info =" + remoteInfo + " "
-                        + MotanFrameworkUtil.toString(request) + " cost=" + (System.currentTimeMillis() - createTime));
-        return cancel(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean cancel(Exception e) {
-        synchronized (lock) {
-            if (!isDoing()) {
-                return false;
-            }
-
-            state = FutureState.CANCELLED;
-            exception = e;
-            lock.notifyAll();
-        }
-
-        notifyListeners();
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCancelled() {
-        return state.isCancelledState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDone() {
-        return state.isDoneState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSuccess() {
-        return isDone() && (exception == null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addListener(FutureListener listener) {
-        if (listener == null) {
-            throw new NullPointerException("FutureListener is null");
-        }
-
-        boolean notifyNow = false;
-        synchronized (lock) {
-            if (!isDoing()) {
-                notifyNow = true;
-            } else {
-                if (listeners == null) {
-                    listeners = new ArrayList<>(1);
-                }
-
-                listeners.add(listener);
-            }
-        }
-
-        if (notifyNow) {
-            notifyListener(listener);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getCreateTime() {
-        return createTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setReturnType(Class<?> clazz) {
-        this.returnType = clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getRequestObj() {
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FutureState getState() {
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void timeoutSoCancel() {
         this.processTime = System.currentTimeMillis() - createTime;
-
         synchronized (lock) {
             if (!isDoing()) {
                 return;
             }
-
             state = FutureState.CANCELLED;
-            exception =
-                    new MotanServiceException(this.getClass().getName() + " request timeout: remote info =" + remoteInfo
-                            + " " + MotanFrameworkUtil.toString(request) + " cost=" + (System.currentTimeMillis() - createTime),
-                            MotanErrorMsgConstant.SERVICE_TIMEOUT, false);
-
+            exception = new MotanServiceException(this.getClass().getName() + " request timeout: remote info =" + remoteInfo + " " + MotanFrameworkUtil.toString(request) + " cost=" + (System.currentTimeMillis() - createTime), MotanErrorMsgConstant.SERVICE_TIMEOUT, false);
             lock.notifyAll();
         }
-
         notifyListeners();
     }
 
@@ -274,28 +190,17 @@ public class DefaultResponseFuture implements ResponseFuture, Callbackable, Trac
     }
 
     protected boolean done() {
-        synchronized (lock) {
-            if (!isDoing()) {
-                return false;
-            }
-
-            state = FutureState.DONE;
-            lock.notifyAll();
-        }
-
-        notifyListeners();
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getRequestId() {
-        return this.request.getRequestId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object getValueOrThrowable() {
         if (exception != null) {
-            throw (exception instanceof RuntimeException) ? (RuntimeException) exception : new MotanServiceException(
-                    exception.getMessage(), exception);
+            throw (exception instanceof RuntimeException) ? (RuntimeException) exception : new MotanServiceException(exception.getMessage(), exception);
         }
         if (result != null && returnType != null && result instanceof DeserializableObject) {
             try {
@@ -310,67 +215,66 @@ public class DefaultResponseFuture implements ResponseFuture, Callbackable, Trac
 
     @Override
     public long getProcessTime() {
-        return processTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProcessTime(long time) {
-        this.processTime = time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTimeout() {
-        return timeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> getAttachments() {
-        return attachments != null ? attachments : Collections.emptyMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAttachment(String key, String value) {
-        if (this.attachments == null) {
-            this.attachments = new HashMap<>();
-        }
-        this.attachments.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getRpcProtocolVersion() {
-        return RpcProtocolVersion.VERSION_1.getVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setRpcProtocolVersion(byte rpcProtocolVersion) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TraceableContext getTraceableContext() {
-        return traceableContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSerializeNumber(int number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSerializeNumber() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addFinishCallback(Runnable runnable, Executor executor) {
-        callbackHolder.addFinishCallback(runnable, executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onFinish() {
-        callbackHolder.onFinish();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Callbackable getCallbackHolder() {
-        return callbackHolder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

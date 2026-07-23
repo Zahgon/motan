@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.protocol;
 
 import com.weibo.api.motan.exception.MotanErrorMsgConstant;
@@ -21,83 +20,36 @@ import com.weibo.api.motan.exception.MotanFrameworkException;
 import com.weibo.api.motan.rpc.*;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
-
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * abstract protocol
- * 
+ *
  * @author maijunsheng
- * 
  */
 public abstract class AbstractProtocol implements Protocol {
+
     protected ConcurrentHashMap<String, Exporter<?>> exporterMap = new ConcurrentHashMap<String, Exporter<?>>();
 
     public Map<String, Exporter<?>> getExporterMap() {
-        return Collections.unmodifiableMap(exporterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <T> Exporter<T> export(Provider<T> provider, URL url) {
-        if (url == null) {
-            throw new MotanFrameworkException(this.getClass().getSimpleName() + " export Error: url is null",
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-        }
-
-        if (provider == null) {
-            throw new MotanFrameworkException(this.getClass().getSimpleName() + " export Error: provider is null, url=" + url,
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-        }
-
-        String protocolKey = MotanFrameworkUtil.getProtocolKey(url);
-
-        synchronized (exporterMap) {
-            Exporter<T> exporter = (Exporter<T>) exporterMap.get(protocolKey);
-
-            if (exporter != null) {
-                throw new MotanFrameworkException(this.getClass().getSimpleName() + " export Error: service already exist, url=" + url,
-                        MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-            }
-
-            exporter = createExporter(provider, url);
-            exporter.init();
-
-            protocolKey =  MotanFrameworkUtil.getProtocolKey(url);// rebuild protocolKey，maybe port change when using random port
-            exporterMap.put(protocolKey, exporter);
-
-            LoggerUtil.info(this.getClass().getSimpleName() + " export Success: url=" + url);
-
-            return exporter;
-        }
-
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> Referer<T> refer(Class<T> clz, URL url) {
-        return refer(clz, url, url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Referer<T> refer(Class<T> clz, URL url, URL serviceUrl) {
-        if (url == null) {
-            throw new MotanFrameworkException(this.getClass().getSimpleName() + " refer Error: url is null",
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-        }
-
-        if (clz == null) {
-            throw new MotanFrameworkException(this.getClass().getSimpleName() + " refer Error: class is null, url=" + url,
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-        }
-        long start = System.currentTimeMillis();
-        Referer<T> referer = createReferer(clz, url, serviceUrl);
-        referer.init();
-
-        LoggerUtil.info(this.getClass().getSimpleName() + " refer Success: url=" + url + ", cost:" + (System.currentTimeMillis() - start));
-
-        return referer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract <T> Exporter<T> createExporter(Provider<T> provider, URL url);
@@ -106,18 +58,6 @@ public abstract class AbstractProtocol implements Protocol {
 
     @Override
     public void destroy() {
-        for (String key : exporterMap.keySet()) {
-            Node node = exporterMap.remove(key);
-
-            if (node != null) {
-                try {
-                    node.destroy();
-
-                    LoggerUtil.info(this.getClass().getSimpleName() + " destroy node Success: " + node);
-                } catch (Throwable t) {
-                    LoggerUtil.error(this.getClass().getSimpleName() + " destroy Error", t);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

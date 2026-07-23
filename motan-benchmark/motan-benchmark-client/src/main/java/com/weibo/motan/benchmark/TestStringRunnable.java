@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.benchmark;
 
 import java.util.concurrent.CountDownLatch;
@@ -21,6 +20,7 @@ import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class TestStringRunnable extends AbstractClientRunnable {
+
     private String str;
 
     public TestStringRunnable(BenchmarkService service, String params, CyclicBarrier barrier, CountDownLatch latch, long startTime, long endTime) {
@@ -36,7 +36,6 @@ public class TestStringRunnable extends AbstractClientRunnable {
 
     @Override
     protected Object call(BenchmarkService benchmarkService) {
-        Object result = benchmarkService.echoService(str);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

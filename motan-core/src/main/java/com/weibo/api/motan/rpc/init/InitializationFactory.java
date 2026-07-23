@@ -14,54 +14,33 @@
 package com.weibo.api.motan.rpc.init;
 
 import java.util.List;
-
 import com.weibo.api.motan.core.extension.ExtensionLoader;
 import com.weibo.api.motan.util.LoggerUtil;
 
 /**
- * 
  * @Description Initializable factory. Initializable.init() will be called before spring bean init.
  *              U can custom Initializable by SPI to do smthing before rpc start. all Initializable
  *              will be init in default. U can set sequence by annotation @see
  *              com.weibo.api.motan.core.extension.Activation
  * @author zhanglei
  * @date 2016-6-15
- *
  */
 public class InitializationFactory {
+
     private static boolean inited = false;
+
     private static Initializable instance = new AllSpiInitialization();
 
     public static Initializable getInitialization() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class AllSpiInitialization implements Initializable {
 
         @Override
-        // find all initilizable spi and init it.
-        public synchronized void init() {
-            if (!inited) {
-                try {
-                    LoggerUtil.info("AllSpiInitialization init.");
-                    ExtensionLoader<Initializable> extensionLoader = ExtensionLoader.getExtensionLoader(Initializable.class);
-                    List<Initializable> allInit = extensionLoader.getExtensions(null);
-                    if (allInit != null && !allInit.isEmpty()) {
-                        for (Initializable initializable : allInit) {
-                            try {
-                                initializable.init();
-                                LoggerUtil.info(initializable.getClass().getName() + " is init.");
-                            } catch (Exception initErr) {
-                                LoggerUtil.error(initializable.getClass().getName() + " init fail!", initErr);
-                            }
-                        }
-                    }
-                    inited = true;
-                    LoggerUtil.info("AllSpiInitialization init finish.");
-                } catch (Exception e) {
-                    LoggerUtil.error("Initializable spi init fail!", e);;
-                }
-            }
+        public synchronized // find all initilizable spi and init it.
+        void init() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

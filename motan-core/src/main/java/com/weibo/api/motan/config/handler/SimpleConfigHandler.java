@@ -13,12 +13,10 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config.handler;
 
 import java.util.Collection;
 import java.util.List;
-
 import com.weibo.api.motan.cluster.support.ClusterSupport;
 import com.weibo.api.motan.common.MotanConstants;
 import com.weibo.api.motan.common.URLParamType;
@@ -41,77 +39,45 @@ import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MeshProxyUtil;
 
-
 /**
  * Handle refUrl to get referers, assemble to a cluster, create a proxy
  *
  * @author fishermen
  * @version V1.0 created at: 2013-5-31
  */
-
 @SpiMeta(name = MotanConstants.DEFAULT_VALUE)
 public class SimpleConfigHandler implements ConfigHandler {
 
     @Override
     public <T> ClusterSupport<T> buildClusterSupport(Class<T> interfaceClass, List<URL> registryUrls, URL refUrl) {
-        ClusterSupport<T> clusterSupport = new ClusterSupport<T>(interfaceClass, MeshProxyUtil.processMeshProxy(registryUrls, refUrl, false), refUrl);
-        clusterSupport.init();
-
-        return clusterSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T refer(Class<T> interfaceClass, List<Caller<T>> callers, String proxyType) {
-        ProxyFactory proxyFactory = ExtensionLoader.getExtensionLoader(ProxyFactory.class).getExtension(proxyType);
-        return proxyFactory.getProxy(interfaceClass, callers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Exporter<T> export(Class<T> interfaceClass, T ref, List<URL> registryUrls, URL serviceUrl) {
-        // export service
-        // 利用protocol decorator来增加filter特性
-        String protocolName = serviceUrl.getParameter(URLParamType.protocol.getName(), URLParamType.protocol.getValue());
-        Protocol orgProtocol = ExtensionLoader.getExtensionLoader(Protocol.class).getExtension(protocolName);
-        Provider<T> provider = getProvider(orgProtocol, ref, serviceUrl, interfaceClass);
-
-        Protocol protocol = new ProtocolFilterDecorator(orgProtocol);
-        Exporter<T> exporter = protocol.export(provider, serviceUrl);
-
-        // register service
-        register(MeshProxyUtil.processMeshProxy(registryUrls, serviceUrl, true), serviceUrl);
-
-        return exporter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> Provider<T> getProvider(Protocol protocol, T proxyImpl, URL url, Class<T> clz) {
-        if (protocol instanceof ProviderFactory) {
-            return ((ProviderFactory) protocol).newProvider(proxyImpl, url, clz);
-        } else {
-            return new DefaultProvider<T>(proxyImpl, url, clz);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> void unexport(List<Exporter<T>> exporters, Collection<URL> registryUrls) {
-        for (Exporter<T> exporter : exporters) {
-            try {
-                unRegister(registryUrls, exporter.getUrl());
-                exporter.unexport();
-            } catch (Exception e) {
-                LoggerUtil.warn("Exception when unexport exporters:" + exporters);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void register(List<URL> registryUrls, URL serviceUrl) {
-
         for (URL url : registryUrls) {
             // 根据check参数的设置，register失败可能会抛异常，上层应该知晓
             RegistryFactory registryFactory = ExtensionLoader.getExtensionLoader(RegistryFactory.class).getExtension(url.getProtocol(), false);
             if (registryFactory == null) {
-                throw new MotanFrameworkException(new MotanErrorMsg(500, MotanErrorMsgConstant.FRAMEWORK_REGISTER_ERROR_CODE,
-                        "register error! Could not find extension for registry protocol:" + url.getProtocol()
-                                + ", make sure registry module for " + url.getProtocol() + " is in classpath!"));
+                throw new MotanFrameworkException(new MotanErrorMsg(500, MotanErrorMsgConstant.FRAMEWORK_REGISTER_ERROR_CODE, "register error! Could not find extension for registry protocol:" + url.getProtocol() + ", make sure registry module for " + url.getProtocol() + " is in classpath!"));
             }
             Registry registry = registryFactory.getRegistry(url);
             registry.register(serviceUrl);
@@ -130,6 +96,4 @@ public class SimpleConfigHandler implements ConfigHandler {
             }
         }
     }
-
-
 }

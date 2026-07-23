@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.demo.server;
 
 import com.weibo.api.motan.exception.MotanServiceException;
@@ -21,52 +20,31 @@ import com.weibo.api.motan.rpc.ResponseFuture;
 import com.weibo.api.motan.util.AsyncUtil;
 import com.weibo.motan.demo.service.MotanDemoServiceAsync;
 import com.weibo.motan.demo.service.model.User;
-
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MotanDemoServiceAsyncImpl implements MotanDemoServiceAsync {
+
     ExecutorService testExecutorService = Executors.newCachedThreadPool();
 
     @Override
     public String hello(String name) throws MotanServiceException {
-        System.out.println(name);
-        return "Hello " + name + "!";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public User rename(User user, String name) {
-        Objects.requireNonNull(user);
-        System.out.println(user.getId() + " rename " + user.getName() + " to " + name);
-        user.setName(name);
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResponseFuture helloAsync(String name) {
-        System.out.println("in async hello");
-        final ResponseFuture motanResponseFuture = AsyncUtil.createResponseFutureForServerEnd();
-        testExecutorService.submit(() -> motanResponseFuture.onSuccess(this.hello(name)));
-        return motanResponseFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResponseFuture renameAsync(User user, String name) {
-        System.out.println("in async rename");
-        final ResponseFuture motanResponseFuture = AsyncUtil.createResponseFutureForServerEnd();
-        testExecutorService.submit(() -> {
-            try {
-                Thread.sleep(20);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            try {
-                motanResponseFuture.onSuccess(this.rename(user, name));
-            } catch (Exception e) {
-                motanResponseFuture.onFailure(e);
-            }
-        });
-        return motanResponseFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

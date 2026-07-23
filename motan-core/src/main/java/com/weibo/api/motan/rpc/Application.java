@@ -13,19 +13,17 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 /**
- * 
  */
 package com.weibo.api.motan.rpc;
 
 /**
  * @author bozheng
- * 
  */
 public class Application {
 
     private String application;
+
     private String module;
 
     public Application(String application, String module) {
@@ -34,19 +32,18 @@ public class Application {
     }
 
     public String getApplication() {
-        return application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setApplication(String application) {
-        this.application = application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getModule() {
-        return module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setModule(String module) {
-        this.module = module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

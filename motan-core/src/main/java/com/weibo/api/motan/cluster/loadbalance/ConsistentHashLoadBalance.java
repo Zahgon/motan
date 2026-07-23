@@ -13,14 +13,12 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.cluster.loadbalance;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
 import com.weibo.api.motan.common.MotanConstants;
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.rpc.Referer;
@@ -28,7 +26,6 @@ import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.util.MathUtil;
 
 /**
- * 
  * Use consistent hash to choose referer
  *
  * @author fishermen
@@ -41,43 +38,17 @@ public class ConsistentHashLoadBalance<T> extends AbstractLoadBalance<T> {
 
     @Override
     public void onRefresh(List<Referer<T>> referers) {
-        super.onRefresh(referers);
-        List<Referer<T>> tempRefers = new ArrayList<Referer<T>>();
-        if (!referers.isEmpty()) {
-            List<Referer<T>> copyReferers = new ArrayList<Referer<T>>(referers);
-            for (int i = 0; i < MotanConstants.DEFAULT_CONSISTENT_HASH_BASE_LOOP; i++) {
-                Collections.shuffle(copyReferers);
-                for (Referer<T> ref : copyReferers) {
-                    tempRefers.add(ref);
-                }
-            }
-        }
-        consistentHashReferers = tempRefers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Referer<T> doSelect(Request request) {
-        int hash = getHash(request);
-        Referer<T> ref;
-        for (int i = 0; i < getReferers().size(); i++) {
-            ref = consistentHashReferers.get((hash + i) % consistentHashReferers.size());
-            if (ref.isAvailable()) {
-                return ref;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doSelectToHolder(Request request, List<Referer<T>> refersHolder) {
-        List<Referer<T>> referers = getReferers();
-        int hash = getHash(request);
-        for (int i = 0; i < referers.size(); i++) {
-            Referer<T> ref = consistentHashReferers.get((hash + i) % consistentHashReferers.size());
-            if (ref.isAvailable()) {
-                refersHolder.add(ref);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getHash(Request request) {
@@ -89,6 +60,4 @@ public class ConsistentHashLoadBalance<T> extends AbstractLoadBalance<T> {
         }
         return MathUtil.getNonNegative(hashcode);
     }
-
-
 }

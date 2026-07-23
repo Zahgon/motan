@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 
@@ -18,24 +17,20 @@ public class ZkClientWrapper {
 
     @Value("${registry.url}")
     private String registryUrl;
+
     private ZkClient zkClient;
 
     @PostConstruct
     void init() {
-        try {
-            zkClient = new ZkClient(registryUrl, 10000, 10000, new StringSerializer());
-        } catch (Exception e) {
-            throw new MotanFrameworkException("Fail to connect zookeeper, cause: " + e.getMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @PreDestroy
     void destory() {
-        zkClient = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ZkClient getZkClient() {
-        return zkClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

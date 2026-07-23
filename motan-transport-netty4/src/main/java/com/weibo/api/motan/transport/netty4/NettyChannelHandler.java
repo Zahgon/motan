@@ -19,7 +19,6 @@ import io.netty.channel.ChannelDuplexHandler;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
-
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.util.Map;
@@ -30,9 +29,13 @@ import java.util.concurrent.ThreadPoolExecutor;
  * @author sunnights
  */
 public class NettyChannelHandler extends ChannelDuplexHandler {
+
     private ThreadPoolExecutor threadPoolExecutor;
+
     private MessageHandler messageHandler;
+
     private Channel channel;
+
     private Codec codec;
 
     public NettyChannelHandler(Channel channel, MessageHandler messageHandler) {
@@ -41,8 +44,7 @@ public class NettyChannelHandler extends ChannelDuplexHandler {
         codec = ExtensionLoader.getExtensionLoader(Codec.class).getExtension(channel.getUrl().getParameter(URLParamType.codec.getName(), URLParamType.codec.getValue()));
     }
 
-    public NettyChannelHandler(Channel channel, MessageHandler messageHandler,
-                               ThreadPoolExecutor threadPoolExecutor) {
+    public NettyChannelHandler(Channel channel, MessageHandler messageHandler, ThreadPoolExecutor threadPoolExecutor) {
         this.channel = channel;
         this.messageHandler = messageHandler;
         this.threadPoolExecutor = threadPoolExecutor;
@@ -64,36 +66,13 @@ public class NettyChannelHandler extends ChannelDuplexHandler {
 
     @Override
     public void channelRead(final ChannelHandlerContext ctx, final Object msg) {
-        if (msg instanceof NettyMessage) {
-            if (threadPoolExecutor != null) {
-                try {
-                    threadPoolExecutor.execute(() -> processMessage(ctx, ((NettyMessage) msg)));
-                } catch (RejectedExecutionException rejectException) {
-                    if (((NettyMessage) msg).isRequest()) {
-                        rejectMessage(ctx, (NettyMessage) msg);
-                    } else {
-                        LoggerUtil.warn("process thread pool is full, run in io thread, active={} poolSize={} corePoolSize={} maxPoolSize={} taskCount={} requestId={}",
-                                threadPoolExecutor.getActiveCount(), threadPoolExecutor.getPoolSize(), threadPoolExecutor.getCorePoolSize(),
-                                threadPoolExecutor.getMaximumPoolSize(), threadPoolExecutor.getTaskCount(), ((NettyMessage) msg).getRequestId());
-                        processMessage(ctx, (NettyMessage) msg);
-                    }
-                }
-            } else {
-                processMessage(ctx, (NettyMessage) msg);
-            }
-        } else {
-            LoggerUtil.error("NettyChannelHandler messageReceived type not support: class=" + msg.getClass());
-            throw new MotanFrameworkException("NettyChannelHandler messageReceived type not support: class=" + msg.getClass());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void rejectMessage(ChannelHandlerContext ctx, NettyMessage msg) {
         if (msg.isRequest()) {
             sendResponse(ctx, MotanFrameworkUtil.buildErrorResponse(msg.getRequestId(), msg.getVersion().getVersion(), new MotanServiceException("process thread pool is full, reject by server: " + ctx.channel().localAddress(), MotanErrorMsgConstant.SERVICE_REJECT, false)), false);
-
-            LoggerUtil.error("process thread pool is full, reject, active={} poolSize={} corePoolSize={} maxPoolSize={} taskCount={} requestId={}",
-                    threadPoolExecutor.getActiveCount(), threadPoolExecutor.getPoolSize(), threadPoolExecutor.getCorePoolSize(),
-                    threadPoolExecutor.getMaximumPoolSize(), threadPoolExecutor.getTaskCount(), msg.getRequestId());
+            LoggerUtil.error("process thread pool is full, reject, active={} poolSize={} corePoolSize={} maxPoolSize={} taskCount={} requestId={}", threadPoolExecutor.getActiveCount(), threadPoolExecutor.getPoolSize(), threadPoolExecutor.getCorePoolSize(), threadPoolExecutor.getMaximumPoolSize(), threadPoolExecutor.getTaskCount(), msg.getRequestId());
             if (channel instanceof NettyServer) {
                 ((NettyServer) channel).getRejectCounter().incrementAndGet();
             }
@@ -148,7 +127,8 @@ public class NettyChannelHandler extends ChannelDuplexHandler {
                 LoggerUtil.error("NettyChannelHandler processRequest fail! request:" + MotanFrameworkUtil.toString(request), e);
                 result = MotanFrameworkUtil.buildErrorResponse(request, new MotanServiceException("process request fail. errMsg:" + e.getMessage()));
             }
-            if (result instanceof ResponseFuture) { // async server result
+            if (result instanceof ResponseFuture) {
+                // async server result
                 processAsyncResult(ctx, (ResponseFuture) result, request, processStartTime);
             } else {
                 DefaultResponse response;
@@ -197,7 +177,8 @@ public class NettyChannelHandler extends ChannelDuplexHandler {
                     MotanFrameworkUtil.logEvent(response, MotanConstants.TRACE_SSEND, System.currentTimeMillis());
                     response.onFinish();
                 });
-            } else { // execute the onFinish method of response if write fail
+            } else {
+                // execute the onFinish method of response if write fail
                 response.onFinish();
             }
         }
@@ -209,19 +190,16 @@ public class NettyChannelHandler extends ChannelDuplexHandler {
 
     @Override
     public void channelActive(ChannelHandlerContext ctx) throws Exception {
-        LoggerUtil.info("NettyChannelHandler channelActive: remote={} local={}", ctx.channel().remoteAddress(), ctx.channel().localAddress());
-        ctx.fireChannelActive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-        LoggerUtil.info("NettyChannelHandler channelInactive: remote={} local={}", ctx.channel().remoteAddress(), ctx.channel().localAddress());
-        ctx.fireChannelInactive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-        LoggerUtil.error("NettyChannelHandler exceptionCaught: remote={} local={} event={}", ctx.channel().remoteAddress(), ctx.channel().localAddress(), cause.getMessage(), cause);
-        ctx.channel().close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

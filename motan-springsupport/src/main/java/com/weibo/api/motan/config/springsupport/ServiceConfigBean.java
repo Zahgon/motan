@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config.springsupport;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -28,18 +27,12 @@ import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.*;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.event.ContextRefreshedEvent;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public class ServiceConfigBean<T> extends ServiceConfig<T>
-        implements
-        BeanFactoryAware,
-        InitializingBean,
-        DisposableBean,
-        ApplicationListener<ContextRefreshedEvent> {
+public class ServiceConfigBean<T> extends ServiceConfig<T> implements BeanFactoryAware, InitializingBean, DisposableBean, ApplicationListener<ContextRefreshedEvent> {
 
     private static final long serialVersionUID = -7247592395983804440L;
 
@@ -47,31 +40,22 @@ public class ServiceConfigBean<T> extends ServiceConfig<T>
 
     @Override
     public void destroy() throws Exception {
-        unexport();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterPropertiesSet() throws Exception {
-
-        // 注意:basicConfig需要首先配置，因为其他可能会依赖于basicConfig的配置
-        checkAndConfigBasicConfig();
-        checkAndConfigExport();
-        checkAndConfigRegistry();
-
-        // 等spring初始化完毕后，再export服务
-        // export();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-        this.beanFactory = beanFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onApplicationEvent(ContextRefreshedEvent event) {
-        if (!getExported().get()) {
-            export();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,9 +66,7 @@ public class ServiceConfigBean<T> extends ServiceConfig<T>
             if (MotanNamespaceHandler.basicServiceConfigDefineNames.size() == 0) {
                 if (beanFactory instanceof ListableBeanFactory) {
                     ListableBeanFactory listableBeanFactory = (ListableBeanFactory) beanFactory;
-                    String[] basicServiceConfigNames = listableBeanFactory.getBeanNamesForType
-                            (BasicServiceInterfaceConfig
-                                    .class);
+                    String[] basicServiceConfigNames = listableBeanFactory.getBeanNamesForType(BasicServiceInterfaceConfig.class);
                     MotanNamespaceHandler.basicServiceConfigDefineNames.addAll(Arrays.asList(basicServiceConfigNames));
                 }
             }
@@ -106,14 +88,12 @@ public class ServiceConfigBean<T> extends ServiceConfig<T>
      * 检查是否已经装配export，如果没有则到basicConfig查找
      */
     private void checkAndConfigExport() {
-        if (StringUtils.isBlank(getExport()) && getBasicService() != null
-                && !StringUtils.isBlank(getBasicService().getExport())) {
+        if (StringUtils.isBlank(getExport()) && getBasicService() != null && !StringUtils.isBlank(getBasicService().getExport())) {
             setExport(getBasicService().getExport());
             if (getBasicService().getProtocols() != null) {
                 setProtocols(new ArrayList<ProtocolConfig>(getBasicService().getProtocols()));
             }
         }
-
         if (CollectionUtil.isEmpty(getProtocols()) && StringUtils.isNotEmpty(getExport())) {
             Map<String, Integer> exportMap = ConfigUtil.parseExport(export);
             if (!exportMap.isEmpty()) {
@@ -128,19 +108,16 @@ public class ServiceConfigBean<T> extends ServiceConfig<T>
                         if (MotanConstants.PROTOCOL_MOTAN.equals(p)) {
                             proto = MotanFrameworkUtil.getDefaultProtocolConfig();
                         } else {
-                            throw new MotanFrameworkException(String.format("cann't find %s ProtocolConfig bean! export:%s", p, export),
-                                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
+                            throw new MotanFrameworkException(String.format("cann't find %s ProtocolConfig bean! export:%s", p, export), MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
                         }
                     }
-
                     protos.add(proto);
                 }
                 setProtocols(protos);
             }
         }
         if (StringUtils.isEmpty(getExport()) || CollectionUtil.isEmpty(getProtocols())) {
-            throw new MotanFrameworkException(String.format("%s ServiceConfig must config right export value!", getInterface().getName()),
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
+            throw new MotanFrameworkException(String.format("%s ServiceConfig must config right export value!", getInterface().getName()), MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
         }
     }
 
@@ -148,8 +125,7 @@ public class ServiceConfigBean<T> extends ServiceConfig<T>
      * 检查并配置registry
      */
     private void checkAndConfigRegistry() {
-        if (CollectionUtil.isEmpty(getRegistries()) && getBasicService() != null
-                && !CollectionUtil.isEmpty(getBasicService().getRegistries())) {
+        if (CollectionUtil.isEmpty(getRegistries()) && getBasicService() != null && !CollectionUtil.isEmpty(getBasicService().getRegistries())) {
             setRegistries(getBasicService().getRegistries());
         }
         if (CollectionUtil.isEmpty(getRegistries())) {

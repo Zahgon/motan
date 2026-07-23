@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.cluster.loadbalance;
 
 import com.weibo.api.motan.rpc.Referer;
@@ -28,8 +27,10 @@ import com.weibo.api.motan.rpc.Request;
  * @date 2024/3/26.
  */
 interface Selector<T> {
+
     Referer<T> select(Request request);
 
     default void destroy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.protocol.v2motan;
 
 import com.weibo.api.motan.common.URLParamType;
@@ -28,9 +27,7 @@ import com.weibo.api.motan.rpc.*;
 import com.weibo.api.motan.transport.ProviderMessageRouter;
 import com.weibo.api.motan.transport.TransportException;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.concurrent.ConcurrentHashMap;
-
 import static com.weibo.api.motan.common.MotanConstants.M2_PROXY_PROTOCOL;
 
 /**
@@ -41,24 +38,17 @@ import static com.weibo.api.motan.common.MotanConstants.M2_PROXY_PROTOCOL;
 public class MotanV2Protocol extends AbstractProtocol {
 
     public static final String DEFAULT_CODEC = "motan2";
+
     private ConcurrentHashMap<String, ProviderMessageRouter> ipPort2RequestRouter = new ConcurrentHashMap<String, ProviderMessageRouter>();
 
     @Override
     protected <T> Exporter<T> createExporter(Provider<T> provider, URL url) {
-        String codec = url.getParameter(URLParamType.codec.getName());
-        // motan-compatible as default codec at server end.
-        // When codec=motan2 is set, compatibility with the motan1 protocol can be cancelled
-        if (StringUtils.isBlank(codec) || codec.equals("compressMotan")
-                || codec.equals("motan")) {
-            url.getParameters().put(URLParamType.codec.getName(), "motan-compatible");
-        }
-        return new DefaultRpcExporter<T>(provider, url, this.ipPort2RequestRouter, this.exporterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected <T> Referer<T> createReferer(Class<T> clz, URL url, URL serviceUrl) {
-        setDefaultCodec(url);
-        return new V2RpcReferer<T>(clz, url, serviceUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setDefaultCodec(URL url) {
@@ -82,15 +72,7 @@ public class MotanV2Protocol extends AbstractProtocol {
 
         @Override
         protected Response doCall(Request request) {
-            try {
-                // use server end group
-                request.setAttachment(URLParamType.group.getName(), serviceUrl.getGroup());
-                request.setAttachment(M2_PROXY_PROTOCOL, this.url.getProtocol()); // add proxy protocol for request agent
-                return client.request(request);
-            } catch (TransportException exception) {
-                throw new MotanServiceException("DefaultRpcReferer call Error: url=" + url.getUri(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 }

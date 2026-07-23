@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
 /**
@@ -22,7 +21,6 @@ package com.weibo.api.motan.config;
  * @author fishermen
  * @version V1.0 created at: 2013-6-13
  */
-
 public abstract class AbstractServiceConfig extends AbstractInterfaceConfig {
 
     private static final long serialVersionUID = 6813734431674659101L;
@@ -30,7 +28,7 @@ public abstract class AbstractServiceConfig extends AbstractInterfaceConfig {
     /**
      * 一个service可以按多个protocol提供服务，不同protocol使用不同port 利用export来设置protocol和port，格式如下：
      * protocol1:port1,protocol2:port2
-     **/
+     */
     protected String export;
 
     /**
@@ -41,26 +39,26 @@ public abstract class AbstractServiceConfig extends AbstractInterfaceConfig {
     protected Boolean registerMeta;
 
     public String getExport() {
-        return export;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExport(String export) {
-        this.export = export;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHost() {
-        return host;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHost(String host) {
-        this.host = host;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getRegisterMeta() {
-        return registerMeta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegisterMeta(Boolean registerMeta) {
-        this.registerMeta = registerMeta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

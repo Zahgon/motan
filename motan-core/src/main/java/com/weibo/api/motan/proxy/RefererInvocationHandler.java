@@ -13,13 +13,11 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.proxy;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.util.List;
-
 import com.weibo.api.motan.exception.MotanServiceException;
 import com.weibo.api.motan.rpc.Caller;
 import com.weibo.api.motan.rpc.DefaultRequest;
@@ -40,21 +38,7 @@ public class RefererInvocationHandler<T> extends AbstractRefererHandler<T> imple
 
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-        if (isLocalMethod(method)) {
-            if ("toString".equals(method.getName())) {
-                return clustersToString();
-            }
-            if ("equals".equals(method.getName())) {
-                return proxyEquals(args[0]);
-            }
-            if ("hashCode".equals(method.getName())) {
-                return this.callers == null ? 0 : this.callers.hashCode();
-            }
-            throw new MotanServiceException("can not invoke local method:" + method.getName());
-        }
-        DefaultRequest request = new DefaultRequest();
-        boolean async = fillDefaultRequest(request, method, args);
-        return invokeRequest(request, getRealReturnType(async, this.clz, method, request.getMethodName()), async);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String clustersToString() {

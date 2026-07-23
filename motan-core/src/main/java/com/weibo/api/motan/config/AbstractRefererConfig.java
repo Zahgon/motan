@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
 import com.weibo.api.motan.transport.MeshClient;
@@ -24,92 +23,98 @@ import com.weibo.api.motan.transport.MeshClient;
  * @author fishermen
  * @version V1.0 created at: 2013-6-13
  */
-
 public abstract class AbstractRefererConfig extends AbstractInterfaceConfig {
 
     private static final long serialVersionUID = -8953815191278008453L;
 
     // 服务接口的mock类SLA
     protected String mean;
+
     protected String p90;
+
     protected String p99;
+
     protected String p999;
+
     protected String errorRate;
 
     protected MeshClient meshClient;
+
     protected String meshClientString;
+
     protected Boolean dynamicMeta;
+
     protected String clusterSelector;
 
     public MeshClient getMeshClient() {
-        return meshClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMeshClient(MeshClient meshClient) {
-        this.meshClient = meshClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMeshClientString() {
-        return meshClientString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMeshClientString(String meshClientString) {
-        this.meshClientString = meshClientString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMean() {
-        return mean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMean(String mean) {
-        this.mean = mean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getP90() {
-        return p90;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setP90(String p90) {
-        this.p90 = p90;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getP99() {
-        return p99;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setP99(String p99) {
-        this.p99 = p99;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getP999() {
-        return p999;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setP999(String p999) {
-        this.p999 = p999;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorRate() {
-        return errorRate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorRate(String errorRate) {
-        this.errorRate = errorRate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getDynamicMeta() {
-        return dynamicMeta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDynamicMeta(Boolean dynamicMeta) {
-        this.dynamicMeta = dynamicMeta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClusterSelector() {
-        return clusterSelector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClusterSelector(String clusterSelector) {
-        this.clusterSelector = clusterSelector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

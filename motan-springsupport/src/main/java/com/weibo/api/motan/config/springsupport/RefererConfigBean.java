@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config.springsupport;
 
 import com.weibo.api.motan.config.BasicRefererInterfaceConfig;
@@ -26,9 +25,7 @@ import com.weibo.api.motan.util.CollectionUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.*;
-
 import java.util.Arrays;
-
 
 public class RefererConfigBean<T> extends RefererConfig<T> implements FactoryBean<T>, BeanFactoryAware, InitializingBean, DisposableBean {
 
@@ -38,39 +35,32 @@ public class RefererConfigBean<T> extends RefererConfig<T> implements FactoryBea
 
     @Override
     public T getObject() throws Exception {
-        return getRef();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getObjectType() {
-        return getInterface();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSingleton() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
-        super.destroy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterPropertiesSet() throws Exception {
-        // basicConfig需要首先配置，因为其他可能会依赖于basicConfig的配置
-        checkAndConfigBasicConfig();
-        if (checkAndConfigMeshClient()) { // 使用MeshClient时不需要检查其他项
-            return;
-        }
-
-        checkAndConfigProtocols();
-        checkAndConfigRegistry();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-        this.beanFactory = beanFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,9 +71,7 @@ public class RefererConfigBean<T> extends RefererConfig<T> implements FactoryBea
             if (MotanNamespaceHandler.basicRefererConfigDefineNames.size() == 0) {
                 if (beanFactory instanceof ListableBeanFactory) {
                     ListableBeanFactory listableBeanFactory = (ListableBeanFactory) beanFactory;
-                    String[] basicRefererConfigNames = listableBeanFactory.getBeanNamesForType
-                            (BasicRefererInterfaceConfig
-                                    .class);
+                    String[] basicRefererConfigNames = listableBeanFactory.getBeanNamesForType(BasicRefererInterfaceConfig.class);
                     MotanNamespaceHandler.basicRefererConfigDefineNames.addAll(Arrays.asList(basicRefererConfigNames));
                 }
             }
@@ -125,8 +113,7 @@ public class RefererConfigBean<T> extends RefererConfig<T> implements FactoryBea
      * 检查是否已经装配protocols，否则按basicConfig--->default路径查找
      */
     private void checkAndConfigProtocols() {
-        if (CollectionUtil.isEmpty(getProtocols()) && getBasicReferer() != null
-                && !CollectionUtil.isEmpty(getBasicReferer().getProtocols())) {
+        if (CollectionUtil.isEmpty(getProtocols()) && getBasicReferer() != null && !CollectionUtil.isEmpty(getBasicReferer().getProtocols())) {
             setProtocols(getBasicReferer().getProtocols());
         }
         if (CollectionUtil.isEmpty(getProtocols())) {
@@ -147,32 +134,7 @@ public class RefererConfigBean<T> extends RefererConfig<T> implements FactoryBea
         }
     }
 
-    /**
-     * 检查并配置registry
-     */
     public void checkAndConfigRegistry() {
-        if (CollectionUtil.isEmpty(getRegistries()) && getBasicReferer() != null
-                && !CollectionUtil.isEmpty(getBasicReferer().getRegistries())) {
-            setRegistries(getBasicReferer().getRegistries());
-        }
-        if (CollectionUtil.isEmpty(getRegistries())) {
-            for (String name : MotanNamespaceHandler.registryDefineNames) {
-                RegistryConfig rc = beanFactory.getBean(name, RegistryConfig.class);
-                if (rc == null) {
-                    continue;
-                }
-                if (MotanNamespaceHandler.registryDefineNames.size() == 1) {
-                    setRegistry(rc);
-                } else if (rc.isDefault() != null && rc.isDefault().booleanValue()) {
-                    setRegistry(rc);
-                }
-            }
-        }
-        if (CollectionUtil.isEmpty(getRegistries())) {
-            setRegistry(MotanFrameworkUtil.getDefaultRegistryConfig());
-        }
-        for (RegistryConfig registryConfig : getRegistries()) {
-            SpringBeanUtil.addRegistryParamBean(registryConfig, beanFactory);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

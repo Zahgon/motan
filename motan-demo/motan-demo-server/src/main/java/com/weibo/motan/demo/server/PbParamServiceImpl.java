@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.motan.demo.server;
 
 import com.weibo.motan.demo.service.PbParamService;
@@ -25,9 +24,10 @@ import io.grpc.examples.routeguide.Point;
 /**
  * Created by zhanglei28 on 2017/9/12.
  */
-public class PbParamServiceImpl implements PbParamService{
+public class PbParamServiceImpl implements PbParamService {
+
     @Override
     public Feature getFeature(Point point) {
-        return Feature.newBuilder().setName("testfeature").setLocation(point).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

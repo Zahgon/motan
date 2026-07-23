@@ -18,82 +18,62 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
-
 import com.weibo.motan.demo.service.YarService;
 
 public class YarServerDemo implements YarService {
 
     public String hello(String name) {
-        System.out.println(name + " invoked rpc service");
-        return "hello " + name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // local
     public static void main(String[] args) throws InterruptedException {
-        ApplicationContext applicationContext = new ClassPathXmlApplicationContext("classpath:motan_demo_server_yar.xml");
-        System.out.println("yar server start...");
-        Thread.sleep(Long.MAX_VALUE);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void testVoid() {
-        System.out.println("in void");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String testArgVoid() {
-        System.out.println("in arg void");
-        return "in arg void";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String testString(String arg) {
-        System.out.println("in String");
-        return arg;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int testInt(int i) {
-        System.out.println("in int");
-        return i;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer testInteger(Integer integer) {
-        System.out.println("in Integer");
-        return integer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean testBoolean(boolean b) {
-        System.out.println("in boolean");
-        return b;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long testLong(long l) {
-        System.out.println("in long");
-        return l;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float testFloat(Float f) {
-        return f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double testDouble(Double d) {
-        return d;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Object> testList(List<Object> list) {
-        System.out.println("in testlist");
-        List<Object> retlist = new ArrayList<Object>(list);
-        Collections.reverse(retlist);
-        return retlist;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> testMap(Map<String, Object> map) {
-        System.out.println("in testmap");
-        Map<String, Object> retmap = new HashMap<String, Object>(map);
-        retmap.put("size", map.size());
-        return retmap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

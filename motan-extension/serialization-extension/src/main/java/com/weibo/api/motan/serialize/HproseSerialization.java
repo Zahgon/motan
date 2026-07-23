@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.serialize;
 
 import com.weibo.api.motan.codec.Serialization;
@@ -21,7 +20,6 @@ import com.weibo.api.motan.core.extension.SpiMeta;
 import hprose.io.ByteBufferStream;
 import hprose.io.HproseReader;
 import hprose.io.HproseWriter;
-
 import java.io.IOException;
 
 /**
@@ -30,64 +28,33 @@ import java.io.IOException;
  *
  * @author mabingyao
  * @version 创建时间：2016-8-11
- *
  */
 @SpiMeta(name = "hprose")
 public class HproseSerialization implements Serialization {
 
     @Override
     public byte[] serialize(Object data) throws IOException {
-        ByteBufferStream stream = null;
-        try {
-            stream = new ByteBufferStream();
-            HproseWriter writer = new HproseWriter(stream.getOutputStream());
-            writer.serialize(data);
-            byte[] result = stream.toArray();
-            return result;
-        }
-        finally {
-            if (stream != null) {
-                stream.close();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <T> T deserialize(byte[] data, Class<T> clz) throws IOException {
-        return new HproseReader(data).unserialize(clz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] serializeMulti(Object[] data) throws IOException {
-        ByteBufferStream stream = null;
-        try {
-            stream = new ByteBufferStream();
-            HproseWriter writer = new HproseWriter(stream.getOutputStream());
-            for (Object o : data) {
-                writer.serialize(o);
-            }
-            byte[] result = stream.toArray();
-            return result;
-        } finally {
-            if (stream != null) {
-                stream.close();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] deserializeMulti(byte[] data, Class<?>[] classes) throws IOException {
-        HproseReader reader = new HproseReader(data);
-        Object[] objects = new Object[classes.length];
-        for (int i = 0; i < classes.length; i++){
-            objects[i] = reader.unserialize(classes[i]);
-        }
-        return objects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSerializationNumber() {
-        return 4;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

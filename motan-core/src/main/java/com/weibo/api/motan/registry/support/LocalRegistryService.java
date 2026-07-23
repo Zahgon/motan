@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.support;
 
 import java.util.ArrayList;
@@ -22,9 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-
 import org.apache.commons.lang3.ObjectUtils;
-
 import com.weibo.api.motan.common.MotanConstants;
 import com.weibo.api.motan.common.URLParamType;
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -37,24 +34,23 @@ import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.NetUtils;
 
 /**
- * 
  * @author maijunsheng
  * @version 创建时间：2013-5-24
- * 
  */
 @SpiMeta(name = "local")
 public class LocalRegistryService extends AbstractRegistry {
 
-    /** Map<interface/nodeType, List<URL>>, List 中的url用identity/id来区分唯一性 */
+    /**
+     * Map<interface/nodeType, List<URL>>, List 中的url用identity/id来区分唯一性
+     */
     private ConcurrentMap<String, List<URL>> registeredServices = new ConcurrentHashMap<String, List<URL>>();
 
-    private ConcurrentHashMap<String, ConcurrentHashMap<URL, ConcurrentHashSet<NotifyListener>>> subscribeListeners =
-            new ConcurrentHashMap<String, ConcurrentHashMap<URL, ConcurrentHashSet<NotifyListener>>>();
+    private ConcurrentHashMap<String, ConcurrentHashMap<URL, ConcurrentHashSet<NotifyListener>>> subscribeListeners = new ConcurrentHashMap<String, ConcurrentHashMap<URL, ConcurrentHashSet<NotifyListener>>>();
+
     private URL registryUrl;
 
     public LocalRegistryService() {
-        this(new URL(MotanConstants.REGISTRY_PROTOCOL_LOCAL, NetUtils.LOCALHOST, MotanConstants.DEFAULT_INT_VALUE,
-                RegistryService.class.getName()));
+        this(new URL(MotanConstants.REGISTRY_PROTOCOL_LOCAL, NetUtils.LOCALHOST, MotanConstants.DEFAULT_INT_VALUE, RegistryService.class.getName()));
     }
 
     public LocalRegistryService(URL url) {
@@ -64,116 +60,46 @@ public class LocalRegistryService extends AbstractRegistry {
 
     @Override
     public void doSubscribe(URL url, NotifyListener listener) {
-
-        String subscribeKey = getSubscribeKey(url);
-        ConcurrentHashMap<URL, ConcurrentHashSet<NotifyListener>> urlListeners = subscribeListeners.get(subscribeKey);
-        if (urlListeners == null) {
-            subscribeListeners.putIfAbsent(subscribeKey, new ConcurrentHashMap<URL, ConcurrentHashSet<NotifyListener>>());
-            urlListeners = subscribeListeners.get(subscribeKey);
-        }
-
-        ConcurrentHashSet<NotifyListener> listeners = urlListeners.get(url);
-        if (listeners == null) {
-            urlListeners.putIfAbsent(url, new ConcurrentHashSet<NotifyListener>());
-            listeners = urlListeners.get(url);
-        }
-
-        listeners.add(listener);
-
-        List<URL> urls = discover(url);
-        if (urls != null && urls.size() > 0) {
-            listener.notify(getUrl(), urls);
-        }
-
-        LoggerUtil.info("LocalRegistryService subscribe: url={}", url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void doUnsubscribe(URL url, NotifyListener listener) {
-        String subscribeKey = getSubscribeKey(url);
-        ConcurrentHashMap<URL, ConcurrentHashSet<NotifyListener>> urlListeners = subscribeListeners.get(subscribeKey);
-        if (urlListeners != null) {
-            urlListeners.remove(url);
-        }
-
-        LoggerUtil.info("LocalRegistryService unsubscribe: url={}", url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<URL> doDiscover(URL url) {
-        return registeredServices.get(getRegistryKey(url));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doAvailable(URL url) {
-        //do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doUnavailable(URL url) {
-        //do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void doRegister(URL url) {
-        String registryKey = getRegistryKey(url);
-        synchronized (registeredServices) {
-            List<URL> urls = registeredServices.get(registryKey);
-
-            if (urls == null) {
-                registeredServices.putIfAbsent(registryKey, new ArrayList<URL>());
-                urls = registeredServices.get(registryKey);
-            }
-            add(url, urls);
-
-            LoggerUtil.info("LocalRegistryService register: url={}", url);
-
-            notifyListeners(url);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void doUnregister(URL url) {
-        synchronized (registeredServices) {
-            List<URL> urls = registeredServices.get(getRegistryKey(url));
-
-            if (urls == null) {
-                return;
-            }
-
-            remove(url, urls);
-
-            LoggerUtil.info("LocalRegistryService unregister: url={}", url);
-            // 在变更后立即进行通知
-            notifyListeners(url);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getUrl() {
-        return registryUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 防止数据在外部被变更，因此copy一份
-     * 
-     * @return
-     */
     public Map<String, List<URL>> getAllUrl() {
-        Map<String, List<URL>> copyMap = new HashMap<String, List<URL>>(registeredServices.size());
-
-        for (Map.Entry<String, List<URL>> entry : registeredServices.entrySet()) {
-            String key = entry.getKey();
-
-            List<URL> copyList = new ArrayList<URL>(entry.getValue().size());
-            for (URL url : entry.getValue()) {
-                copyList.add(url.createCopy());
-            }
-
-            copyMap.put(key, copyList);
-        }
-
-        return copyMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void remove(URL url, List<URL> urls) {
@@ -199,7 +125,6 @@ public class LocalRegistryService extends AbstractRegistry {
                 break;
             }
         }
-
         if (oldUrl != null) {
             urls.remove(oldUrl);
         }
@@ -212,7 +137,6 @@ public class LocalRegistryService extends AbstractRegistry {
             if (urlListeners == null) {
                 return;
             }
-
             for (ConcurrentHashSet<NotifyListener> listeners : urlListeners.values()) {
                 for (NotifyListener ln : listeners) {
                     try {
@@ -222,7 +146,6 @@ public class LocalRegistryService extends AbstractRegistry {
                     }
                 }
             }
-
         }
     }
 

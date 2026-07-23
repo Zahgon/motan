@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.rpc;
 
 import java.util.Map;
@@ -92,16 +91,7 @@ public interface Request {
 
     int getSerializeNumber();
 
-    /**
-     * @param key attachment key
-     * @return attachment value or null if key does not exist
-     * @since 1.2.3
-     */
     default String getAttachment(String key) {
-        Map<String, String> attachments = getAttachments();
-        if (attachments != null) {
-            return attachments.get(key);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

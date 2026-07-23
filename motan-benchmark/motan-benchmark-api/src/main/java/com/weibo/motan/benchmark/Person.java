@@ -13,23 +13,28 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.benchmark;
 
 import com.alibaba.fastjson.JSON;
-
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
 public class Person implements Serializable {
+
     private String name;
+
     private FullName fullName;
+
     private Date birthday;
+
     private List<String> phoneNumber;
+
     private List<String> email;
+
     private Map<String, String> address;
+
     private List<Person> friends;
 
     public Person() {
@@ -37,63 +42,62 @@ public class Person implements Serializable {
 
     @Override
     public String toString() {
-        return JSON.toJSONString(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FullName getFullName() {
-        return fullName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFullName(FullName fullName) {
-        this.fullName = fullName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getBirthday() {
-        return birthday;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBirthday(Date birthday) {
-        this.birthday = birthday;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getPhoneNumber() {
-        return phoneNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPhoneNumber(List<String> phoneNumber) {
-        this.phoneNumber = phoneNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getEmail() {
-        return email;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEmail(List<String> email) {
-        this.email = email;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getAddress() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAddress(Map<String, String> address) {
-        this.address = address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Person> getFriends() {
-        return friends;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFriends(List<Person> friends) {
-        this.friends = friends;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

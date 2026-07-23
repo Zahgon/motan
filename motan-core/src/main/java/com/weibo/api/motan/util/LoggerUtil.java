@@ -13,115 +13,113 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.util;
 
 import com.weibo.api.motan.log.DefaultLogService;
 import com.weibo.api.motan.log.LogService;
 
 /**
- * 
  * @author maijunsheng
  * @author zhanglei
- * 
  */
 public class LoggerUtil {
-    private static LogService logService = new DefaultLogService();// 可以通过设置为不同logservice控制log行为。
+
+    // 可以通过设置为不同logservice控制log行为。
+    private static LogService logService = new DefaultLogService();
 
     public static boolean isTraceEnabled() {
-        return logService.isTraceEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isDebugEnabled() {
-        return logService.isDebugEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isWarnEnabled() {
-        return logService.isWarnEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isErrorEnabled() {
-        return logService.isErrorEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isStatsEnabled() {
-        return logService.isStatsEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void trace(String msg) {
-        logService.trace(msg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void debug(String msg) {
-        logService.debug(msg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void debug(String format, Object... argArray) {
-        logService.debug(format, argArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void debug(String msg, Throwable t) {
-        logService.debug(msg, t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void info(String msg) {
-        logService.info(msg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void info(String format, Object... argArray) {
-        logService.info(format, argArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void info(String msg, Throwable t) {
-        logService.info(msg, t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void warn(String msg) {
-        logService.warn(msg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void warn(String format, Object... argArray) {
-        logService.warn(format, argArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void warn(String msg, Throwable t) {
-        logService.warn(msg, t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void error(String msg) {
-        logService.error(msg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void error(String format, Object... argArray) {
-        logService.error(format, argArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void error(String msg, Throwable t) {
-        logService.error(msg, t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void accessLog(String msg) {
-        logService.accessLog(msg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void accessStatsLog(String msg) {
-        logService.accessStatsLog(msg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void accessStatsLog(String format, Object... argArray) {
-        logService.accessStatsLog(format, argArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void accessProfileLog(String format, Object... argArray) {
-        logService.accessProfileLog(format, argArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LogService getLogService() {
-        return logService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setLogService(LogService logService) {
-        LoggerUtil.logService = logService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

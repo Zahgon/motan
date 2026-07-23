@@ -1,7 +1,6 @@
 package com.weibo.api.motan.rpc;
 
 import com.alibaba.fastjson.JSON;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -10,40 +9,43 @@ import java.util.concurrent.atomic.AtomicLong;
  * @author sunnights
  */
 public class TraceableContext {
+
     protected AtomicLong receiveTime = new AtomicLong();
+
     protected AtomicLong sendTime = new AtomicLong();
+
     protected Map<String, String> traceInfoMap = new ConcurrentHashMap<>();
 
     public long getReceiveTime() {
-        return receiveTime.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReceiveTime(long receiveTime) {
-        this.receiveTime.compareAndSet(0, receiveTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getSendTime() {
-        return sendTime.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSendTime(long sendTime) {
-        this.sendTime.compareAndSet(0, sendTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTraceInfo(String key, String value) {
-        traceInfoMap.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTraceInfo(String key) {
-        return traceInfoMap.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getTraceInfoMap() {
-        return traceInfoMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "send: " + sendTime + ", receive: " + receiveTime + ", info: " + JSON.toJSONString(traceInfoMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

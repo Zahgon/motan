@@ -26,15 +26,13 @@ import io.netty.handler.stream.ChunkedWriteHandler;
 import io.netty.util.AsciiString;
 
 /**
- * 
  * @Description HttpProtocolNegotiator process http2.0 request or http1.1 for json request
  * @author zhanglei
  * @date Oct 20, 2016
- *
  */
 public class HttpProtocolNegotiator implements ProtocolNegotiator {
-    NettyHttpRequestHandler httpHandler;
 
+    NettyHttpRequestHandler httpHandler;
 
     public HttpProtocolNegotiator(NettyHttpRequestHandler httpHandler) {
         super();
@@ -43,12 +41,13 @@ public class HttpProtocolNegotiator implements ProtocolNegotiator {
 
     @Override
     public Handler newHandler(Http2ConnectionHandler handler) {
-        return new HttpAdapter(handler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class HttpAdapter extends ChannelInboundHandlerAdapter implements Handler {
 
         private Http2ConnectionHandler handler;
+
         private int maxContentLength = 1024 * 1024 * 64;
 
         public HttpAdapter(Http2ConnectionHandler handler) {
@@ -58,61 +57,41 @@ public class HttpProtocolNegotiator implements ProtocolNegotiator {
 
         @Override
         public AsciiString scheme() {
-            return AsciiString.of("http");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getMaxContentLength() {
-            return maxContentLength;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setMaxContentLength(int maxContentLength) {
-            this.maxContentLength = maxContentLength;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void channelRead(ChannelHandlerContext ctx, Object msg) throws Exception {
-            // TODO graceful validation
-            ByteBuf bf = ((ByteBuf) msg).copy();
-            Http2Validator validator = new Http2Validator();
-            validator.channelRead(null, bf);
-            if (validator.isHttp2()) {
-                ctx.pipeline().replace(this, null, handler);
-            } else {
-                ctx.pipeline().addLast("http-decoder", new HttpRequestDecoder());
-                ctx.pipeline().addLast("http-aggregator", new HttpObjectAggregator(maxContentLength));
-                ctx.pipeline().addLast("http-encoder", new HttpResponseEncoder());
-                ctx.pipeline().addLast("http-chunked", new ChunkedWriteHandler());
-                ctx.pipeline().addLast("serverHandler", httpHandler);
-            }
-            ctx.fireChannelRead(msg);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     class Http2Validator extends HttpRequestDecoder {
 
         private static final String HTTP2 = "HTTP/2.0";
+
         private boolean isHttp2 = false;
 
         @Override
         protected HttpMessage createMessage(String[] initialLine) throws Exception {
-            if (HTTP2.equals(initialLine[2])) {
-                isHttp2 = true;
-            }
-            return super.createMessage(initialLine);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isHttp2() {
-            return isHttp2;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void channelRead(ChannelHandlerContext ctx, Object msg) throws Exception {
-            try {
-                super.channelRead(ctx, msg);
-            } catch (Exception ignore) {}
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
-
 }

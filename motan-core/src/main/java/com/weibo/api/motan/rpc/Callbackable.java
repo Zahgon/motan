@@ -11,7 +11,7 @@ public interface Callbackable {
 
     void onFinish();
 
-    default Callbackable getCallbackHolder(){
-        return null;
+    default Callbackable getCallbackHolder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

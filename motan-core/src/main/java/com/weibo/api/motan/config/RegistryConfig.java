@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -25,12 +24,10 @@ import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.NetUtils;
 import com.weibo.api.motan.util.UrlUtils;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 
 /**
  * registry config
@@ -38,7 +35,6 @@ import java.util.Map;
  * @author fishermen
  * @version V1.0 created at: 2013-5-27
  */
-
 public class RegistryConfig extends AbstractConfig {
 
     private static final long serialVersionUID = 3236055928361714933L;
@@ -87,39 +83,40 @@ public class RegistryConfig extends AbstractConfig {
     // 在mesh中要使用的registry。用来和mesh 配置中的registry进行关联
     private String meshRegistryName;
 
-    private Boolean dynamic; //是否支持动态注册、订阅能力。例如通过mesh代理的注册中心，是否支持动态注册、订阅服务。
+    //是否支持动态注册、订阅能力。例如通过mesh代理的注册中心，是否支持动态注册、订阅服务。
+    private Boolean dynamic;
 
     @ConfigDesc(key = "protocol")
     public String getRegProtocol() {
-        return regProtocol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegProtocol(String regProtocol) {
-        this.regProtocol = regProtocol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAddress() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAddress(String address) {
-        this.address = address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getPort() {
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPort(Integer port) {
-        this.port = port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCheck() {
-        return check;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCheck(String check) {
-        this.check = check;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated
@@ -128,99 +125,99 @@ public class RegistryConfig extends AbstractConfig {
     }
 
     public Boolean getRegister() {
-        return register;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegister(Boolean register) {
-        this.register = register;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getSubscribe() {
-        return subscribe;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSubscribe(Boolean subscribe) {
-        this.subscribe = subscribe;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRequestTimeout() {
-        return requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestTimeout(Integer requestTimeout) {
-        this.requestTimeout = requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRegistrySessionTimeout() {
-        return registrySessionTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegistrySessionTimeout(Integer registrySessionTimeout) {
-        this.registrySessionTimeout = registrySessionTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRegistryRetryPeriod() {
-        return registryRetryPeriod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegistryRetryPeriod(Integer registryRetryPeriod) {
-        this.registryRetryPeriod = registryRetryPeriod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExcise() {
-        return excise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExcise(String excise) {
-        this.excise = excise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefault(boolean isDefault) {
-        this.isDefault = isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean isDefault() {
-        return isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getConnectTimeout() {
-        return connectTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectTimeout(Integer connectTimeout) {
-        this.connectTimeout = connectTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RegistryConfig getProxyRegistry() {
-        return proxyRegistry;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProxyRegistry(RegistryConfig proxyRegistry) {
-        this.proxyRegistry = proxyRegistry;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMeshRegistryName() {
-        return meshRegistryName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMeshRegistryName(String meshRegistryName) {
-        this.meshRegistryName = meshRegistryName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getDynamic() {
-        return dynamic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDynamic(Boolean dynamic) {
-        this.dynamic = dynamic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,6 +230,7 @@ public class RegistryConfig extends AbstractConfig {
      * @author fishermen
      */
     public enum Excise {
+
         excise_static("static"), excise_dynamic("dynamic"), excise_ratio("ratio");
 
         private String name;
@@ -242,53 +240,15 @@ public class RegistryConfig extends AbstractConfig {
         }
 
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public List<URL> toURLs() {
-        String address = getAddress();
-        if (StringUtils.isBlank(address)) {
-            address = NetUtils.LOCALHOST + ":" + MotanConstants.DEFAULT_INT_VALUE;
-        }
-        Map<String, String> map = new HashMap<>();
-        map.putAll(getAddressParams());
-        appendConfigParams(map);
-        map.put(URLParamType.path.getName(), RegistryService.class.getName());
-        map.put(URLParamType.refreshTimestamp.getName(), String.valueOf(System.currentTimeMillis()));
-
-
-        // 设置默认的registry protocol，parse完protocol后，需要去掉该参数
-        if (!map.containsKey(URLParamType.protocol.getName())) {
-            if (address.contains("://")) {
-                map.put(URLParamType.protocol.getName(), address.substring(0, address.indexOf("://")));
-            } else {
-                map.put(URLParamType.protocol.getName(), MotanConstants.REGISTRY_PROTOCOL_LOCAL);
-            }
-        }
-        if (proxyRegistry != null) {
-            String proxyRegistryString = UrlUtils.urlsToString(proxyRegistry.toURLs());
-            if (StringUtils.isNotBlank(proxyRegistryString)) {
-                map.put(URLParamType.proxyRegistryUrlString.getName(), proxyRegistryString);
-            } else {
-                LoggerUtil.warn("parse proxyRegistryString is empty, proxy registry:" + proxyRegistry.getName());
-            }
-        }
-        // address内部可能包含多个注册中心地址
-        return UrlUtils.parseURLs(address, map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getAddressParams() {
-        if (StringUtils.isNotBlank(address)) {
-            int index = address.indexOf("?");
-            if (index > -1) {
-                int end = address.length();
-                if (address.contains(MotanConstants.COMMA_SEPARATOR)) {
-                    end = address.indexOf(MotanConstants.COMMA_SEPARATOR);
-                }
-                return UrlUtils.parseQueryParams(address.substring(index + 1, end));
-            }
-        }
-        return Collections.emptyMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

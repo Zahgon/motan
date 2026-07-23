@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty;
 
 import com.weibo.api.motan.common.ChannelState;
@@ -36,7 +35,6 @@ import org.jboss.netty.channel.ChannelFactory;
 import org.jboss.netty.channel.ChannelPipeline;
 import org.jboss.netty.channel.Channels;
 import org.jboss.netty.channel.socket.nio.NioServerSocketChannelFactory;
-
 import java.net.InetSocketAddress;
 import java.util.Map;
 import java.util.concurrent.Executors;
@@ -58,16 +56,21 @@ import java.util.concurrent.Executors;
  * @author maijunsheng
  */
 public class NettyServer extends AbstractServer implements StatisticCallback {
+
     // default io thread is Runtime.getRuntime().availableProcessors() * 2
-    private final static ChannelFactory channelFactory = new NioServerSocketChannelFactory(
-            Executors.newCachedThreadPool(new DefaultThreadFactory("nettyServerBoss", true)),
-            Executors.newCachedThreadPool(new DefaultThreadFactory("nettyServerWorker", true)));
+    private final static ChannelFactory channelFactory = new NioServerSocketChannelFactory(Executors.newCachedThreadPool(new DefaultThreadFactory("nettyServerBoss", true)), Executors.newCachedThreadPool(new DefaultThreadFactory("nettyServerWorker", true)));
+
     protected NettyServerChannelManage channelManage = null;
+
     // 单端口需要对应单executor 1) 为了更好的隔离性 2) 为了防止被动releaseExternalResources:
     private StandardThreadExecutor standardThreadExecutor = null;
+
     private org.jboss.netty.channel.Channel serverChannel;
+
     private ServerBootstrap bootstrap;
+
     private MessageHandler messageHandler;
+
     private NettyChannelHandler nettyChannelHandler;
 
     public NettyServer(URL url, MessageHandler messageHandler) {
@@ -77,73 +80,36 @@ public class NettyServer extends AbstractServer implements StatisticCallback {
 
     @Override
     public Response request(Request request) throws TransportException {
-        throw new MotanFrameworkException("NettyServer request(Request request) method unSupport: url: " + url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized boolean open() {
-        if (isAvailable()) {
-            LoggerUtil.warn("NettyServer ServerChannel already Open: url=" + url);
-            return true;
-        }
-
-        LoggerUtil.info("NettyServer ServerChannel start Open: url=" + url);
-
-        initServerBootstrap();
-
-        serverChannel = bootstrap.bind(new InetSocketAddress(url.getPort()));
-        setLocalAddress((InetSocketAddress) serverChannel.getLocalAddress());
-        if (url.getPort() == 0) {
-            url.setPort(getLocalAddress().getPort());
-        }
-        state = ChannelState.ALIVE;
-
-        StatsUtil.registryStatisticCallback(this);
-        LoggerUtil.info("NettyServer ServerChannel finish Open: url=" + url);
-
-        return state.isAliveState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private synchronized void initServerBootstrap() {
-        boolean shareChannel = url.getBooleanParameter(URLParamType.shareChannel.getName(),
-                URLParamType.shareChannel.getBooleanValue());
-        final int maxContentLength = url.getIntParameter(URLParamType.maxContentLength.getName(),
-                URLParamType.maxContentLength.getIntValue());
-        int maxServerConnection = url.getIntParameter(URLParamType.maxServerConnection.getName(),
-                URLParamType.maxServerConnection.getIntValue());
-        int workerQueueSize = url.getIntParameter(URLParamType.workerQueueSize.getName(),
-                URLParamType.workerQueueSize.getIntValue());
-
+        boolean shareChannel = url.getBooleanParameter(URLParamType.shareChannel.getName(), URLParamType.shareChannel.getBooleanValue());
+        final int maxContentLength = url.getIntParameter(URLParamType.maxContentLength.getName(), URLParamType.maxContentLength.getIntValue());
+        int maxServerConnection = url.getIntParameter(URLParamType.maxServerConnection.getName(), URLParamType.maxServerConnection.getIntValue());
+        int workerQueueSize = url.getIntParameter(URLParamType.workerQueueSize.getName(), URLParamType.workerQueueSize.getIntValue());
         int minWorkerThread, maxWorkerThread;
-
         if (shareChannel) {
-            minWorkerThread = url.getIntParameter(URLParamType.minWorkerThread.getName(),
-                    MotanConstants.NETTY_SHARECHANNEL_MIN_WORKDER);
-            maxWorkerThread = url.getIntParameter(URLParamType.maxWorkerThread.getName(),
-                    MotanConstants.NETTY_SHARECHANNEL_MAX_WORKDER);
+            minWorkerThread = url.getIntParameter(URLParamType.minWorkerThread.getName(), MotanConstants.NETTY_SHARECHANNEL_MIN_WORKDER);
+            maxWorkerThread = url.getIntParameter(URLParamType.maxWorkerThread.getName(), MotanConstants.NETTY_SHARECHANNEL_MAX_WORKDER);
         } else {
-            minWorkerThread = url.getIntParameter(URLParamType.minWorkerThread.getName(),
-                    MotanConstants.NETTY_NOT_SHARECHANNEL_MIN_WORKDER);
-            maxWorkerThread = url.getIntParameter(URLParamType.maxWorkerThread.getName(),
-                    MotanConstants.NETTY_NOT_SHARECHANNEL_MAX_WORKDER);
+            minWorkerThread = url.getIntParameter(URLParamType.minWorkerThread.getName(), MotanConstants.NETTY_NOT_SHARECHANNEL_MIN_WORKDER);
+            maxWorkerThread = url.getIntParameter(URLParamType.maxWorkerThread.getName(), MotanConstants.NETTY_NOT_SHARECHANNEL_MAX_WORKDER);
         }
-
-
-        standardThreadExecutor = (standardThreadExecutor != null && !standardThreadExecutor.isShutdown()) ? standardThreadExecutor
-                : new StandardThreadExecutor(minWorkerThread, maxWorkerThread, workerQueueSize,
-                new DefaultThreadFactory("NettyServer-" + url.getServerPortStr(), true));
+        standardThreadExecutor = (standardThreadExecutor != null && !standardThreadExecutor.isShutdown()) ? standardThreadExecutor : new StandardThreadExecutor(minWorkerThread, maxWorkerThread, workerQueueSize, new DefaultThreadFactory("NettyServer-" + url.getServerPortStr(), true));
         standardThreadExecutor.prestartAllCoreThreads();
-
         // 连接数的管理，进行最大连接数的限制
         channelManage = new NettyServerChannelManage(maxServerConnection);
-
         bootstrap = new ServerBootstrap(channelFactory);
         bootstrap.setOption("child.tcpNoDelay", true);
         bootstrap.setOption("child.keepAlive", true);
-
         nettyChannelHandler = new NettyChannelHandler(NettyServer.this, messageHandler, standardThreadExecutor);
         StatsUtil.registryStatisticCallback(nettyChannelHandler);
-
         // FrameDecoder非线程安全，每个连接一个 Pipeline
         bootstrap.setPipelineFactory(() -> {
             ChannelPipeline pipeline = Channels.pipeline();
@@ -157,97 +123,53 @@ public class NettyServer extends AbstractServer implements StatisticCallback {
 
     @Override
     public synchronized void close() {
-        close(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void close(int timeout) {
-        if (state.isCloseState()) {
-            return;
-        }
-
-        try {
-            cleanup();
-            if (state.isUnInitState()) {
-                LoggerUtil.info("NettyServer close fail: state={}, url={}", state.value, url.getUri());
-                return;
-            }
-
-            // 设置close状态
-            state = ChannelState.CLOSE;
-            LoggerUtil.info("NettyServer close Success: url={}", url.getUri());
-        } catch (Exception e) {
-            LoggerUtil.error("NettyServer close Error: url=" + url.getUri(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void cleanup() {
-        // close listen socket
-        if (serverChannel != null) {
-            serverChannel.close();
-        }
-        // close all client's channel
-        if (channelManage != null) {
-            channelManage.close();
-        }
-        // shutdown the threadPool
-        if (standardThreadExecutor != null) {
-            standardThreadExecutor.shutdownNow();
-        }
-        // 取消统计回调的注册
-        StatsUtil.unRegistryStatisticCallback(nettyChannelHandler);
-        StatsUtil.unRegistryStatisticCallback(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() {
-        return state.isCloseState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAvailable() {
-        return state.isAliveState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 统计回调接口
-     */
     @Override
     public String statisticCallback() {
-        return String.format(
-                "identity: %s connectionCount: %s taskCount: %s queueCount: %s maxThreadCount: %s maxTaskCount: %s",
-                url.getIdentity(), channelManage.getChannels().size(), standardThreadExecutor.getSubmittedTasksCount(),
-                standardThreadExecutor.getQueue().size(), standardThreadExecutor.getMaximumPoolSize(),
-                standardThreadExecutor.getMaxSubmittedTaskCount());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 是否已经绑定端口
-     */
     @Override
     public boolean isBound() {
-        return serverChannel != null && serverChannel.isBound();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageHandler getMessageHandler() {
-        return messageHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageHandler(MessageHandler messageHandler) {
-        this.messageHandler = messageHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getRuntimeInfo() {
-        Map<String, Object> infos = super.getRuntimeInfo();
-        infos.put(RuntimeInfoKeys.CONNECTION_COUNT_KEY, channelManage.getChannels().size());
-        infos.put(RuntimeInfoKeys.TASK_COUNT_KEY, standardThreadExecutor.getSubmittedTasksCount());
-        infos.putAll(messageHandler.getRuntimeInfo());
-        return infos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

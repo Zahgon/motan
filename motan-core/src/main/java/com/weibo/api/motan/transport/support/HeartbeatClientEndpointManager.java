@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.support;
 
 import com.weibo.api.motan.closable.Closable;
@@ -28,7 +27,6 @@ import com.weibo.api.motan.transport.Endpoint;
 import com.weibo.api.motan.transport.EndpointManager;
 import com.weibo.api.motan.transport.HeartbeatFactory;
 import com.weibo.api.motan.util.LoggerUtil;
-
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -47,66 +45,25 @@ public class HeartbeatClientEndpointManager implements EndpointManager {
 
     @Override
     public void init() {
-        executorService = Executors.newScheduledThreadPool(1);
-        executorService.scheduleWithFixedDelay(new Runnable() {
-            @Override
-            public void run() {
-
-                for (Map.Entry<Client, HeartbeatFactory> entry : endpoints.entrySet()) {
-                    Client endpoint = entry.getKey();
-
-                    try {
-                        // 如果节点是存活状态，那么没必要走心跳
-                        if (endpoint.isAvailable()) {
-                            continue;
-                        }
-
-                        HeartbeatFactory factory = entry.getValue();
-                        endpoint.heartbeat(factory.createRequest());
-                    } catch (Exception e) {
-                        LoggerUtil.error("HeartbeatEndpointManager send heartbeat Error: url=" + endpoint.getUrl().getUri() + ", " + e.getMessage());
-                    }
-                }
-
-            }
-        }, MotanConstants.HEARTBEAT_PERIOD, MotanConstants.HEARTBEAT_PERIOD, TimeUnit.MILLISECONDS);
-        ShutDownHook.registerShutdownHook(new Closable() {
-            @Override
-            public void close() {
-                if (!executorService.isShutdown()) {
-                    executorService.shutdown();
-                }
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
-        executorService.shutdownNow();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addEndpoint(Endpoint endpoint) {
-        if (!(endpoint instanceof Client)) {
-            throw new MotanFrameworkException("HeartbeatClientEndpointManager addEndpoint Error: class not support " + endpoint.getClass());
-        }
-
-        Client client = (Client) endpoint;
-
-        URL url = endpoint.getUrl();
-
-        String heartbeatFactoryName = url.getParameter(URLParamType.heartbeatFactory.getName(), URLParamType.heartbeatFactory.getValue());
-
-        HeartbeatFactory heartbeatFactory = ExtensionLoader.getExtensionLoader(HeartbeatFactory.class).getExtension(heartbeatFactoryName);
-        endpoints.put(client, heartbeatFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeEndpoint(Endpoint endpoint) {
-        endpoints.remove(endpoint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<Client> getClients() {
-        return Collections.unmodifiableSet(endpoints.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

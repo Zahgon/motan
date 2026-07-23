@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.demo.server;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -32,63 +31,31 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public class AnnotationRpcServerDemo {
 
     public static void main(String[] args) throws InterruptedException {
-        ApplicationContext applicationContext = new ClassPathXmlApplicationContext(new
-                String[]{"classpath*:motan_demo_server_annotation.xml"});
-        MotanSwitcherUtil.setSwitcherValue(MotanConstants.REGISTRY_HEARTBEAT_SWITCHER, true);
-        System.out.println("server start...");
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    @Bean(name="demoMotan")
+    @Bean(name = "demoMotan")
     public ProtocolConfigBean protocolConfig1() {
-        ProtocolConfigBean config = new ProtocolConfigBean();
-        config.setDefault(true);
-        config.setName("motan");
-        config.setMaxContentLength(1048576);
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean(name = "motan")
     public ProtocolConfigBean protocolConfig2() {
-        ProtocolConfigBean config = new ProtocolConfigBean();
-//        config.setId("demoMotan2");
-        config.setName("motan");
-        config.setMaxContentLength(1048576);
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Bean(name="registryConfig1")
+    @Bean(name = "registryConfig1")
     public RegistryConfigBean registryConfig() {
-        RegistryConfigBean config = new RegistryConfigBean();
-//        config.setRegProtocol("zk");
-//        config.setAddress("127.0.0.1:2181");
-        config.setRegProtocol("local");
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    @Bean(name="proxy_reg")
+    @Bean(name = "proxy_reg")
     public RegistryConfigBean registryProxyConfig() {
-        RegistryConfigBean config = new RegistryConfigBean();
-        config.setRegProtocol("weibomesh");
-        config.setProxyRegistryId("registryConfig1");
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     @Bean
     public BasicServiceConfigBean baseServiceConfig() {
-        BasicServiceConfigBean config = new BasicServiceConfigBean();
-        config.setExport("demoMotan:8002");
-        config.setGroup("motan-demo-rpc");
-        config.setAccessLog(false);
-        config.setShareChannel(true);
-        config.setModule("motan-demo-rpc");
-        config.setApplication("myMotanDemo");
-        config.setRegistry("registryConfig1");
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

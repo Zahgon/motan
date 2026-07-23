@@ -15,13 +15,11 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.rpc;
 
 import com.weibo.api.motan.util.AsyncUtil;
 import com.weibo.api.motan.util.LoggerUtil;
 import org.apache.commons.lang3.tuple.Pair;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
@@ -31,33 +29,18 @@ import java.util.concurrent.Executor;
  * @date 2023/10/13.
  */
 public class DefaultCallbackHolder implements Callbackable {
+
     private final List<Pair<Runnable, Executor>> taskList = new ArrayList<>();
+
     private volatile boolean isFinished = false;
 
     public void addFinishCallback(Runnable runnable, Executor executor) {
-        if (!isFinished) {
-            synchronized (this) {
-                if (!isFinished) {
-                    taskList.add(Pair.of(runnable, executor));
-                    return;
-                }
-            }
-        }
-        process(runnable, executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onFinish() {
-        if (!isFinished) {
-            synchronized (this) {
-                if (!isFinished) {
-                    for (Pair<Runnable, Executor> pair : taskList) {
-                        process(pair.getKey(), pair.getValue());
-                    }
-                    isFinished = true;
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void process(Runnable runnable, Executor executor) {

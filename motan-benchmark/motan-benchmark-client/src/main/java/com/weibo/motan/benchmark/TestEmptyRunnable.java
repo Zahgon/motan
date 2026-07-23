@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.benchmark;
 
 import java.util.concurrent.CountDownLatch;
@@ -27,7 +26,6 @@ public class TestEmptyRunnable extends AbstractClientRunnable {
 
     @Override
     protected Object call(BenchmarkService benchmarkService) {
-        benchmarkService.emptyService();
-        return "empty";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

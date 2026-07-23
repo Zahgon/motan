@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.proxy;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -28,7 +27,6 @@ import com.weibo.api.motan.transport.MeshClient;
 import com.weibo.api.motan.util.MotanClientUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 
@@ -37,7 +35,9 @@ import java.lang.reflect.Method;
  * @date 2022/12/28.
  */
 public class MeshClientRefererInvocationHandler<T> extends AbstractRefererHandler<T> implements InvocationHandler, CommonClient {
+
     protected MeshClient meshClient;
+
     protected URL refUrl;
 
     /**
@@ -61,34 +61,11 @@ public class MeshClientRefererInvocationHandler<T> extends AbstractRefererHandle
 
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-        if (isLocalMethod(method)) {
-            if ("toString".equals(method.getName())) {
-                return innerToString();
-            }
-            if ("equals".equals(method.getName())) {
-                return refUrl.equals(args[0]);
-            }
-            if ("hashCode".equals(method.getName())) {
-                return refUrl.hashCode();
-            }
-            throw new MotanServiceException("can not invoke local method:" + method.getName());
-        }
-
-        DefaultRequest request = new DefaultRequest();
-        boolean async = fillDefaultRequest(request, method, args);
-        return invokeRequest(request, getRealReturnType(async, this.clz, method, request.getMethodName()), async);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Object invokeRequest(Request request, Class returnType, boolean async) throws Throwable {
-        fillWithContext(request, async);
-        setDefaultAttachments(request, URLParamType.application.getName(),
-                URLParamType.group.getName(), URLParamType.module.getName(), URLParamType.version.getName());
-        // set request timeout
-        String timeout = refUrl.getMethodParameter(request.getMethodName(), request.getParamtersDesc(), URLParamType.requestTimeout.getName());
-        if (timeout != null) {
-            request.setAttachment(MotanConstants.M2_TIMEOUT, timeout);
-        }
-        return call(meshClient, refUrl, request, returnType, async);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setDefaultAttachments(Request request, String... keys) {
@@ -106,31 +83,31 @@ public class MeshClientRefererInvocationHandler<T> extends AbstractRefererHandle
 
     @Override
     public Object call(String methodName, Object[] arguments, Class returnType) throws Throwable {
-        return invokeRequest(buildRequest(methodName, arguments), returnType, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object asyncCall(String methodName, Object[] arguments, Class returnType) throws Throwable {
-        return invokeRequest(buildRequest(methodName, arguments), returnType, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object call(Request request, Class returnType) throws Throwable {
-        return invokeRequest(request, returnType, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object asyncCall(Request request, Class returnType) throws Throwable {
-        return invokeRequest(request, returnType, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Request buildRequest(String methodName, Object[] arguments) {
-        return buildRequest(interfaceName, methodName, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Request buildRequest(String interfaceName, String methodName, Object[] arguments) {
-        return MotanClientUtil.buildRequest(interfaceName, methodName, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

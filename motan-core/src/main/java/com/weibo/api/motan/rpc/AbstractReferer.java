@@ -13,13 +13,11 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.rpc;
 
 import com.weibo.api.motan.exception.MotanFrameworkException;
 import com.weibo.api.motan.runtime.RuntimeInfoKeys;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -33,7 +31,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 public abstract class AbstractReferer<T> extends AbstractNode implements Referer<T> {
 
     protected Class<T> clz;
+
     protected AtomicInteger activeRefererCount = new AtomicInteger(0);
+
     protected URL serviceUrl;
 
     public AbstractReferer(Class<T> clz, URL url) {
@@ -55,56 +55,41 @@ public abstract class AbstractReferer<T> extends AbstractNode implements Referer
 
     @Override
     public Class<T> getInterface() {
-        return clz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response call(Request request) {
-        if (!isAvailable()) {
-            throw new MotanFrameworkException(this.getClass().getSimpleName() + " call Error: node is not available, url=" + url.getUri()
-                    + " " + MotanFrameworkUtil.toString(request));
-        }
-
-        incrActiveCount(request);
-        Response response = null;
-        try {
-            response = doCall(request);
-
-            return response;
-        } finally {
-            decrActiveCount(request, response);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int activeRefererCount() {
-        return activeRefererCount.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void incrActiveCount(Request request) {
-        activeRefererCount.incrementAndGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void decrActiveCount(Request request, Response response) {
-        activeRefererCount.decrementAndGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract Response doCall(Request request);
 
     @Override
     public String desc() {
-        return "[" + this.getClass().getSimpleName() + "] url=" + url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getServiceUrl() {
-        return serviceUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getRuntimeInfo() {
-        Map<String, Object> infos = new HashMap<>();
-        infos.put(RuntimeInfoKeys.CURRENT_CALL_COUNT_KEY, activeRefererCount.get());
-        return infos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

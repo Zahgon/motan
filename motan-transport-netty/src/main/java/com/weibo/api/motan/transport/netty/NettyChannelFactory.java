@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty;
 
 import com.weibo.api.motan.rpc.URL;
@@ -25,72 +24,43 @@ import org.apache.commons.pool.BasePoolableObjectFactory;
  * @version 创建时间：2013-5-31
  */
 public class NettyChannelFactory extends BasePoolableObjectFactory {
+
     private String factoryName;
+
     private NettyClient nettyClient;
 
     public NettyChannelFactory(NettyClient nettyClient) {
         super();
-
         this.nettyClient = nettyClient;
-        this.factoryName = "NettyChannelFactory_" + nettyClient.getUrl().getHost() + "_"
-                + nettyClient.getUrl().getPort();
+        this.factoryName = "NettyChannelFactory_" + nettyClient.getUrl().getHost() + "_" + nettyClient.getUrl().getPort();
     }
 
     public String getFactoryName() {
-        return factoryName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return factoryName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object makeObject() {
-        NettyChannel nettyChannel = new NettyChannel(nettyClient);
-        nettyChannel.open();
-
-        return nettyChannel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroyObject(final Object obj) {
-        if (obj instanceof NettyChannel) {
-            NettyChannel client = (NettyChannel) obj;
-            URL url = nettyClient.getUrl();
-
-            try {
-                client.close();
-
-                LoggerUtil.info(factoryName + " client disconnect Success: " + url.getUri());
-            } catch (Exception e) {
-                LoggerUtil.error(factoryName + " client disconnect Error: " + url.getUri(), e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean validateObject(final Object obj) {
-        if (obj instanceof NettyChannel) {
-            final NettyChannel client = (NettyChannel) obj;
-            try {
-                return client.isAvailable();
-            } catch (final Exception e) {
-                return false;
-            }
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void activateObject(Object obj) {
-        if (obj instanceof NettyChannel) {
-            final NettyChannel client = (NettyChannel) obj;
-            if (!client.isAvailable()) {
-                client.open();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

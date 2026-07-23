@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -28,19 +27,17 @@ import com.weibo.api.motan.transport.support.AbstractEndpointFactory;
 /**
  * @author maijunsheng
  * @version 创建时间：2013-6-5
- * 
  */
 @SpiMeta(name = "motan")
 public class NettyEndpointFactory extends AbstractEndpointFactory {
 
-	@Override
-	protected Server innerCreateServer(URL url, MessageHandler messageHandler) {
-		return new NettyServer(url, messageHandler);
-	}
+    @Override
+    protected Server innerCreateServer(URL url, MessageHandler messageHandler) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected Client innerCreateClient(URL url) {
-		return new NettyClient(url);
-	}
-
+    @Override
+    protected Client innerCreateClient(URL url) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,24 +23,20 @@ import com.weibo.api.motan.transport.netty4.http.Netty4HttpServer;
 import com.weibo.api.motan.transport.support.AbstractEndpointFactory;
 
 /**
- * 
  * yar endpoint factory use netty4
  * @author zhanglei
  * @date 2016-5-31
- *
  */
 @SpiMeta(name = "netty4yar")
 public class Netty4YarEndpointFactory extends AbstractEndpointFactory {
 
     @Override
     protected Server innerCreateServer(URL url, MessageHandler messageHandler) {
-        return new Netty4HttpServer(url, new YarMessageHandlerWrapper(messageHandler));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Client innerCreateClient(URL url) {
-        // TODO 
-        throw new MotanFrameworkException("not yet implemented!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

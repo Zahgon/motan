@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.rpc;
 
 import com.weibo.api.motan.exception.MotanErrorMsgConstant;
@@ -23,13 +22,13 @@ import com.weibo.api.motan.util.LoggerUtil;
 /**
  * @author maijunsheng
  * @version 创建时间：2013-5-21
- * 
  */
 public abstract class AbstractNode implements Node {
 
     protected URL url;
 
     protected volatile boolean init = false;
+
     protected volatile boolean available = false;
 
     public AbstractNode(URL url) {
@@ -38,37 +37,21 @@ public abstract class AbstractNode implements Node {
 
     @Override
     public synchronized void init() {
-        if (init) {
-            LoggerUtil.warn(this.getClass().getSimpleName() + " node already init: " + desc());
-            return;
-        }
-
-        boolean result = doInit();
-
-        if (!result) {
-            LoggerUtil.error(this.getClass().getSimpleName() + " node init Error: " + desc());
-            throw new MotanFrameworkException(this.getClass().getSimpleName() + " node init Error: " + desc(),
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-        } else {
-            LoggerUtil.info(this.getClass().getSimpleName() + " node init Success: " + desc());
-
-            init = true;
-            available = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract boolean doInit();
 
     @Override
     public boolean isAvailable() {
-        return available;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAvailable(boolean available) {
-        this.available = available;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public URL getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,11 +15,9 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.registry.weibomesh;
 
 import com.weibo.api.motan.exception.MotanFrameworkException;
-
 import java.util.Map;
 
 /**
@@ -35,9 +33,10 @@ public interface MeshTransport {
 
     ManageResponse postManageRequest(String url, String content) throws MotanFrameworkException;
 
-
     class ManageResponse {
+
         private int statusCode;
+
         private String content;
 
         public ManageResponse(int statusCode, String content) {
@@ -46,20 +45,19 @@ public interface MeshTransport {
         }
 
         public int getStatusCode() {
-            return statusCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setStatusCode(int statusCode) {
-            this.statusCode = statusCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getContent() {
-            return content;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setContent(String content) {
-            this.content = content;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

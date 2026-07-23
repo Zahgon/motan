@@ -10,12 +10,14 @@ import javax.servlet.ServletContextListener;
  * 为了关闭在tomcat中运行的motan server（运行tomcat的shutdown.sh关闭而不是手动kill pid），在web.xml中添加ShutDownHookListener
  */
 public class ShutDownHookListener implements ServletContextListener {
+
     @Override
     public void contextInitialized(ServletContextEvent sce) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
-        ShutDownHook.runHook(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

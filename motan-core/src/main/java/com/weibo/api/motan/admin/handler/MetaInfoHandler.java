@@ -15,13 +15,11 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.admin.handler;
 
 import com.alibaba.fastjson.JSONObject;
 import com.weibo.api.motan.admin.AbstractAdminCommandHandler;
 import com.weibo.api.motan.runtime.GlobalRuntime;
-
 import java.util.Map;
 
 /**
@@ -29,28 +27,16 @@ import java.util.Map;
  * @date 2024/3/13.
  */
 public class MetaInfoHandler extends AbstractAdminCommandHandler {
-    private static final String[] commands = new String[]{
-            "/meta/update",
-            "/meta/delete",
-            "/meta/get",
-            "/meta/getAll"
-    };
+
+    private static final String[] commands = new String[] { "/meta/update", "/meta/delete", "/meta/get", "/meta/getAll" };
 
     @Override
     protected void process(String command, Map<String, String> params, Map<String, String> attachments, JSONObject result) {
-        if (commands[0].equals(command)) {
-            params.forEach(GlobalRuntime::putDynamicMeta);
-        } else if (commands[1].equals(command)) {
-            GlobalRuntime.removeDynamicMeta(params.get("key"));
-        } else if (commands[2].equals(command)) {
-            result.put(params.get("key"), GlobalRuntime.getDynamicMeta().get(params.get("key")));
-        } else if (commands[3].equals(command)) {
-            result.put("meta", GlobalRuntime.getDynamicMeta());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getCommandName() {
-        return commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

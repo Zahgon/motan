@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.runtime;
 
 import com.weibo.api.motan.cluster.Cluster;
@@ -24,7 +23,6 @@ import com.weibo.api.motan.rpc.Exporter;
 import com.weibo.api.motan.transport.MeshClient;
 import com.weibo.api.motan.transport.Server;
 import com.weibo.api.motan.util.MetaUtil;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -35,6 +33,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @date 2024/2/29.
  */
 public class GlobalRuntime {
+
     // all runtime registries
     private static final ConcurrentHashMap<String, Registry> runtimeRegistries = new ConcurrentHashMap<>();
 
@@ -49,7 +48,9 @@ public class GlobalRuntime {
 
     // all runtime servers
     private static final ConcurrentHashMap<String, Server> runtimeServers = new ConcurrentHashMap<>();
+
     private static final Map<String, String> envMeta;
+
     private static final ConcurrentHashMap<String, String> dynamicMeta = new ConcurrentHashMap<>();
 
     static {
@@ -58,98 +59,95 @@ public class GlobalRuntime {
 
     // add runtime registry
     public static void addRegistry(String id, Registry registry) {
-        runtimeRegistries.put(id, registry);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // remove runtime registry
     public static Registry removeRegistry(String id) {
-        return runtimeRegistries.remove(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, Registry> getRuntimeRegistries() {
-        return Collections.unmodifiableMap(runtimeRegistries);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // add runtime exporter
     public static void addExporter(String id, Exporter<?> exporter) {
-        runtimeExporters.put(id, exporter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // remove runtime exporter
     public static Exporter<?> removeExporter(String id) {
-        return runtimeExporters.remove(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, Exporter<?>> getRuntimeExporters() {
-        return Collections.unmodifiableMap(runtimeExporters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // add runtime cluster
     public static void addCluster(String id, Cluster<?> cluster) {
-        runtimeClusters.put(id, cluster);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // remove runtime cluster
     public static Cluster<?> removeCluster(String id) {
-        return runtimeClusters.remove(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, Cluster<?>> getRuntimeClusters() {
-        return Collections.unmodifiableMap(runtimeClusters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // add runtime mesh client
     public static void addMeshClient(String id, MeshClient meshClient) {
-        runtimeMeshClients.put(id, meshClient);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // remove runtime mesh client
     public static MeshClient removeMeshClient(String id) {
-        return runtimeMeshClients.remove(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, MeshClient> getRuntimeMeshClients() {
-        return Collections.unmodifiableMap(runtimeMeshClients);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // add runtime server
     public static void addServer(String id, Server server) {
-        runtimeServers.put(id, server);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // remove runtime server
     public static Server removeServer(String id) {
-        return runtimeServers.remove(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, Server> getRuntimeServers() {
-        return Collections.unmodifiableMap(runtimeServers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // return unmodifiable map of envMeta
     public static Map<String, String> getEnvMeta() {
-        return envMeta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // put dynamicMeta
     public static void putDynamicMeta(String key, String value) {
-        dynamicMeta.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // remove dynamicMeta
     public static void removeDynamicMeta(String key) {
-        dynamicMeta.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, String> getDynamicMeta() {
-        return dynamicMeta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // return a snapshot of current meta, which is a combination of envMeta and dynamicMeta
     public static Map<String, String> getMergedMeta() {
-        Map<String, String> currentMeta = new HashMap<>();
-        currentMeta.putAll(envMeta);
-        currentMeta.putAll(dynamicMeta);
-        return currentMeta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

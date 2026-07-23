@@ -15,39 +15,34 @@ package com.weibo.api.motan.filter.opentracing;
 
 import io.opentracing.Span;
 import io.opentracing.Tracer;
-
 import com.weibo.api.motan.rpc.RpcContext;
 
 /**
- * 
  * @Description OpenTracingContext hold a TracerFactory which can replaced by different tracer
  *              implementation.
  * @author zhanglei
  * @date Dec 8, 2016
- *
  */
 public class OpenTracingContext {
+
     // replace TracerFactory with any tracer implementation
     public static TracerFactory tracerFactory = TracerFactory.DEFAULT;
+
     public static final String ACTIVE_SPAN = "ot_active_span";
 
     public static Tracer getTracer() {
-        return tracerFactory.getTracer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Span getActiveSpan() {
-        Object span = RpcContext.getContext().getAttribute(ACTIVE_SPAN);
-        if (span != null && span instanceof Span) {
-            return (Span) span;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setActiveSpan(Span span) {
-        RpcContext.getContext().putAttribute(ACTIVE_SPAN, span);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setTracerFactory(TracerFactory tracerFactory) {
-        OpenTracingContext.tracerFactory = tracerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

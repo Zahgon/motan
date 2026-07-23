@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.cluster.ha;
 
 import com.weibo.api.motan.cluster.LoadBalance;
@@ -26,7 +25,6 @@ import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.rpc.Response;
 import com.weibo.api.motan.util.ExceptionUtil;
 import com.weibo.api.motan.util.LoggerUtil;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,79 +41,23 @@ public class FailoverHaStrategy<T> extends AbstractHaStrategy<T> {
 
     @Override
     public Response call(Request request, LoadBalance<T> loadBalance) {
-        if (loadBalance.canSelectMulti()) {
-            return callWithMultiReferer(request, loadBalance);
-        } else {
-            return callWithSingleReferer(request, loadBalance);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Response callWithSingleReferer(Request request, LoadBalance<T> loadBalance) {
-        int tryCount = getTryCount(request);
-        for (int i = 0; i <= tryCount; i++) {
-            Referer<T> referer = loadBalance.select(request);
-            if (referer == null) {
-                throw new MotanServiceException(String.format("FailoverHaStrategy No referers for request:%s, load balance:%s", request,
-                        loadBalance));
-            }
-            try {
-                request.setRetries(i);
-                return referer.call(request);
-            } catch (RuntimeException e) {
-                // For business exceptions, throw them directly
-                if (ExceptionUtil.isBizException(e)) {
-                    throw e;
-                } else if (i >= tryCount) {
-                    throw e;
-                }
-                LoggerUtil.warn(String.format("FailoverHaStrategy Call false for request:%s error=%s", request, e.getMessage()));
-            }
-        }
-        throw new MotanFrameworkException("FailoverHaStrategy.call should not come here!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // select multi referers at one time
     protected Response callWithMultiReferer(Request request, LoadBalance<T> loadBalance) {
-        List<Referer<T>> referers = selectReferers(request, loadBalance);
-        if (referers.isEmpty()) {
-            throw new MotanServiceException(String.format("FailoverHaStrategy No referers for request:%s, loadbalance:%s", request,
-                    loadBalance));
-        }
-        int tryCount = getTryCount(request);
-        for (int i = 0; i <= tryCount; i++) {
-            Referer<T> refer = referers.get(i % referers.size());
-            try {
-                request.setRetries(i);
-                return refer.call(request);
-            } catch (RuntimeException e) {
-                // For business exceptions, throw them directly
-                if (ExceptionUtil.isBizException(e)) {
-                    throw e;
-                } else if (i >= tryCount) {
-                    throw e;
-                }
-                LoggerUtil.warn(String.format("FailoverHaStrategy Call false for request:%s error=%s", request, e.getMessage()));
-            }
-        }
-        throw new MotanFrameworkException("FailoverHaStrategy.call should not come here!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected int getTryCount(Request request) {
-        int tryCount =
-                url.getMethodParameter(request.getMethodName(), request.getParamtersDesc(), URLParamType.retries.getName(),
-                        URLParamType.retries.getIntValue());
-        // If it is a negative number, not retry
-        if (tryCount < 0) {
-            tryCount = 0;
-        }
-        return tryCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<Referer<T>> selectReferers(Request request, LoadBalance<T> loadBalance) {
-        List<Referer<T>> referers = referersHolder.get();
-        referers.clear();
-        loadBalance.selectToHolder(request, referers);
-        return referers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

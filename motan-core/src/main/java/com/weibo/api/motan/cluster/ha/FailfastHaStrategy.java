@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.cluster.ha;
 
 import com.weibo.api.motan.cluster.LoadBalance;
@@ -34,11 +33,6 @@ public class FailfastHaStrategy<T> extends AbstractHaStrategy<T> {
 
     @Override
     public Response call(Request request, LoadBalance<T> loadBalance) {
-        Referer<T> refer = loadBalance.select(request);
-        if (refer == null) {
-            throw new MotanServiceException(String.format("FailfastHaStrategy No referers for request:%s, load balance:%s", request,
-                    loadBalance));
-        }
-        return refer.call(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

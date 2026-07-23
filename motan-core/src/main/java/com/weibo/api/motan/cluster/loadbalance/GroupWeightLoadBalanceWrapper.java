@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.cluster.loadbalance;
 
 import com.weibo.api.motan.cluster.LoadBalance;
@@ -29,7 +28,6 @@ import com.weibo.api.motan.util.CollectionUtil;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MathUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -44,8 +42,11 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @date 2024/3/26.
  */
 public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
+
     volatile Selector<T> selector;
+
     private String weightString;
+
     private final String loadBalanceName;
 
     public GroupWeightLoadBalanceWrapper(String loadBalanceName) {
@@ -54,63 +55,31 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
 
     @Override
     public void onRefresh(List<Referer<T>> referers) {
-        // There is no need to execute the shuffle logic, the LB in the selector will execute it
-        super.onRefresh(referers, false);
-        Selector<T> oldSelector = null;
-        boolean reuse = false;
-        String selectorName;
-        if (StringUtils.isEmpty(weightString) || referers.isEmpty()) { // single group or no referers
-            selectorName = "SingleGroupSelector";
-            if (selector instanceof SingleGroupSelector) { // reuse
-                ((SingleGroupSelector<T>) selector).refresh(referers);
-                reuse = true;
-            } else {
-                oldSelector = selector;
-                selector = new SingleGroupSelector<>(clusterUrl, referers, loadBalanceName);
-            }
-        } else { // multi group
-            selectorName = "MultiGroupSelector";
-            if (selector instanceof MultiGroupSelector) { // reuse
-                ((MultiGroupSelector<T>) selector).refresh(referers, weightString);
-                reuse = true;
-            } else {
-                oldSelector = selector;
-                selector = new MultiGroupSelector<>(clusterUrl, referers, loadBalanceName, weightString);
-            }
-        }
-        LoggerUtil.info("GroupWeightLoadBalance onRefresh use " + selectorName + ". reuse selector: " + reuse + ", url:" + clusterUrl.toSimpleString());
-        if (oldSelector != null) { // if selector is changed, destroy the old one
-            oldSelector.destroy();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canSelectMulti() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Referer<T> doSelect(Request request) {
-        if (selector == null) {
-            return null;
-        }
-        return selector.select(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
-        if (selector != null) {
-            selector.destroy();
-            selector = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setWeightString(String weightString) {
-        this.weightString = weightString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class SingleGroupSelector<T> implements Selector<T> {
+
         private final LoadBalance<T> loadBalance;
 
         @SuppressWarnings("unchecked")
@@ -122,25 +91,30 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
 
         @Override
         public Referer<T> select(Request request) {
-            return loadBalance.select(request);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void refresh(List<Referer<T>> referers) {
-            loadBalance.onRefresh(referers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void destroy() {
-            loadBalance.destroy();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @SuppressWarnings("unchecked")
     static class MultiGroupSelector<T> implements Selector<T> {
+
         private final URL clusterUrl;
+
         private final String loadBalanceName;
+
         private List<Referer<T>> referers;
+
         private String weightString;
+
         private volatile InnerSelector<T> innerSelector;
 
         public MultiGroupSelector(URL clusterUrl, List<Referer<T>> referers, String loadBalanceName, String weightString) {
@@ -153,29 +127,11 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
 
         @Override
         public Referer<T> select(Request request) {
-            if (innerSelector == null) {
-                return null;
-            }
-            return innerSelector.select(request);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public synchronized void refresh(List<Referer<T>> referers, String weightString) {
-            this.referers = referers;
-            if (this.weightString.equals(weightString)) {
-                // When weightString does not change, refresh each LB in innerSelector.
-                Map<String, List<Referer<T>>> groupReferers = getGroupReferers(referers);
-                for (String groupName : groupReferers.keySet()) {
-                    LoadBalance<T> loadBalance = innerSelector.lbMap.get(groupName);
-                    if (loadBalance != null) {
-                        loadBalance.onRefresh(groupReferers.get(groupName));
-                    } else {
-                        LoggerUtil.warn("GroupWeightLoadBalance groupName:{} not exist in innerSelector.lbMap", groupName);
-                    }
-                }
-            } else {
-                this.weightString = weightString;
-                reBuildInnerSelector();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         // depend on referers and weightString
@@ -200,7 +156,6 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
                 lbArray[i] = reuseOrCreateLB(gw[0], groupReferers.get(gw[0]));
                 lbMap.put(gw[0], lbArray[i]);
             }
-
             // divide the weight by the gcd of all weights
             int weightGcd = MathUtil.findGCD(weightsArr);
             if (weightGcd > 1) {
@@ -210,7 +165,6 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
                     totalWeight += weightsArr[i];
                 }
             }
-
             // build weight ring
             byte[] groupWeightRing = new byte[totalWeight];
             int index = 0;
@@ -220,10 +174,8 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
                 }
             }
             CollectionUtil.shuffleByteArray(groupWeightRing);
-
             ConcurrentHashMap<String, LoadBalance<T>> remain = innerSelector == null ? null : innerSelector.lbMap;
             innerSelector = new InnerSelector<>(lbMap, groupWeightRing, lbArray);
-
             // Destroy the remaining LB
             if (remain != null) {
                 for (LoadBalance<T> lb : remain.values()) {
@@ -242,14 +194,17 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
                 throw new MotanServiceException("GroupWeightLoadBalanceWrapper: group is empty");
             }
             LoadBalance<T> loadBalance = null;
-            if (innerSelector != null) { // Reuse LB by group name
+            if (innerSelector != null) {
+                // Reuse LB by group name
                 loadBalance = innerSelector.lbMap.remove(group);
             }
-            if (loadBalance == null) { // create new LB
+            if (loadBalance == null) {
+                // create new LB
                 loadBalance = ExtensionLoader.getExtensionLoader(LoadBalance.class).getExtension(loadBalanceName);
                 loadBalance.init(clusterUrl);
             }
-            loadBalance.onRefresh(groupReferers); // Referers in the same group can refresh first
+            // Referers in the same group can refresh first
+            loadBalance.onRefresh(groupReferers);
             return loadBalance;
         }
 
@@ -264,18 +219,20 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
 
         @Override
         public void destroy() {
-            referers = null;
-            if (innerSelector != null) {
-                innerSelector.destroy();
-                innerSelector = null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static class InnerSelector<T> implements Selector<T> {
-        final ConcurrentHashMap<String, LoadBalance<T>> lbMap; // LBs currently in use. just for reuse lb
-        final byte[] groupWeightRing; // group weight ring. there won’t be many groups
+
+        // LBs currently in use. just for reuse lb
+        final ConcurrentHashMap<String, LoadBalance<T>> lbMap;
+
+        // group weight ring. there won’t be many groups
+        final byte[] groupWeightRing;
+
         final LoadBalance<T>[] lbArray;
+
         final AtomicInteger index = new AtomicInteger(0);
 
         public InnerSelector(ConcurrentHashMap<String, LoadBalance<T>> lbMap, byte[] groupWeightRing, LoadBalance<T>[] lbArray) {
@@ -286,19 +243,18 @@ public class GroupWeightLoadBalanceWrapper<T> extends AbstractLoadBalance<T> {
 
         @Override
         public Referer<T> select(Request request) {
-            return lbArray[getLBIndex(MathUtil.getNonNegative(index.getAndIncrement()))].select(request);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void destroy() {
-            for (LoadBalance<T> lb : lbArray) {
-                lb.destroy();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private int getLBIndex(int ringIndex) {
             int lbIndex = groupWeightRing[ringIndex % groupWeightRing.length];
-            if (lbIndex < 0) { // The java byte range is -128~127
+            if (lbIndex < 0) {
+                // The java byte range is -128~127
                 lbIndex += 256;
             }
             return lbIndex;

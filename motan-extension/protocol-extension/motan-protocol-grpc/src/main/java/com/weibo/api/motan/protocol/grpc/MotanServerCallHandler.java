@@ -28,12 +28,10 @@ import io.grpc.ServerCallHandler;
 import io.grpc.Status;
 import io.grpc.stub.ServerCallStreamObserver;
 import io.grpc.stub.StreamObserver;
-
 import java.lang.reflect.Method;
 import java.util.Set;
 
 /**
- * 
  * @Description MotanServerCallHandler
  * @author zhanglei
  * @date Oct 13, 2016
@@ -44,19 +42,21 @@ import java.util.Set;
 public class MotanServerCallHandler<Req, Resp> implements ServerCallHandler<Req, Resp> {
 
     private boolean inited = false;
+
     private Provider<?> provider;
+
     private String methodName;
+
     private String paramsDesc;
+
     private boolean requestStream = false;
+
     private boolean responseStream = false;
+
     private static Metadata.Key<String> REQUEST_ID = Metadata.Key.of("rid", Metadata.ASCII_STRING_MARSHALLER);
 
     public void init(Provider<?> provider, Method method) {
-        checkMethod(method);
-        this.provider = provider;
-        this.methodName = method.getName();
-        this.paramsDesc = ReflectUtil.getMethodParamDesc(method);
-        inited = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkMethod(Method method) {
@@ -67,25 +67,16 @@ public class MotanServerCallHandler<Req, Resp> implements ServerCallHandler<Req,
             }
             this.requestStream = true;
         } else {
-
             if (paramsClazz.length == 2 && paramsClazz[1] == StreamObserver.class) {
                 this.responseStream = true;
             }
         }
     }
 
-
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public Listener startCall(ServerCall call, Metadata headers) {
-        if (!inited) {
-            throw new MotanFrameworkException("grpc ServerCallHandler not inited!");
-        }
-        // TODO check header
-        if (provider.getUrl().getBooleanParameter(URLParamType.usegz.getName(), URLParamType.usegz.getBooleanValue())){
-            call.setCompression("gzip");
-        }
-        return requestStream ? streamCall(call, headers) : unaryCall(call, headers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <ReqT, RespT> Listener<ReqT> unaryCall(final ServerCall<ReqT, RespT> call, final Metadata headers) {
@@ -93,62 +84,28 @@ public class MotanServerCallHandler<Req, Resp> implements ServerCallHandler<Req,
         // see ServerCalls
         call.request(2);
         return new ServerCall.Listener<ReqT>() {
+
             ReqT request;
 
             @Override
             public void onMessage(ReqT request) {
-                this.request = request;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @SuppressWarnings("unchecked")
             @Override
             public void onHalfClose() {
-                if (request != null) {
-                    DefaultRequest motanRequest = getBaseMotanRequest(headers);
-
-                    String ip = NetUtils.getHostName(call.attributes().get(ServerCall.REMOTE_ADDR_KEY));
-                    if (ip != null) {
-                        motanRequest.setAttachment(URLParamType.host.getName(), ip);
-                    }
-                    if (responseStream) {
-                        motanRequest.setArguments(new Object[] {request, responseObserver});
-                    } else {
-                        motanRequest.setArguments(new Object[] {request});
-                    }
-                    Response response = null;
-                    try {
-                        response = provider.call(motanRequest);
-                        if (response.getValue() != null) {
-                            responseObserver.onNext((RespT) response.getValue());
-                            responseObserver.onCompleted();
-                        }
-                    } catch (Exception e) {
-                        responseObserver.onError(e);
-                        return;
-                    }
-
-                    responseObserver.freeze();
-                    if (call.isReady()) {
-                        onReady();
-                    }
-                } else {
-                    call.close(Status.INTERNAL.withDescription("Half-closed without a request"), new Metadata());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onCancel() {
-                responseObserver.cancelled = true;
-                if (responseObserver.onCancelHandler != null) {
-                    responseObserver.onCancelHandler.run();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onReady() {
-                if (responseObserver.onReadyHandler != null) {
-                    responseObserver.onReadyHandler.run();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -157,7 +114,7 @@ public class MotanServerCallHandler<Req, Resp> implements ServerCallHandler<Req,
     private <ReqT, RespT> Listener<ReqT> streamCall(final ServerCall<ReqT, RespT> call, Metadata headers) {
         final ServerCallStreamObserverImpl<ReqT, RespT> responseObserver = new ServerCallStreamObserverImpl<ReqT, RespT>(call);
         DefaultRequest request = getBaseMotanRequest(headers);
-        request.setArguments(new Object[] {responseObserver});
+        request.setArguments(new Object[] { responseObserver });
         Response response = provider.call(request);
         final StreamObserver<ReqT> requestObserver = (StreamObserver<ReqT>) response.getValue();
         responseObserver.freeze();
@@ -165,39 +122,27 @@ public class MotanServerCallHandler<Req, Resp> implements ServerCallHandler<Req,
             call.request(1);
         }
         return new ServerCall.Listener<ReqT>() {
+
             boolean halfClosed = false;
 
             @Override
             public void onMessage(ReqT request) {
-                requestObserver.onNext(request);
-
-                if (responseObserver.autoFlowControlEnabled) {
-                    call.request(1);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onHalfClose() {
-                halfClosed = true;
-                requestObserver.onCompleted();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onCancel() {
-                responseObserver.cancelled = true;
-                if (responseObserver.onCancelHandler != null) {
-                    responseObserver.onCancelHandler.run();
-                }
-                if (!halfClosed) {
-                    requestObserver.onError(Status.CANCELLED.asException());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onReady() {
-                if (responseObserver.onReadyHandler != null) {
-                    responseObserver.onReadyHandler.run();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -226,12 +171,19 @@ public class MotanServerCallHandler<Req, Resp> implements ServerCallHandler<Req,
     }
 
     private static final class ServerCallStreamObserverImpl<ReqT, RespT> extends ServerCallStreamObserver<RespT> {
+
         final ServerCall<ReqT, RespT> call;
+
         volatile boolean cancelled;
+
         private boolean frozen;
+
         private boolean autoFlowControlEnabled = true;
+
         private boolean sentHeaders;
+
         private Runnable onReadyHandler;
+
         private Runnable onCancelHandler;
 
         ServerCallStreamObserverImpl(ServerCall<ReqT, RespT> call) {
@@ -244,88 +196,57 @@ public class MotanServerCallHandler<Req, Resp> implements ServerCallHandler<Req,
 
         @Override
         public void setMessageCompression(boolean enable) {
-            call.setMessageCompression(enable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setCompression(String compression) {
-            call.setCompression(compression);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onNext(RespT response) {
-            if (cancelled) {
-                throw Status.CANCELLED.asRuntimeException();
-            }
-            if (!sentHeaders) {
-                call.sendHeaders(new Metadata());
-                sentHeaders = true;
-            }
-            //TODO send header from here..
-            call.sendMessage(response);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable t) {
-            Metadata metadata = Status.trailersFromThrowable(t);
-            if (metadata == null) {
-                metadata = new Metadata();
-            }
-            if (t instanceof MotanBizException) {
-                call.close(Status.INTERNAL.withDescription(t.getMessage()).withCause(t), metadata);
-            } else {
-                call.close(Status.UNAVAILABLE.withDescription(t.getMessage()).withCause(t), metadata);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onCompleted() {
-            if (cancelled) {
-                throw Status.CANCELLED.asRuntimeException();
-            } else {
-                call.close(Status.OK, new Metadata());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isReady() {
-            return call.isReady();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setOnReadyHandler(Runnable r) {
-            if (frozen) {
-                throw new IllegalStateException("Cannot alter onReadyHandler after initialization");
-            }
-            this.onReadyHandler = r;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isCancelled() {
-            return call.isCancelled();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setOnCancelHandler(Runnable onCancelHandler) {
-            if (frozen) {
-                throw new IllegalStateException("Cannot alter onCancelHandler after initialization");
-            }
-            this.onCancelHandler = onCancelHandler;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void disableAutoInboundFlowControl() {
-            if (frozen) {
-                throw new IllegalStateException("Cannot disable auto flow control after initialization");
-            } else {
-                autoFlowControlEnabled = false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void request(int count) {
-            call.request(count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

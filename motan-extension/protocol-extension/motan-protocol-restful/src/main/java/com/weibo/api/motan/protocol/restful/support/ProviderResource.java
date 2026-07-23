@@ -21,7 +21,6 @@ import org.jboss.resteasy.spi.ResourceFactory;
 import org.jboss.resteasy.spi.ResteasyProviderFactory;
 import org.jboss.resteasy.spi.metadata.ResourceBuilder;
 import org.jboss.resteasy.spi.metadata.ResourceClass;
-
 import com.weibo.api.motan.rpc.Provider;
 
 /**
@@ -32,7 +31,9 @@ import com.weibo.api.motan.rpc.Provider;
  * @param <T>
  */
 public class ProviderResource<T> implements ResourceFactory {
+
     private final Provider<T> provider;
+
     private final ResourceClass resourceClass;
 
     public ProviderResource(Provider<T> provider) {
@@ -41,21 +42,22 @@ public class ProviderResource<T> implements ResourceFactory {
     }
 
     public void registered(ResteasyProviderFactory factory) {
-        factory.getInjectorFactory().createPropertyInjector(resourceClass, factory).inject(provider.getImpl());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object createResource(HttpRequest request, HttpResponse response, ResteasyProviderFactory factory) {
-        return provider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void unregistered() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getScannableClass() {
-        return provider.getImpl().getClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void requestFinished(HttpRequest request, HttpResponse response, Object resource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.admin.handler;
 
 import com.alibaba.fastjson.JSONArray;
@@ -23,7 +22,6 @@ import com.alibaba.fastjson.JSONObject;
 import com.weibo.api.motan.admin.AbstractAdminCommandHandler;
 import com.weibo.api.motan.admin.AdminUtil;
 import com.weibo.api.motan.admin.DefaultAdminHandler;
-
 import java.util.Map;
 
 /**
@@ -34,15 +32,11 @@ public class CommandListHandler extends AbstractAdminCommandHandler {
 
     @Override
     protected void process(String command, Map<String, String> params, Map<String, String> attachments, JSONObject result) {
-        JSONArray jsonArray = new JSONArray();
-        if (AdminUtil.getDefaultAdminHandler() instanceof DefaultAdminHandler) {
-            jsonArray.addAll(((DefaultAdminHandler) AdminUtil.getDefaultAdminHandler()).getCommandSet());
-        }
-        result.put("commandList", jsonArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getCommandName() {
-        return new String[]{"/command/list"};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

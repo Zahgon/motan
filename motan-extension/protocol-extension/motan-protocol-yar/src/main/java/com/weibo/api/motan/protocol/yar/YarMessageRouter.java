@@ -23,16 +23,15 @@ import com.weibo.api.motan.transport.Channel;
 import com.weibo.api.motan.transport.ProviderMessageRouter;
 import com.weibo.yar.YarRequest;
 import com.weibo.yar.YarResponse;
-
 import java.util.concurrent.ConcurrentHashMap;
+
 /**
- * 
  * @Description yar message router
  * @author zhanglei
  * @date 2016-6-8
- *
  */
 public class YarMessageRouter extends ProviderMessageRouter {
+
     protected ConcurrentHashMap<String, Provider<?>> providerMap = new ConcurrentHashMap<String, Provider<?>>();
 
     public YarMessageRouter() {
@@ -45,33 +44,16 @@ public class YarMessageRouter extends ProviderMessageRouter {
 
     @Override
     public Object handle(Channel channel, Object message) {
-        YarRequest yarRequest = (YarRequest) message;
-
-        String packagerName = yarRequest.getPackagerName();
-        Provider<?> provider = providerMap.get(yarRequest.getRequestPath());
-        if (provider == null) {
-            throw new MotanServiceException("can not find service provider. request path:" + yarRequest.getRequestPath());
-        }
-        Class<?> clazz = provider.getInterface();
-        Request request = YarProtocolUtil.convert(yarRequest, clazz);
-        Response response = call(request, provider);
-        YarResponse yarResponse = YarProtocolUtil.convert(response, packagerName);
-        return yarResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addProvider(Provider<?> provider) {
-        String path = YarProtocolUtil.getYarPath(provider.getInterface(), provider.getUrl());
-        Provider<?> old = providerMap.putIfAbsent(path, provider);
-        if (old != null) {
-            throw new MotanFrameworkException("duplicate yar provider");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeProvider(Provider<?> provider) {
-        String path = YarProtocolUtil.getYarPath(provider.getInterface(), provider.getUrl());
-        providerMap.remove(path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

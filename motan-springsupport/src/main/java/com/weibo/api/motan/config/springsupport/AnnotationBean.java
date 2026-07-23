@@ -23,7 +23,6 @@ import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.util.ClassUtils;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -43,13 +42,11 @@ import java.util.concurrent.ConcurrentMap;
  */
 public class AnnotationBean implements DisposableBean, BeanFactoryPostProcessor, BeanPostProcessor, BeanFactoryAware, Ordered {
 
-
     private String id;
 
     private String annotationPackage;
 
     private String[] annotationPackages;
-
 
     private BeanFactory beanFactory;
 
@@ -61,286 +58,30 @@ public class AnnotationBean implements DisposableBean, BeanFactoryPostProcessor,
     private final Set<ServiceConfigBean<?>> serviceConfigs = new ConcurrentHashSet<ServiceConfigBean<?>>();
 
     private final ConcurrentMap<String, RefererConfigBean> referenceConfigs = new ConcurrentHashMap<String, RefererConfigBean>();
-    static{
+
+    static {
         //custom Initializable before motan beans inited
         Initializable initialization = InitializationFactory.getInitialization();
         initialization.init();
     }
 
-    /**
-     * @param beanFactory
-     * @throws BeansException
-     */
     @Override
-    public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory)
-            throws BeansException {
-        if (annotationPackage == null || annotationPackage.length() == 0) {
-            return;
-        }
-        if (beanFactory instanceof BeanDefinitionRegistry) {
-            try {
-                // init scanner
-                Class<?> scannerClass = ClassUtils.forName("org.springframework.context.annotation.ClassPathBeanDefinitionScanner",
-                        AnnotationBean.class.getClassLoader());
-                Object scanner = scannerClass.getConstructor(new Class<?>[]{BeanDefinitionRegistry.class, boolean.class})
-                        .newInstance(new Object[]{(BeanDefinitionRegistry) beanFactory, true});
-                // add filter
-                Class<?> filterClass = ClassUtils.forName("org.springframework.core.type.filter.AnnotationTypeFilter",
-                        AnnotationBean.class.getClassLoader());
-                Object filter = filterClass.getConstructor(Class.class).newInstance(MotanService.class);
-                Method addIncludeFilter = scannerClass.getMethod("addIncludeFilter",
-                        ClassUtils.forName("org.springframework.core.type.filter.TypeFilter", AnnotationBean.class.getClassLoader()));
-                addIncludeFilter.invoke(scanner, filter);
-                // scan packages
-                Method scan = scannerClass.getMethod("scan", new Class<?>[]{String[].class});
-                scan.invoke(scanner, new Object[]{annotationPackages});
-            } catch (Throwable e) {
-                // spring 2.0
-            }
-        }
+    public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory) throws BeansException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * init reference field
-     *
-     * @param bean
-     * @param beanName
-     * @return
-     * @throws BeansException
-     */
     @Override
     public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
-        if (!isMatchPackage(bean)) {
-            return bean;
-        }
-        Class<?> clazz = bean.getClass();
-        if (isProxyBean(bean)) {
-            clazz = AopUtils.getTargetClass(bean);
-        }
-        Method[] methods = clazz.getMethods();
-        for (Method method : methods) {
-            String name = method.getName();
-            if (name.length() > 3 && name.startsWith("set")
-                    && method.getParameterTypes().length == 1
-                    && Modifier.isPublic(method.getModifiers())
-                    && !Modifier.isStatic(method.getModifiers())) {
-                try {
-                    MotanReferer reference = AnnotatedElementUtils.findMergedAnnotation(method, MotanReferer.class);
-                    if (reference != null) {
-                        Object value = refer(reference, method.getParameterTypes()[0]);
-                        if (value != null) {
-                            method.invoke(bean, new Object[]{value});
-                        }
-                    }
-                } catch (Throwable t) {
-                    throw new BeanInitializationException("Failed to init remote service reference at method " + name
-                            + " in class " + bean.getClass().getName(), t);
-                }
-            }
-        }
-
-
-        Field[] fields = clazz.getDeclaredFields();
-        for (Field field : fields) {
-            try {
-                if (!field.isAccessible()) {
-                    field.setAccessible(true);
-                }
-                MotanReferer reference = AnnotatedElementUtils.findMergedAnnotation(field, MotanReferer.class);
-                if (reference != null) {
-                    Object value = refer(reference, field.getType());
-                    if (value != null) {
-                        field.set(bean, value);
-                    }
-                }
-            } catch (Throwable t) {
-                throw new BeanInitializationException("Failed to init remote service reference at filed " + field.getName()
-                        + " in class " + bean.getClass().getName(), t);
-            }
-        }
-        return bean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * init service config and export servcice
-     *
-     * @param bean
-     * @param beanName
-     * @return
-     * @throws BeansException
-     */
     @Override
     public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
-        if (!isMatchPackage(bean)) {
-            return bean;
-        }
-        Class<?> clazz = bean.getClass();
-        if (isProxyBean(bean)) {
-            clazz = AopUtils.getTargetClass(bean);
-        }
-        MotanService service = AnnotatedElementUtils.findMergedAnnotation(clazz, MotanService.class);
-        if (service != null) {
-            ServiceConfigBean<Object> serviceConfig = new ServiceConfigBean<Object>();
-            if (void.class.equals(service.interfaceClass())) {
-                if (clazz.getInterfaces().length > 0) {
-                    Class<Object> clz = (Class<Object>) clazz.getInterfaces()[0];
-                    serviceConfig.setInterface(clz);
-                } else {
-                    throw new IllegalStateException("Failed to export remote service class " + clazz.getName()
-                            + ", cause: The @Service undefined interfaceClass or interfaceName, and the service class unimplemented any interfaces.");
-                }
-            } else {
-                serviceConfig.setInterface((Class<Object>) service.interfaceClass());
-            }
-            if (beanFactory != null) {
-
-                serviceConfig.setBeanFactory(beanFactory);
-
-                if (service.basicService() != null && service.basicService().length() > 0) {
-                    serviceConfig.setBasicService(beanFactory.getBean(service.basicService(), BasicServiceInterfaceConfig.class));
-                }
-
-                if (service.export() != null && service.export().length() > 0) {
-                    serviceConfig.setExport(service.export());
-                }
-
-                if (service.host() != null && service.host().length() > 0) {
-                    serviceConfig.setHost(service.host());
-                }
-
-                String protocolValue = null;
-                if (service.protocol() != null && service.protocol().length() > 0) {
-                    protocolValue = service.protocol();
-                } else if (service.export() != null && service.export().length() > 0) {
-                    protocolValue = ConfigUtil.extractProtocols(service.export());
-                }
-
-                if (!StringUtils.isBlank(protocolValue)) {
-                    List<ProtocolConfig> protocolConfigs = SpringBeanUtil.getMultiBeans(beanFactory, protocolValue, SpringBeanUtil.COMMA_SPLIT_PATTERN,
-                            ProtocolConfig.class);
-                    serviceConfig.setProtocols(protocolConfigs);
-                }
-
-//                String[] methods() default {};
-
-                if (service.registry() != null && service.registry().length() > 0) {
-                    List<RegistryConfig> registryConfigs = SpringBeanUtil.getMultiBeans(beanFactory, service.registry
-                            (), SpringBeanUtil.COMMA_SPLIT_PATTERN, RegistryConfig.class);
-                    serviceConfig.setRegistries(registryConfigs);
-                }
-
-                if (service.extConfig() != null && service.extConfig().length() > 0) {
-                    serviceConfig.setExtConfig(beanFactory.getBean(service.extConfig(), ExtConfig.class));
-                }
-
-                if (service.application() != null && service.application().length() > 0) {
-                    serviceConfig.setApplication(service.application());
-                }
-                if (service.module() != null && service.module().length() > 0) {
-                    serviceConfig.setModule(service.module());
-                }
-                if (service.group() != null && service.group().length() > 0) {
-                    serviceConfig.setGroup(service.group());
-                }
-
-                if (service.version() != null && service.version().length() > 0) {
-                    serviceConfig.setVersion(service.version());
-                }
-
-                if (service.proxy() != null && service.proxy().length() > 0) {
-                    serviceConfig.setProxy(service.proxy());
-                }
-
-                if (service.filter() != null && service.filter().length() > 0) {
-                    serviceConfig.setFilter(service.filter());
-                }
-
-
-                if (service.actives() > 0) {
-                    serviceConfig.setActives(service.actives());
-                }
-
-                if(service.async()) {
-                    serviceConfig.setAsync(service.async());
-                }
-
-                if (service.mock() != null && service.mock().length() > 0) {
-                    serviceConfig.setMock(service.mock());
-                }
-
-
-                // 是否共享 channel
-                if (service.shareChannel()) {
-                    serviceConfig.setShareChannel(service.shareChannel());
-                }
-
-                // if throw exception when call failure，the default value is ture
-                if (service.throwException()) {
-                    serviceConfig.setThrowException(service.throwException());
-                }
-                if(service.requestTimeout()>0) {
-                    serviceConfig.setRequestTimeout(service.requestTimeout());
-                }
-                if (service.register()) {
-                    serviceConfig.setRegister(service.register());
-                }
-                if (service.accessLog()) {
-                    serviceConfig.setAccessLog("true");
-                }
-                if (service.check()) {
-                    serviceConfig.setCheck("true");
-                }
-                if (service.usegz()) {
-                    serviceConfig.setUsegz(service.usegz());
-                }
-
-                if(service.retries()>0) {
-                    serviceConfig.setRetries(service.retries());
-                }
-
-                if(service.mingzSize()>0) {
-                    serviceConfig.setMingzSize(service.mingzSize());
-                }
-
-                if (service.codec() != null && service.codec().length() > 0) {
-                    serviceConfig.setCodec(service.codec());
-                }
-
-                try {
-                    serviceConfig.afterPropertiesSet();
-                } catch (RuntimeException e) {
-                    throw (RuntimeException) e;
-                } catch (Exception e) {
-                    throw new IllegalStateException(e.getMessage(), e);
-                }
-            }
-            serviceConfig.setRef(bean);
-            serviceConfigs.add(serviceConfig);
-            serviceConfig.export();
-        }
-        return bean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * release service/reference
-     *
-     * @throws Exception
-     */
     public void destroy() throws Exception {
-        for (ServiceConfigBean<?> serviceConfig : serviceConfigs) {
-            try {
-                serviceConfig.unexport();
-            } catch (Throwable e) {
-                LoggerUtil.error(e.getMessage(), e);
-            }
-        }
-        for (RefererConfigBean<?> referenceConfig : referenceConfigs.values()) {
-            try {
-                referenceConfig.destroy();
-            } catch (Throwable e) {
-                LoggerUtil.error(e.getMessage(), e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,58 +99,45 @@ public class AnnotationBean implements DisposableBean, BeanFactoryPostProcessor,
         } else if (referenceClass.isInterface()) {
             interfaceName = referenceClass.getName();
         } else {
-            throw new IllegalStateException("The @Reference undefined interfaceClass or interfaceName, and the property type "
-                    + referenceClass.getName() + " is not a interface.");
+            throw new IllegalStateException("The @Reference undefined interfaceClass or interfaceName, and the property type " + referenceClass.getName() + " is not a interface.");
         }
         String key = reference.group() + "/" + interfaceName + ":" + reference.version();
         RefererConfigBean<T> referenceConfig = referenceConfigs.get(key);
         if (referenceConfig == null) {
             referenceConfig = new RefererConfigBean<T>();
             referenceConfig.setBeanFactory(beanFactory);
-            if (void.class.equals(reference.interfaceClass())
-                    && referenceClass.isInterface()) {
+            if (void.class.equals(reference.interfaceClass()) && referenceClass.isInterface()) {
                 referenceConfig.setInterface((Class<T>) referenceClass);
             } else if (!void.class.equals(reference.interfaceClass())) {
                 referenceConfig.setInterface((Class<T>) reference.interfaceClass());
             }
-
             if (beanFactory != null) {
                 if (reference.protocol() != null && reference.protocol().length() > 0) {
                     //多个PROTOCOL
-                    List<ProtocolConfig> protocolConfigs = SpringBeanUtil.getMultiBeans(beanFactory, reference
-                            .protocol(), SpringBeanUtil.COMMA_SPLIT_PATTERN, ProtocolConfig.class);
+                    List<ProtocolConfig> protocolConfigs = SpringBeanUtil.getMultiBeans(beanFactory, reference.protocol(), SpringBeanUtil.COMMA_SPLIT_PATTERN, ProtocolConfig.class);
                     referenceConfig.setProtocols(protocolConfigs);
                 }
-
                 if (reference.directUrl() != null && reference.directUrl().length() > 0) {
                     referenceConfig.setDirectUrl(reference.directUrl());
                 }
-
                 if (reference.basicReferer() != null && reference.basicReferer().length() > 0) {
                     BasicRefererInterfaceConfig biConfig = beanFactory.getBean(reference.basicReferer(), BasicRefererInterfaceConfig.class);
                     if (biConfig != null) {
                         referenceConfig.setBasicReferer(biConfig);
                     }
                 }
-
                 if (reference.client() != null && reference.client().length() > 0) {
                     //TODO?
-//                    referenceConfig.setC(reference.client());
+                    //                    referenceConfig.setC(reference.client());
                 }
-
-
-//                String[] methods() default {};
-
+                //                String[] methods() default {};
                 if (reference.registry() != null && reference.registry().length() > 0) {
-                    List<RegistryConfig> registryConfigs = SpringBeanUtil.getMultiBeans(beanFactory, reference
-                            .registry(), SpringBeanUtil.COMMA_SPLIT_PATTERN, RegistryConfig.class);
+                    List<RegistryConfig> registryConfigs = SpringBeanUtil.getMultiBeans(beanFactory, reference.registry(), SpringBeanUtil.COMMA_SPLIT_PATTERN, RegistryConfig.class);
                     referenceConfig.setRegistries(registryConfigs);
                 }
-
                 if (reference.extConfig() != null && reference.extConfig().length() > 0) {
                     referenceConfig.setExtConfig(beanFactory.getBean(reference.extConfig(), ExtConfig.class));
                 }
-
                 if (reference.application() != null && reference.application().length() > 0) {
                     referenceConfig.setApplication(reference.application());
                 }
@@ -419,42 +147,32 @@ public class AnnotationBean implements DisposableBean, BeanFactoryPostProcessor,
                 if (reference.group() != null && reference.group().length() > 0) {
                     referenceConfig.setGroup(reference.group());
                 }
-
                 if (reference.version() != null && reference.version().length() > 0) {
                     referenceConfig.setVersion(reference.version());
                 }
-
                 if (reference.proxy() != null && reference.proxy().length() > 0) {
                     referenceConfig.setProxy(reference.proxy());
                 }
-
                 if (reference.filter() != null && reference.filter().length() > 0) {
                     referenceConfig.setFilter(reference.filter());
                 }
-
-
                 if (reference.actives() > 0) {
                     referenceConfig.setActives(reference.actives());
                 }
-
                 if (reference.async()) {
                     referenceConfig.setAsync(reference.async());
                 }
-
-
                 if (reference.mock() != null && reference.mock().length() > 0) {
                     referenceConfig.setMock(reference.mock());
                 }
-
                 if (reference.shareChannel()) {
                     referenceConfig.setShareChannel(reference.shareChannel());
                 }
-
                 // if throw exception when call failure，the default value is ture
                 if (reference.throwException()) {
                     referenceConfig.setThrowException(reference.throwException());
                 }
-                if(reference.requestTimeout()>0) {
+                if (reference.requestTimeout() > 0) {
                     referenceConfig.setRequestTimeout(reference.requestTimeout());
                 }
                 if (reference.register()) {
@@ -466,20 +184,18 @@ public class AnnotationBean implements DisposableBean, BeanFactoryPostProcessor,
                 if (reference.check()) {
                     referenceConfig.setCheck("true");
                 }
-                if(reference.retries()>0) {
+                if (reference.retries() > 0) {
                     referenceConfig.setRetries(reference.retries());
                 }
                 if (reference.usegz()) {
                     referenceConfig.setUsegz(reference.usegz());
                 }
-                if(reference.mingzSize()>0) {
+                if (reference.mingzSize() > 0) {
                     referenceConfig.setMingzSize(reference.mingzSize());
                 }
                 if (reference.codec() != null && reference.codec().length() > 0) {
                     referenceConfig.setCodec(reference.codec());
                 }
-
-
                 if (reference.mean() != null && reference.mean().length() > 0) {
                     referenceConfig.setMean(reference.mean());
                 }
@@ -495,7 +211,6 @@ public class AnnotationBean implements DisposableBean, BeanFactoryPostProcessor,
                 if (reference.errorRate() != null && reference.errorRate().length() > 0) {
                     referenceConfig.setErrorRate(reference.errorRate());
                 }
-
                 try {
                     referenceConfig.afterPropertiesSet();
                 } catch (RuntimeException e) {
@@ -507,10 +222,8 @@ public class AnnotationBean implements DisposableBean, BeanFactoryPostProcessor,
             referenceConfigs.putIfAbsent(key, referenceConfig);
             referenceConfig = referenceConfigs.get(key);
         }
-
         return referenceConfig.getRef();
     }
-
 
     private boolean isMatchPackage(Object bean) {
         if (annotationPackages == null || annotationPackages.length == 0) {
@@ -534,30 +247,28 @@ public class AnnotationBean implements DisposableBean, BeanFactoryPostProcessor,
     }
 
     public String getPackage() {
-        return annotationPackage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPackage(String annotationPackage) {
-        this.annotationPackage = annotationPackage;
-        this.annotationPackages = (annotationPackage == null || annotationPackage.length() == 0) ? null
-                : annotationPackage.split(SpringBeanUtil.COMMA_SPLIT_PATTERN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-        this.beanFactory = beanFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getOrder() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

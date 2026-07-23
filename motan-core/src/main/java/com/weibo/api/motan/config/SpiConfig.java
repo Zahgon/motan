@@ -13,41 +13,41 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
 /**
  * @author maijunsheng
  * @version 创建时间：2013-6-9
- * 
  */
 public class SpiConfig<T> {
+
     private String id;
+
     private Class<T> interfaceClass;
+
     private Class<T> spiClass;
 
     public Class<T> getInterfaceClass() {
-        return interfaceClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInterfaceClass(Class<T> interfaceClass) {
-        this.interfaceClass = interfaceClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<T> getSpiClass() {
-        return spiClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSpiClass(Class<T> spiClass) {
-        this.spiClass = spiClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

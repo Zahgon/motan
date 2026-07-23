@@ -18,9 +18,6 @@ import com.weibo.yar.yarclient.HttpYarClient;
 public class YarClient {
 
     public static void main(String[] args) throws Exception {
-        HttpYarClient yarClient = new HttpYarClient();
-        String result = yarClient.call("http://127.0.0.1:8003/openapi/yarserver/test", "testString", String.class, "yar");
-        System.out.println(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

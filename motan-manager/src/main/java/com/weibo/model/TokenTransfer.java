@@ -13,13 +13,13 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.model;
 
 /**
  * Created by Zhang Yu on 2015/12/31 0031 11:13.
  */
 public class TokenTransfer {
+
     private final String token;
 
     public TokenTransfer(String token) {
@@ -27,6 +27,6 @@ public class TokenTransfer {
     }
 
     public String getToken() {
-        return token;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

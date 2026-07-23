@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.serialize;
 
 import com.google.protobuf.MessageLite;
@@ -21,7 +20,6 @@ import com.weibo.api.motan.codec.Serialization;
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.exception.MotanFrameworkException;
 import com.weibo.api.motan.exception.MotanServiceException;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.lang.reflect.Method;
@@ -32,55 +30,30 @@ import java.lang.reflect.Method;
  */
 @SpiMeta(name = "grpc-pb")
 public class GrpcPbSerialization implements Serialization {
+
     @Override
     public byte[] serialize(Object obj) throws IOException {
-        if (obj == null) {
-            throw new IllegalArgumentException("can't serialize null.");
-        }
-        if (MessageLite.class.isAssignableFrom(obj.getClass())) {
-            return ((MessageLite) obj).toByteArray();
-        } else {
-            throw new IllegalArgumentException("can't serialize " + obj.getClass());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <T> T deserialize(byte[] bytes, Class<T> clazz) throws IOException {
-        if (MessageLite.class.isAssignableFrom(clazz)) {
-            try {
-                ByteArrayInputStream input = new ByteArrayInputStream(bytes);
-                Method method = clazz.getDeclaredMethod("parseFrom", java.io.InputStream.class);
-                return (T) method.invoke(null, input);
-            } catch (Exception e) {
-                throw new MotanFrameworkException(e);
-            }
-        } else {
-            throw new IllegalArgumentException("can't serialize " + clazz);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public byte[] serializeMulti(Object[] data) throws IOException {
-        if (data.length == 1) {
-            return serialize(data[0]);
-        }
-        throw new MotanServiceException("GrpcPbSerialization not support serialize multi Object");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] deserializeMulti(byte[] data, Class<?>[] classes) throws IOException {
-        if (classes.length != 1) {
-            throw new MotanServiceException("only single value serialize was supported in GrpcPbSerialization");
-        }
-        Object[] objects = new Object[1];
-        objects[0] = deserialize(data, classes[0]);
-        return objects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSerializationNumber() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

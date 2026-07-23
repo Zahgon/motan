@@ -13,108 +13,70 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty;
 
 import java.net.InetSocketAddress;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-
 import org.jboss.netty.channel.Channel;
 import org.jboss.netty.channel.ChannelHandlerContext;
 import org.jboss.netty.channel.ChannelStateEvent;
 import org.jboss.netty.channel.SimpleChannelHandler;
-
 import com.weibo.api.motan.util.LoggerUtil;
 
 /**
  * @author maijunsheng
  * @version 创建时间：2013-6-7
- * 
  */
 public class NettyServerChannelManage extends SimpleChannelHandler {
-	private ConcurrentMap<String, Channel> channels = new ConcurrentHashMap<String, Channel>();
 
-	private int maxChannel = 0;
+    private ConcurrentMap<String, Channel> channels = new ConcurrentHashMap<String, Channel>();
 
-	public NettyServerChannelManage(int maxChannel) {
-		super();
-		this.maxChannel = maxChannel;
-	}
+    private int maxChannel = 0;
 
-	@Override
-	public void channelConnected(ChannelHandlerContext ctx, ChannelStateEvent e) throws Exception {
-		Channel channel = ctx.getChannel();
+    public NettyServerChannelManage(int maxChannel) {
+        super();
+        this.maxChannel = maxChannel;
+    }
 
-		String channelKey = getChannelKey((InetSocketAddress) channel.getLocalAddress(),
-				(InetSocketAddress) channel.getRemoteAddress());
+    @Override
+    public void channelConnected(ChannelHandlerContext ctx, ChannelStateEvent e) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (channels.size() > maxChannel) {
-			// 超过最大连接数限制，直接close连接
-			LoggerUtil.warn("NettyServerChannelManage channelConnected channel size out of limit: limit={} current={}",
-					maxChannel, channels.size());
+    @Override
+    public void channelDisconnected(ChannelHandlerContext ctx, ChannelStateEvent e) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-			channel.close();
-		} else {
-			channels.put(channelKey, channel);
-			ctx.sendUpstream(e);
-		}
-	}
+    public Map<String, Channel> getChannels() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void channelDisconnected(ChannelHandlerContext ctx, ChannelStateEvent e) throws Exception {
-		Channel channel = ctx.getChannel();
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		String channelKey = getChannelKey((InetSocketAddress) channel.getLocalAddress(),
-				(InetSocketAddress) channel.getRemoteAddress());
-
-		channels.remove(channelKey);
-		ctx.sendUpstream(e);
-	}
-
-	public Map<String, Channel> getChannels() {
-		return channels;
-	}
-
-	/**
-	 * close所有的连接
-	 */
-	public void close() {
-		for (Map.Entry<String, Channel> entry : channels.entrySet()) {
-			try {
-				Channel channel = entry.getValue();
-
-				if (channel != null) {
-					channel.close();
-				}
-			} catch (Exception e) {
-				LoggerUtil.error("NettyServerChannelManage close channel Error: " + entry.getKey(), e);
-			}
-		}
-	}
-
-	/**
-	 * remote address + local address 作为连接的唯一标示
-	 * 
-	 * @param local
-	 * @param remote
-	 * @return
-	 */
-	private String getChannelKey(InetSocketAddress local, InetSocketAddress remote) {
-		String key = "";
-		if (local == null || local.getAddress() == null) {
-			key += "null-";
-		} else {
-			key += local.getAddress().getHostAddress() + ":" + local.getPort() + "-";
-		}
-
-		if (remote == null || remote.getAddress() == null) {
-			key += "null";
-		} else {
-			key += remote.getAddress().getHostAddress() + ":" + remote.getPort();
-		}
-
-		return key;
-	}
+    /**
+     * remote address + local address 作为连接的唯一标示
+     *
+     * @param local
+     * @param remote
+     * @return
+     */
+    private String getChannelKey(InetSocketAddress local, InetSocketAddress remote) {
+        String key = "";
+        if (local == null || local.getAddress() == null) {
+            key += "null-";
+        } else {
+            key += local.getAddress().getHostAddress() + ":" + local.getPort() + "-";
+        }
+        if (remote == null || remote.getAddress() == null) {
+            key += "null";
+        } else {
+            key += remote.getAddress().getHostAddress() + ":" + remote.getPort();
+        }
+        return key;
+    }
 }

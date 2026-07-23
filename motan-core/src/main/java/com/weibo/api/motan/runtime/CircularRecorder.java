@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.runtime;
 
 import java.util.HashMap;
@@ -27,8 +26,11 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @date 2024/3/1.
  */
 public class CircularRecorder<T> {
+
     int size;
+
     AtomicInteger index = new AtomicInteger(0);
+
     Entry<?>[] array;
 
     public CircularRecorder(int size) {
@@ -37,35 +39,23 @@ public class CircularRecorder<T> {
     }
 
     public void add(T t) {
-        int i = index.getAndIncrement();
-        if (i < 0) {
-            i = -i;
-        }
-        array[i % size] = new Entry<>(t, System.currentTimeMillis());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // return the latest records map. map key is the record timestamp.
     @SuppressWarnings("unchecked")
     public Map<String, T> getRecords() {
-        Map<String, T> map = new HashMap<>();
-        for (int i = 0; i < size; i++) {
-            Entry<?> temp = array[i];
-            if (temp != null) {
-                map.put(i + ":" + temp.timestamp, (T) temp.value);
-            }
-        }
-        return map;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clear() {
-        for (int i = 0; i < size; i++) {
-            array[i] = null;
-        }
-        index.set(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class Entry<T> {
+
         T value;
+
         long timestamp;
 
         public Entry(T value, long timestamp) {

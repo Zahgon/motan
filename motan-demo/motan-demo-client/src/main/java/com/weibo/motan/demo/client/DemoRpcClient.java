@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.demo.client;
 
 import com.weibo.motan.demo.service.MotanDemoService;
@@ -23,16 +22,6 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public class DemoRpcClient {
 
     public static void main(String[] args) throws InterruptedException {
-
-        ApplicationContext ctx = new ClassPathXmlApplicationContext(new String[]{"classpath:motan_demo_client.xml"});
-
-        MotanDemoService service = (MotanDemoService) ctx.getBean("motanDemoReferer");
-        for (int i = 0; i < Integer.MAX_VALUE; i++) {
-            System.out.println(service.hello("motan" + i));
-            Thread.sleep(1000);
-        }
-        System.out.println("motan demo is finish.");
-        System.exit(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

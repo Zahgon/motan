@@ -13,12 +13,10 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.proxy.spi;
 
 import java.lang.reflect.Proxy;
 import java.util.List;
-
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.proxy.MeshClientRefererInvocationHandler;
 import com.weibo.api.motan.proxy.ProxyFactory;
@@ -38,12 +36,12 @@ public class JdkProxyFactory implements ProxyFactory {
     @Override
     @SuppressWarnings("unchecked")
     public <T> T getProxy(Class<T> clz, List<Caller<T>> callers) {
-        return (T) Proxy.newProxyInstance(clz.getClassLoader(), new Class[]{clz}, new RefererInvocationHandler<>(clz, callers));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <T> T getProxy(Class<T> clz, URL refUrl, MeshClient meshClient) {
-        return (T) Proxy.newProxyInstance(clz.getClassLoader(), new Class[]{clz}, new MeshClientRefererInvocationHandler<>(clz, refUrl, meshClient));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

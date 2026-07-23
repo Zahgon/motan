@@ -15,11 +15,9 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.config;
 
 import com.weibo.api.motan.util.MotanGlobalConfigUtil;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -31,6 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @date 2022/11/1.
  */
 public class DefaultGlobalConfig implements GlobalConfig {
+
     private final ConcurrentHashMap<String, String> configs = new ConcurrentHashMap<>();
 
     public DefaultGlobalConfig() {
@@ -42,40 +41,31 @@ public class DefaultGlobalConfig implements GlobalConfig {
 
     @Override
     public String getConfig(String key) {
-        return configs.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getConfig(String key, String defaultValue) {
-        String value = configs.get(key);
-        return value == null ? defaultValue : value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putConfig(String key, String value) {
-        configs.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String remove(String key) {
-        return configs.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putConfigs(Map<String, String> configs, boolean override) {
-        if (configs != null && !configs.isEmpty()) {
-            for (Map.Entry<String, String> entry : configs.entrySet()) {
-                if (override) {
-                    this.configs.put(entry.getKey(), entry.getValue());
-                } else {
-                    this.configs.putIfAbsent(entry.getKey(), entry.getValue());
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConcurrentHashMap<String, String> getConfigs() {
-        return configs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

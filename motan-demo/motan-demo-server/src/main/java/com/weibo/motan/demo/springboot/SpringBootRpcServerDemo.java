@@ -22,7 +22,6 @@ import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
-
 import com.weibo.api.motan.common.MotanConstants;
 import com.weibo.api.motan.config.springsupport.AnnotationBean;
 import com.weibo.api.motan.config.springsupport.BasicServiceConfigBean;
@@ -30,51 +29,30 @@ import com.weibo.api.motan.config.springsupport.ProtocolConfigBean;
 import com.weibo.api.motan.config.springsupport.RegistryConfigBean;
 import com.weibo.api.motan.util.MotanSwitcherUtil;
 
-
 @SpringBootApplication
 public class SpringBootRpcServerDemo {
 
     public static void main(String[] args) {
-        System.setProperty("server.port", "8081");
-        ConfigurableApplicationContext context = SpringApplication.run(SpringBootRpcServerDemo.class, args);
-        MotanSwitcherUtil.setSwitcherValue(MotanConstants.REGISTRY_HEARTBEAT_SWITCHER, true);
-        System.out.println("server start...");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public AnnotationBean motanAnnotationBean() {
-        AnnotationBean motanAnnotationBean = new AnnotationBean();
-        motanAnnotationBean.setPackage("com.weibo.motan.demo.server");
-        return motanAnnotationBean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean(name = "demoMotan")
     public ProtocolConfigBean protocolConfig1() {
-        ProtocolConfigBean config = new ProtocolConfigBean();
-        config.setDefault(true);
-        config.setName("motan");
-        config.setMaxContentLength(1048576);
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean(name = "registryConfig1")
     public RegistryConfigBean registryConfig() {
-        RegistryConfigBean config = new RegistryConfigBean();
-        config.setRegProtocol("local");
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public BasicServiceConfigBean baseServiceConfig() {
-        BasicServiceConfigBean config = new BasicServiceConfigBean();
-        config.setExport("demoMotan:8002");
-        config.setGroup("testgroup");
-        config.setAccessLog(false);
-        config.setShareChannel(true);
-        config.setModule("motan-demo-rpc");
-        config.setApplication("myMotanDemo");
-        config.setRegistry("registryConfig1");
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.registry.weibomesh;
 
 import com.google.common.collect.ImmutableList;
@@ -26,7 +25,6 @@ import com.weibo.api.motan.util.CollectionUtil;
 import com.weibo.api.motan.util.ConcurrentHashSet;
 import com.weibo.api.motan.util.LoggerUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.List;
 
 /**
@@ -34,11 +32,17 @@ import java.util.List;
  * @date 2021/6/30.
  */
 public class MeshRegistryListener implements NotifyListener {
+
     private static int DEFAULT_COPY = 2;
+
     private MeshRegistry meshRegistry;
+
     private ConcurrentHashSet<NotifyListener> listeners = new ConcurrentHashSet<>();
+
     private ImmutableList<URL> meshNodes;
+
     private URL subscribeUrl;
+
     private List<URL> backupNodes = null;
 
     public MeshRegistryListener(MeshRegistry meshRegistry, URL subscribeUrl) {
@@ -61,54 +65,32 @@ public class MeshRegistryListener implements NotifyListener {
 
     @Override
     public void notify(URL registryUrl, List<URL> urls) {
-        if (!CollectionUtil.isEmpty(urls)) {
-            this.backupNodes = urls;
-            if (!meshRegistry.isUseMesh()) { // 当前未使用mesh时，直接通知
-                doNotify(false);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // 确定通知时调用。
     // 根据useMesh参数决定通知的节点，因此在调用此方法前需要自行判定是否正在使用mesh。
     public void doNotify(boolean useMesh) {
-        for (NotifyListener listener : listeners) {
-            try {
-                if (useMesh) {
-                    listener.notify(meshRegistry.getUrl(), meshNodes);
-                } else {
-                    if (CollectionUtil.isEmpty(backupNodes)) {
-                        LoggerUtil.info("mesh registry backupNodes is empty, not notify. url:" + subscribeUrl.toSimpleString());
-                        return; // 没有后备节点时，不做通知。
-                    }
-                    listener.notify(meshRegistry.getUrl(), backupNodes);
-                }
-            } catch (Exception e) {
-                LoggerUtil.warn("MeshRegistryListner notify fail. listner url:" + subscribeUrl.toSimpleString());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<URL> getUrls() {
-        if (!meshRegistry.isUseMesh() && !CollectionUtil.isEmpty(backupNodes)) {
-            return backupNodes;
-        }
-        return meshNodes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<URL> getBackupNodes() {
-        return backupNodes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<URL> getMeshNodes() {
-        return meshNodes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addListener(NotifyListener listener) {
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean removeListener(NotifyListener listener) {
-        return listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

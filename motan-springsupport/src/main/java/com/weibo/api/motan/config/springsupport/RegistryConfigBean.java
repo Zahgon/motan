@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config.springsupport;
 
 import com.weibo.api.motan.config.RegistryConfig;
@@ -33,29 +32,25 @@ import org.springframework.beans.factory.InitializingBean;
 public class RegistryConfigBean extends RegistryConfig implements BeanNameAware, InitializingBean, BeanFactoryAware {
 
     private String proxyRegistryId;
+
     private BeanFactory beanFactory;
 
     @Override
     public void setBeanName(String name) {
-        setId(name);
-        setName(name);
-        MotanNamespaceHandler.registryDefineNames.add(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-        this.beanFactory = beanFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterPropertiesSet() throws Exception {
-        if (StringUtils.isNotBlank(this.proxyRegistryId)) {
-            setProxyRegistry(beanFactory.getBean(proxyRegistryId, RegistryConfig.class));
-        }
-        SpringBeanUtil.addRegistryParamBean(this, beanFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProxyRegistryId(String proxyRegistryId) {
-        this.proxyRegistryId = proxyRegistryId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

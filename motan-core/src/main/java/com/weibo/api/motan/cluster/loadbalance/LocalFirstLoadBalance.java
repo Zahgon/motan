@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.cluster.loadbalance;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -21,7 +20,6 @@ import com.weibo.api.motan.rpc.Referer;
 import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.NetUtils;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -45,91 +43,21 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 @SpiMeta(name = "localFirst")
 public class LocalFirstLoadBalance<T> extends AbstractLoadBalance<T> {
+
     public static final int MAX_REFERER_COUNT = 10;
 
     public static long ipToLong(final String addr) {
-        final String[] addressBytes = addr.split("\\.");
-        int length = addressBytes.length;
-        if (length < 3) {
-            return 0;
-        }
-        long ip = 0;
-        try {
-            for (int i = 0; i < 4; i++) {
-                ip <<= 8;
-                ip |= Integer.parseInt(addressBytes[i]);
-            }
-        } catch (Exception e) {
-            LoggerUtil.warn("Warn ipToInt addr is wrong: addr=" + addr);
-        }
-
-        return ip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Referer<T> doSelect(Request request) {
-        List<Referer<T>> referers = getReferers();
-
-        List<Referer<T>> localReferers = searchLocalReferer(referers, NetUtils.getLocalIpString());
-
-        if (!localReferers.isEmpty()) {
-            referers = localReferers;
-        }
-
-        int refererSize = referers.size();
-        Referer<T> referer = null;
-
-        for (int i = 0; i < refererSize; i++) {
-            Referer<T> temp = referers.get(i % refererSize);
-
-            if (!temp.isAvailable()) {
-                continue;
-            }
-
-            if (referer == null) {
-                referer = temp;
-            } else {
-                if (compare(referer, temp) > 0) {
-                    referer = temp;
-                }
-            }
-        }
-
-        return referer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doSelectToHolder(Request request, List<Referer<T>> refersHolder) {
-        List<Referer<T>> referers = getReferers();
-
-        List<Referer<T>> localReferers = searchLocalReferer(referers, NetUtils.getLocalIpString());
-
-        if (!localReferers.isEmpty()) {
-            Collections.sort(localReferers, new LowActivePriorityComparator<T>());
-            refersHolder.addAll(localReferers);
-        }
-
-        int refererSize = referers.size();
-        int startIndex = ThreadLocalRandom.current().nextInt(refererSize);
-        int currentCursor = 0;
-        int currentAvailableCursor = 0;
-
-        List<Referer<T>> remoteReferers = new ArrayList<Referer<T>>();
-        while (currentAvailableCursor < MAX_REFERER_COUNT && currentCursor < refererSize) {
-            Referer<T> temp = referers.get((startIndex + currentCursor) % refererSize);
-            currentCursor++;
-
-            if (!temp.isAvailable() || localReferers.contains(temp)) {
-                continue;
-            }
-
-            currentAvailableCursor++;
-
-            remoteReferers.add(temp);
-        }
-
-        Collections.sort(remoteReferers, new LowActivePriorityComparator<T>());
-        refersHolder.addAll(remoteReferers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Referer<T>> searchLocalReferer(List<Referer<T>> referers, String localhost) {
@@ -143,7 +71,6 @@ public class LocalFirstLoadBalance<T> extends AbstractLoadBalance<T> {
                 }
             }
         }
-
         return localReferers;
     }
 
@@ -152,9 +79,10 @@ public class LocalFirstLoadBalance<T> extends AbstractLoadBalance<T> {
     }
 
     static class LowActivePriorityComparator<T> implements Comparator<Referer<T>> {
+
         @Override
         public int compare(Referer<T> referer1, Referer<T> referer2) {
-            return referer1.activeRefererCount() - referer2.activeRefererCount();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

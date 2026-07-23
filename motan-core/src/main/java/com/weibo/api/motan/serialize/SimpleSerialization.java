@@ -15,18 +15,15 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.serialize;
 
 import com.weibo.api.motan.codec.Serialization;
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.exception.MotanServiceException;
 import com.weibo.api.motan.protocol.v2motan.GrowableByteBuffer;
-
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.*;
-
 import static com.weibo.api.motan.serialize.SimpleSerialization.SimpleType.*;
 
 /**
@@ -55,64 +52,51 @@ import static com.weibo.api.motan.serialize.SimpleSerialization.SimpleType.*;
 public class SimpleSerialization implements Serialization {
 
     public static final class SimpleType {
+
         public static final byte NULL = 0;
+
         public static final byte STRING = 1;
+
         public static final byte STRING_MAP = 2;
+
         public static final byte BYTE_ARRAY = 3;
+
         public static final byte STRING_ARRAY = 4;
+
         public static final byte BOOL = 5;
+
         public static final byte BYTE = 6;
+
         public static final byte INT16 = 7;
+
         public static final byte INT32 = 8;
+
         public static final byte INT64 = 9;
+
         public static final byte FLOAT32 = 10;
+
         public static final byte FLOAT64 = 11;
 
         public static final byte MAP = 20;
+
         public static final byte ARRAY = 21;
     }
 
     private static final int DEFAULT_MAP_SIZE = 16;
+
     private static final int DEFAULT_ARRAY_SIZE = 16;
 
     public static boolean isStringCollection(Collection<?> obj) {
-        if (obj.isEmpty()) {
-            return false;
-        }
-        for (Object v : obj) {
-            if (v == null) {
-                continue;
-            }
-            if (!(v instanceof String)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isStringMap(Map<?, ?> obj) {
-        if (obj.isEmpty()) {
-            return false;
-        }
-        for (Map.Entry<?, ?> entry : obj.entrySet()) {
-            if (entry.getKey() == null || entry.getValue() == null) {
-                continue;
-            }
-            if (!(entry.getKey() instanceof String) || !(entry.getValue() instanceof String)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] serialize(Object obj) throws IOException {
-        GrowableByteBuffer buffer = new GrowableByteBuffer(4096);
-        serialize(obj, buffer);
-        buffer.flip();
-        byte[] result = new byte[buffer.remaining()];
-        buffer.get(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void serialize(Object obj, GrowableByteBuffer buffer) throws IOException {
@@ -120,48 +104,39 @@ public class SimpleSerialization implements Serialization {
             buffer.put(NULL);
             return;
         }
-
         Class<?> clz = obj.getClass();
         if (clz == String.class) {
             writeString(buffer, (String) obj);
             return;
         }
-
         if (clz == Byte.class || clz == byte.class) {
             writeByte(buffer, (Byte) obj);
             return;
         }
-
         if (clz == Boolean.class || clz == boolean.class) {
             writeBool(buffer, (Boolean) obj);
             return;
         }
-
         if (clz == Short.class || clz == short.class) {
             writeInt16(buffer, (Short) obj);
             return;
         }
-
         if (clz == Integer.class || clz == int.class) {
             writeInt32(buffer, (Integer) obj);
             return;
         }
-
         if (clz == Long.class || clz == long.class) {
             writeInt64(buffer, (Long) obj);
             return;
         }
-
         if (clz == Float.class || clz == float.class) {
             writeFloat32(buffer, (Float) obj);
             return;
         }
-
         if (clz == Double.class || clz == double.class) {
             writeFloat64(buffer, (Double) obj);
             return;
         }
-
         if (obj instanceof Map) {
             if (isStringMap((Map) obj)) {
                 writeStringMap(buffer, (Map<String, String>) obj);
@@ -170,7 +145,6 @@ public class SimpleSerialization implements Serialization {
             }
             return;
         }
-
         if (clz.isArray()) {
             if (clz.getComponentType() == String.class) {
                 writeStringArray(buffer, (String[]) obj);
@@ -181,7 +155,6 @@ public class SimpleSerialization implements Serialization {
             }
             return;
         }
-
         if (obj instanceof List || obj instanceof Set) {
             if (isStringCollection((Collection) obj)) {
                 writeStringArray(buffer, (Collection<String>) obj);
@@ -190,19 +163,17 @@ public class SimpleSerialization implements Serialization {
             }
             return;
         }
-
         throw new MotanServiceException("SimpleSerialization unsupported type: " + clz);
     }
 
     @Override
     public <T> T deserialize(byte[] bytes, Class<T> clz) throws IOException {
-        GrowableByteBuffer buffer = new GrowableByteBuffer(ByteBuffer.wrap(bytes));
-        return deserialize(buffer, clz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> T deserialize(GrowableByteBuffer buffer, Class<T> clz) throws IOException {
         byte type = buffer.get();
-        switch (type) {
+        switch(type) {
             case NULL:
                 return null;
             case STRING:
@@ -290,29 +261,17 @@ public class SimpleSerialization implements Serialization {
 
     @Override
     public byte[] serializeMulti(Object[] data) throws IOException {
-        GrowableByteBuffer buffer = new GrowableByteBuffer(4096);
-        for (Object o : data) {
-            serialize(o, buffer);
-        }
-        buffer.flip();
-        byte[] result = new byte[buffer.remaining()];
-        buffer.get(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] deserializeMulti(byte[] data, Class<?>[] classes) throws IOException {
-        GrowableByteBuffer buffer = new GrowableByteBuffer(ByteBuffer.wrap(data));
-        Object[] result = new Object[classes.length];
-        for (int i = 0; i < classes.length; i++) {
-            result[i] = deserialize(buffer, classes[i]);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSerializationNumber() {
-        return 6;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void putString(GrowableByteBuffer buffer, String str) throws IOException {
@@ -490,7 +449,7 @@ public class SimpleSerialization implements Serialization {
     private byte[] readBytes(GrowableByteBuffer buffer) {
         int size = getAndCheckSize(buffer);
         if (size == 0) {
-            return new byte[]{};
+            return new byte[] {};
         } else {
             byte[] b = new byte[size];
             buffer.get(b);

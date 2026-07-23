@@ -17,28 +17,20 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-
 import com.weibo.api.motan.config.springsupport.AnnotationBean;
 import com.weibo.api.motan.config.springsupport.BasicRefererConfigBean;
 import com.weibo.api.motan.config.springsupport.ProtocolConfigBean;
 import com.weibo.api.motan.config.springsupport.RegistryConfigBean;
 
-
 @SpringBootApplication
 public class SpringBootRpcClientDemo {
 
     public static void main(String[] args) {
-        System.setProperty("server.port", "8080");
-        SpringApplication.run(SpringBootRpcClientDemo.class, args);
-
-        //start client and curl 'http://localhost:8080/' ,
-        // will requst to HelloController.home(), add than, request to the rpc server
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public AnnotationBean motanAnnotationBean() {
-        AnnotationBean motanAnnotationBean = new AnnotationBean();
-        motanAnnotationBean.setPackage("com.weibo.motan.demo.client");
-        return motanAnnotationBean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

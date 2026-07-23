@@ -18,10 +18,8 @@ package com.weibo.api.motan.protocol.restful.support.servlet;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
-
 import org.jboss.resteasy.plugins.server.servlet.ResteasyBootstrap;
 import org.jboss.resteasy.plugins.server.servlet.ResteasyContextParameters;
-
 import com.weibo.api.motan.protocol.restful.support.RestfulInjectorFactory;
 import com.weibo.api.motan.protocol.restful.support.RpcExceptionMapper;
 
@@ -29,20 +27,11 @@ public class RestfulServletContainerListener extends ResteasyBootstrap implement
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
-        ServletContext servletContext = sce.getServletContext();
-
-        servletContext.setInitParameter("resteasy.injector.factory", RestfulInjectorFactory.class.getName());
-        servletContext.setInitParameter(ResteasyContextParameters.RESTEASY_PROVIDERS,
-                RpcExceptionMapper.class.getName());
-
-        super.contextInitialized(sce);
-
-        ServletRestServer.setResteasyDeployment(deployment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
-        super.contextDestroyed(sce);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

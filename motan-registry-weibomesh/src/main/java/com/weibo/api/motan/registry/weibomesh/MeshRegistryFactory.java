@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.registry.weibomesh;
 
 import com.weibo.api.motan.common.URLParamType;
@@ -31,19 +30,14 @@ import org.apache.commons.lang3.StringUtils;
  */
 @SpiMeta(name = "weibomesh")
 public class MeshRegistryFactory extends AbstractRegistryFactory {
+
     @Override
     protected Registry createRegistry(URL url) {
-        return new MeshRegistry(url, new DefaultHttpMeshTransport());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getRegistryUri(URL url) {
-        // registry uri with proxy registry
-        String proxyRegistry = url.getParameter(URLParamType.proxyRegistryUrlString.name());
-        if (StringUtils.isBlank(proxyRegistry)) {
-            proxyRegistry = url.getParameter(url.getParameter(URLParamType.meshRegistryName.name()));
-        }
-        String registryUri = url.getUri() + "?proxyRegistry=" + proxyRegistry;
-        return registryUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,10 +15,6 @@ public class DemoRpcHandler {
     private MotanDemoService motanDemoService;
 
     public void test() {
-        for (int i = 0; i < 10; i++) {
-            System.out.println(motanDemoService.hello("motan handler" + i));
-            LoggerUtil.info("motan handler" + i);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

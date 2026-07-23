@@ -25,9 +25,6 @@ public class ServletEndpointFactory extends AbstractEndpointFactory {
 
     @Override
     protected RestServer innerCreateServer(URL url) {
-        ServletRestServer server = new ServletRestServer();
-        server.checkEnv();
-        return server;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

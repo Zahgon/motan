@@ -18,24 +18,22 @@ import com.weibo.api.motan.exception.MotanFrameworkException;
 import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.transport.HeartbeatFactory;
 import com.weibo.api.motan.transport.MessageHandler;
+
 /**
- * 
  * @Description no heartbeatFactory
  * @author zhanglei
  * @date 2016-6-8
- *
  */
 @SpiMeta(name = "noHeartbeat")
 public class NoHeartbeatFactory implements HeartbeatFactory {
 
     @Override
     public Request createRequest() {
-        throw new MotanFrameworkException("cann't create request in NoHeartbeatFactory");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MessageHandler wrapMessageHandler(MessageHandler handler) {
-        return handler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

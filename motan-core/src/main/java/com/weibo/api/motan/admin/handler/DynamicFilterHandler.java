@@ -15,41 +15,27 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.admin.handler;
 
 import com.alibaba.fastjson.JSONObject;
 import com.weibo.api.motan.admin.AbstractAdminCommandHandler;
 import com.weibo.api.motan.filter.GlobalDynamicFilter;
-
 import java.util.Map;
 
 /**
  * @author zhanglei28
  */
 public class DynamicFilterHandler extends AbstractAdminCommandHandler {
-    private static final String[] commands = new String[]{
-            "/dynamicFilter/set",
-            "/dynamicFilter/get",
-            "/dynamicFilter/clear"};
+
+    private static final String[] commands = new String[] { "/dynamicFilter/set", "/dynamicFilter/get", "/dynamicFilter/clear" };
 
     @Override
     protected void process(String command, Map<String, String> params, Map<String, String> attachments, JSONObject result) {
-        if (commands[0].equals(command)) {
-            // set dynamic filter, an exception will be thrown if the filter does not exist
-            GlobalDynamicFilter.setDynamicFilter(new GlobalDynamicFilter.ConditionFilter(params.get("filter"), params.get("condition")));
-        } else if (commands[1].equals(command)) {
-            GlobalDynamicFilter.ConditionFilter filter = GlobalDynamicFilter.getDynamicFilter();
-            if (filter != null) {
-                result.put("filter", filter.toJson());
-            }
-        } else if (commands[2].equals(command)) {
-            GlobalDynamicFilter.setDynamicFilter(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getCommandName() {
-        return commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

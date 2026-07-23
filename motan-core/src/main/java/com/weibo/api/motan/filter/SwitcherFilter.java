@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.filter;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -28,24 +27,18 @@ import com.weibo.api.motan.util.MotanSwitcherUtil;
 /**
  * @author maijunsheng
  * @version 创建时间：2013-6-14
- * 
  */
 @SpiMeta(name = "switcher")
 public class SwitcherFilter implements Filter {
+
     @Override
     public Response filter(Caller<?> caller, Request request) {
-        // 检查接口或方法降级开关状态
-        if (MotanSwitcherUtil.isOpen(request.getInterfaceName())
-                || MotanSwitcherUtil.isOpen(MotanFrameworkUtil.getFullMethodString(request))) {
-            // 返回的reponse需要设置exception，这样invocationhandler会在throwException为false时，构建默认值返回
-            return mockDefaultResponse(request);
-        }
-        return caller.call(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * 返回的reponse需要设置exception，这样invocationhandler会在throwException为false时，构建默认值返回
-     * 
+     *
      * @param request
      * @return
      */
@@ -54,5 +47,4 @@ public class SwitcherFilter implements Filter {
         response.setException(new MotanServiceException("Request false for switcher is on"));
         return response;
     }
-
 }

@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.config.springsupport;
 
 import com.weibo.api.motan.config.MeshClientConfig;
@@ -31,21 +30,21 @@ public class MeshClientConfigBean extends MeshClientConfig implements FactoryBea
 
     @Override
     public void destroy() throws Exception {
-        super.destroy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MeshClient getObject() throws Exception {
-        return getMeshClient();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getObjectType() {
-        return MeshClient.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSingleton() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

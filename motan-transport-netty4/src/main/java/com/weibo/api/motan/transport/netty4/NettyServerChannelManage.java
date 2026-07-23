@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty4;
 
 import com.weibo.api.motan.util.LoggerUtil;
@@ -21,7 +20,6 @@ import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
-
 import java.net.InetSocketAddress;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -32,6 +30,7 @@ import java.util.concurrent.ConcurrentMap;
  */
 @ChannelHandler.Sharable
 public class NettyServerChannelManage extends ChannelInboundHandlerAdapter {
+
     private ConcurrentMap<String, Channel> channels = new ConcurrentHashMap<>();
 
     private int maxChannel;
@@ -43,44 +42,20 @@ public class NettyServerChannelManage extends ChannelInboundHandlerAdapter {
 
     @Override
     public void channelRegistered(ChannelHandlerContext ctx) throws Exception {
-        Channel channel = ctx.channel();
-        if (channels.size() >= maxChannel) {
-            // 超过最大连接数限制，直接close连接
-            LoggerUtil.warn("NettyServerChannelManage channelConnected channel size out of limit: limit={} current={}", maxChannel, channels.size());
-            channel.close();
-        } else {
-            String channelKey = getChannelKey((InetSocketAddress) channel.localAddress(), (InetSocketAddress) channel.remoteAddress());
-            channels.put(channelKey, channel);
-            ctx.fireChannelRegistered();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelUnregistered(ChannelHandlerContext ctx) throws Exception {
-        Channel channel = ctx.channel();
-        String channelKey = getChannelKey((InetSocketAddress) channel.localAddress(), (InetSocketAddress) channel.remoteAddress());
-        channels.remove(channelKey);
-        ctx.fireChannelUnregistered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Channel> getChannels() {
-        return channels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * close所有的连接
-     */
     public void close() {
-        for (Map.Entry<String, Channel> entry : channels.entrySet()) {
-            try {
-                Channel channel = entry.getValue();
-                if (channel != null) {
-                    channel.close();
-                }
-            } catch (Exception e) {
-                LoggerUtil.error("NettyServerChannelManage close channel Error: " + entry.getKey(), e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,13 +72,11 @@ public class NettyServerChannelManage extends ChannelInboundHandlerAdapter {
         } else {
             key += local.getAddress().getHostAddress() + ":" + local.getPort() + "-";
         }
-
         if (remote == null || remote.getAddress() == null) {
             key += "null";
         } else {
             key += remote.getAddress().getHostAddress() + ":" + remote.getPort();
         }
-
         return key;
     }
 }

@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.zookeeper;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -21,8 +20,9 @@ import org.I0Itec.zkclient.ZkClient;
 
 @SpiMeta(name = "zk")
 public class ZookeeperStringSerializerRegistryFactory extends ZookeeperRegistryFactory {
+
     @Override
     protected ZkClient createInnerZkClient(String zkServers, int sessionTimeout, int connectionTimeout) {
-        return new ZkClient(zkServers, sessionTimeout, connectionTimeout, new StringSerializer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

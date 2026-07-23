@@ -15,13 +15,11 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.util;
 
 import com.weibo.api.motan.rpc.DefaultRequest;
 import com.weibo.api.motan.rpc.Request;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.Map;
 
 /**
@@ -32,25 +30,14 @@ import java.util.Map;
 public class MotanClientUtil {
 
     public static Request buildRequest(String interfaceName, String methodName, Object[] arguments) {
-        return buildRequest(interfaceName, methodName, arguments, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Request buildRequest(String interfaceName, String methodName, Object[] arguments, Map<String, String> attachments) {
-        return buildRequest(interfaceName, methodName, null, arguments, attachments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Request buildRequest(String interfaceName, String methodName, String paramtersDesc, Object[] arguments, Map<String, String> attachments) {
-        DefaultRequest request = new DefaultRequest();
-        request.setRequestId(RequestIdGenerator.getRequestId());
-        request.setInterfaceName(interfaceName);
-        request.setMethodName(methodName);
-        request.setArguments(arguments);
-        if (StringUtils.isNotEmpty(paramtersDesc)) {
-            request.setParamtersDesc(paramtersDesc);
-        }
-        if (attachments != null) {
-            request.setAttachments(attachments);
-        }
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -12,19 +12,27 @@ import com.weibo.api.motan.switcher.Switcher;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MathUtil;
 import com.weibo.api.motan.util.MotanSwitcherUtil;
-
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class DefaultClusterGroup<T> implements ClusterGroup<T> {
+
     public static final String BACKUP_CLUSTER_SWITCHER_NAME = "feature.motan.backup.cluster.enable";
+
     protected static final String NO_REFERER_EXCEPTION_MESSAGE = "No available referers";
+
     protected static Switcher BACKUP_CLUSTER_SWITCHER = null;
+
     protected ClusterSelector<T> selector;
+
     protected Cluster<T> masterCluster;
+
     protected List<Cluster<T>> backupClusters;
+
     protected List<Cluster<T>> sandboxClusters;
+
     protected List<Cluster<T>> greyClusters;
+
     protected AtomicInteger backupIndex;
 
     static {
@@ -41,113 +49,75 @@ public class DefaultClusterGroup<T> implements ClusterGroup<T> {
 
     @Override
     public Response call(Request request) {
-        Cluster<T> cluster = masterCluster;
-        if (selector != null) {
-            try {
-                cluster = selector.select(request);
-            } catch (Exception e) {
-                LoggerUtil.warn("ClusterSelector select error, url:" + masterCluster.getUrl().toSimpleString(), e);
-            }
-            if (cluster == null) {
-                cluster = masterCluster;
-                LoggerUtil.warn("ClusterSelector select null cluster, use master cluster instead. url:" + masterCluster.getUrl().toSimpleString());
-            }
-        }
-
-        try {
-            return cluster.call(request);
-        } catch (MotanServiceException e) {
-            if (backupClusters != null && !backupClusters.isEmpty() // backupCluster not empty
-                    && cluster == masterCluster // and use master cluster to request
-                    && e.getOriginMessage().contains(NO_REFERER_EXCEPTION_MESSAGE) // and is "no referer" exception
-                    && MotanSwitcherUtil.isOpen(BACKUP_CLUSTER_SWITCHER, BACKUP_CLUSTER_SWITCHER_NAME)) { // and backup switcher is open
-                return backupClusters.get(MathUtil.getNonNegative(backupIndex.incrementAndGet()) % backupClusters.size()).call(request);
-            }
-            throw e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public void init() {
-        // If there are no routable clusters, no selector is created.
-        if (sandboxClusters != null || greyClusters != null) {
-            selector = ExtensionLoader.getExtensionLoader(ClusterSelector.class)
-                    .getExtension(masterCluster.getUrl().getParameter(URLParamType.clusterSelector.getName(),
-                            DEFAULT_CLUSTER_SELECTOR));
-            selector.init(this);
-        }
-        // The index counter is initialized only when backup clusters exists.
-        if (backupClusters != null) {
-            backupIndex = new AtomicInteger();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
-        if (selector != null) {
-            selector.destroy();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAvailable() {
-        // The availability is determined by master cluster.
-        return masterCluster.isAvailable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<T> getInterface() {
-        return masterCluster.getInterface();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String desc() {
-        return masterCluster.desc();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getUrl() {
-        return masterCluster.getUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Cluster<T> getMasterCluster() {
-        return masterCluster;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Cluster<T>> getBackupClusters() {
-        return backupClusters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBackupClusters(List<Cluster<T>> backupClusters) {
-        this.backupClusters = backupClusters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Cluster<T>> getSandboxClusters() {
-        return sandboxClusters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSandboxClusters(List<Cluster<T>> sandboxClusters) {
-        this.sandboxClusters = sandboxClusters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Cluster<T>> getGreyClusters() {
-        return greyClusters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGreyClusters(List<Cluster<T>> greyClusters) {
-        this.greyClusters = greyClusters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "DefaultClusterGroup {masterCluster=" + clusterToString(masterCluster) + ", backupClusters="
-                + clustersToString(backupClusters)
-                + ", sandboxClusters=" + clustersToString(sandboxClusters) + ", greyClusters=" + clustersToString(greyClusters) + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String clustersToString(List<Cluster<T>> clusters) {
@@ -184,8 +154,7 @@ public class DefaultClusterGroup<T> implements ClusterGroup<T> {
         sb.append("[");
         if (referers != null) {
             for (Referer<T> refer : referers) {
-                sb.append("{").append(refer.getUrl().toSimpleString()).append(", available:")
-                        .append(refer.isAvailable()).append("}").append(",");
+                sb.append("{").append(refer.getUrl().toSimpleString()).append(", available:").append(refer.isAvailable()).append("}").append(",");
             }
             if (referers.size() > 0) {
                 sb.deleteCharAt(sb.length() - 1);

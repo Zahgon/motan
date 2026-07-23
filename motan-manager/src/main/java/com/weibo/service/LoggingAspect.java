@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.service;
 
 import com.alibaba.fastjson.JSON;
@@ -39,6 +38,7 @@ import org.springframework.stereotype.Component;
 @Component
 @Aspect
 public class LoggingAspect {
+
     @Autowired(required = false)
     private OperationRecordMapper recordMapper;
 
@@ -54,26 +54,11 @@ public class LoggingAspect {
 
     @AfterReturning(value = "anyPublicOperation() && execCommandOperation()", returning = "result")
     public void logAfter(JoinPoint joinPoint, boolean result) {
-        Object[] args = joinPoint.getArgs();
-
-        OperationRecord record = new OperationRecord();
-        record.setOperator(getUsername());
-        record.setType(joinPoint.getSignature().getName());
-        record.setGroupName(args[0].toString());
-        record.setCommand(JSON.toJSONString(args[1]));
-        int status = result ? 1 : 0;
-        record.setStatus((byte) status);
-
-        if (recordMapper == null) {
-            LoggerUtil.accessLog(JSON.toJSONString(record));
-        } else {
-            recordMapper.insertSelective(record);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getUsername() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
         if (authentication instanceof AnonymousAuthenticationToken) {
             throw new CustomException.UnauthorizedException();
         }

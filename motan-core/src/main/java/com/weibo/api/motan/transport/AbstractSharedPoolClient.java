@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport;
 
 import com.weibo.api.motan.common.ChannelState;
@@ -25,7 +24,6 @@ import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.util.CollectionUtil;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MathUtil;
-
 import java.util.ArrayList;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -34,13 +32,19 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @author sunnights
  */
 public abstract class AbstractSharedPoolClient extends AbstractClient {
-    private static final ThreadPoolExecutor EXECUTOR = new StandardThreadExecutor(1, 300, 20000,
-            new DefaultThreadFactory("AbstractPoolClient-initPool-", true));
+
+    private static final ThreadPoolExecutor EXECUTOR = new StandardThreadExecutor(1, 300, 20000, new DefaultThreadFactory("AbstractPoolClient-initPool-", true));
+
     private final AtomicInteger idx = new AtomicInteger();
+
     protected SharedObjectFactory factory;
+
     protected ArrayList<Channel> channels;
+
     protected int connections;
-    protected volatile boolean poolInit; // Whether the connection pool has been initialized
+
+    // Whether the connection pool has been initialized
+    protected volatile boolean poolInit;
 
     public AbstractSharedPoolClient(URL url) {
         super(url);
@@ -51,78 +55,37 @@ public abstract class AbstractSharedPoolClient extends AbstractClient {
     }
 
     protected void initPool() {
-        factory = createChannelFactory();
-
-        channels = new ArrayList<>(connections);
-        for (int i = 0; i < connections; i++) {
-            channels.add((Channel) factory.makeObject());
-        }
-        if (url.getBooleanParameter(URLParamType.lazyInit.getName(), URLParamType.lazyInit.getBooleanValue())) {
-            state = ChannelState.ALIVE;
-            LoggerUtil.debug("motan client will be lazily initialized. url:" + url.getUri());
-            return;
-        }
-        initConnections(url.getBooleanParameter(URLParamType.asyncInitConnection.getName(), URLParamType.asyncInitConnection.getBooleanValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract SharedObjectFactory createChannelFactory();
 
     protected void initConnections(boolean async) {
-        if (async) {
-            EXECUTOR.execute(() -> {
-                createConnections();
-                LoggerUtil.info("async initPool {}. url:{}", state == ChannelState.ALIVE ? "success" : "fail", getUrl().getUri());
-            });
-        } else {
-            createConnections();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void createConnections() {
         for (Channel channel : channels) {
             try {
                 channel.open();
-                state = ChannelState.ALIVE;// if any channel is successfully created, the ALIVE status will be set
+                // if any channel is successfully created, the ALIVE status will be set
+                state = ChannelState.ALIVE;
             } catch (Exception e) {
                 LoggerUtil.error("NettyClient init pool create connect Error: url=" + url.getUri(), e);
             }
         }
         poolInit = true;
         if (state == ChannelState.UNINIT) {
-            state = ChannelState.UNALIVE; // set state to UNALIVE, so that the heartbeat can be triggered if failed to create connections.
+            // set state to UNALIVE, so that the heartbeat can be triggered if failed to create connections.
+            state = ChannelState.UNALIVE;
         }
     }
 
     protected Channel getChannel() {
-        if (!poolInit) {
-            synchronized (this) {
-                if (!poolInit) {
-                    createConnections();
-                }
-            }
-        }
-        int index = MathUtil.getNonNegativeRange24bit(idx.getAndIncrement());
-        Channel channel;
-
-        for (int i = index; i < connections + index; i++) {
-            channel = channels.get(i % connections);
-            if (!channel.isAvailable()) {
-                factory.rebuildObject(channel, i != connections + index - 1);
-            }
-            if (channel.isAvailable()) {
-                return channel;
-            }
-        }
-
-        String errorMsg = this.getClass().getSimpleName() + " getChannel Error: url=" + url.getUri();
-        throw new MotanServiceException(errorMsg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void closeAllChannels() {
-        if (!CollectionUtil.isEmpty(channels)) {
-            for (Channel channel : channels) {
-                channel.close();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

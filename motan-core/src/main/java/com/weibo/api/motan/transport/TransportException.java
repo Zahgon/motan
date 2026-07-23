@@ -13,25 +13,21 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
 
 /**
- * 
- * 
- *
  * @author fishermen
  * @version V1.0 created at: 2013-5-21
  */
-
 public class TransportException extends IOException {
 
     private static final long serialVersionUID = 7057762354907226994L;
 
     private InetSocketAddress localAddress;
+
     private InetSocketAddress remoteAddress;
 
     public TransportException(InetSocketAddress localAddress, InetSocketAddress remoteAddress, String message) {
@@ -47,11 +43,10 @@ public class TransportException extends IOException {
     }
 
     public InetSocketAddress getLocalAddress() {
-        return localAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InetSocketAddress getRemoteAddress() {
-        return remoteAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

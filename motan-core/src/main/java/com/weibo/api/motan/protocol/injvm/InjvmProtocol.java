@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.protocol.injvm;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -33,36 +32,36 @@ import com.weibo.api.motan.util.MotanFrameworkUtil;
 
 /**
  * JVM 节点内部的调用
- * 
+ *
  * <pre>
- * 		1) provider 和 referer 相对应 
+ * 		1) provider 和 referer 相对应
  * 		2) provider 需要在被consumer refer 之前需要 export
  * </pre>
- * 
+ *
  * @author maijunsheng
- * 
  */
 @SpiMeta(name = "injvm")
 public class InjvmProtocol extends AbstractProtocol {
 
     @Override
     protected <T> Exporter<T> createExporter(Provider<T> provider, URL url) {
-        return new InJvmExporter<T>(provider, url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected <T> Referer<T> createReferer(Class<T> clz, URL url, URL serviceUrl) {
-        return new InjvmReferer<T>(clz, url, serviceUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * injvm provider
-     * 
+     *
      * @author maijunsheng
-     * 
+     *
      * @param <T>
      */
     class InJvmExporter<T> extends AbstractExporter<T> {
+
         public InJvmExporter(Provider<T> provider, URL url) {
             super(provider, url);
         }
@@ -70,34 +69,29 @@ public class InjvmProtocol extends AbstractProtocol {
         @SuppressWarnings("unchecked")
         @Override
         public void unexport() {
-            String protocolKey = MotanFrameworkUtil.getProtocolKey(url);
-
-            Exporter<T> exporter = (Exporter<T>) exporterMap.remove(protocolKey);
-
-            if (exporter != null) {
-                exporter.destroy();
-            }
-
-            LoggerUtil.info("InJvmExporter unexport Success: url=" + url);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected boolean doInit() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void destroy() {}
+        public void destroy() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
     /**
      * injvm consumer
-     * 
+     *
      * @author maijunsheng
-     * 
+     *
      * @param <T>
      */
     class InjvmReferer<T> extends AbstractReferer<T> {
+
         private Exporter<T> exporter;
 
         public InjvmReferer(Class<T> clz, URL url, URL serviceUrl) {
@@ -106,30 +100,18 @@ public class InjvmProtocol extends AbstractProtocol {
 
         @Override
         protected Response doCall(Request request) {
-            if (exporter == null) {
-                throw new MotanServiceException("InjvmReferer call Error: provider not exist, url=" + url.getUri(),
-                        MotanErrorMsgConstant.SERVICE_UNFOUND);
-            }
-
-            return exporter.getProvider().call(request);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         protected boolean doInit() {
-            String protocolKey = MotanFrameworkUtil.getProtocolKey(url);
-
-            exporter = (Exporter<T>) exporterMap.get(protocolKey);
-
-            if (exporter == null) {
-                LoggerUtil.error("InjvmReferer init Error: provider not exist, url=" + url);
-                return false;
-            }
-
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void destroy() {}
+        public void destroy() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 }

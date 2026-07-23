@@ -13,92 +13,47 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.util;
 
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-
 import com.codahale.metrics.MetricRegistry;
 
 /**
  * 生成 {@link MetricRegistry} 的工厂类。
- * 
- * @author Aiden S. Zouliu
  *
+ * @author Aiden S. Zouliu
  */
 public class InternalMetricsFactory {
 
     private static final ConcurrentMap<String, MetricRegistry> getRegistryCache;
+
     private static final MetricRegistry defaultMetricsRegistry;
+
     static {
         getRegistryCache = new ConcurrentHashMap<String, MetricRegistry>();
         getRegistryCache.put("default", defaultMetricsRegistry = new MetricRegistry());
     }
 
-    /**
-     * 指定名字获取所属的实例。
-     * 
-     * @param name {@link MetricRegistry} 实例的名字。
-     * @return {@link MetricRegistry} 实例。
-     */
     public static MetricRegistry getRegistryInstance(String name) {
-        MetricRegistry instance = getRegistryCache.get(name);
-        if (instance == null) {
-            getRegistryCache.putIfAbsent(name, new MetricRegistry());
-            instance = getRegistryCache.get(name);
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 指定几个名字的关键词，依据 {@link MetricRegistry} 的名字生成规则获取所属的实例。
-     * 
-     * @param name 关键字。
-     * @param names 剩余的关键字。
-     * @return {@link MetricRegistry} 实例。
-     */
     public static MetricRegistry getRegistryInstance(String name, String... names) {
-        final String key = MetricRegistry.name(name, names);
-        MetricRegistry instance = getRegistryCache.get(key);
-        if (instance == null) {
-            getRegistryCache.putIfAbsent(key, new MetricRegistry());
-            instance = getRegistryCache.get(key);
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 指定类类型和几个名字的关键词，依据 {@link MetricRegistry} 的名字生成规则获取所属的实例。
-     * 
-     * @param clazz 类的类型。
-     * @param names 关键字。
-     * @return {@link MetricRegistry} 实例。
-     */
     public static MetricRegistry getRegistryInstance(Class<?> clazz, String... names) {
-        final String key = MetricRegistry.name(clazz, names);
-        MetricRegistry instance = getRegistryCache.get(key);
-        if (instance == null) {
-            getRegistryCache.putIfAbsent(key, new MetricRegistry());
-            instance = getRegistryCache.get(key);
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 返回默认的 {@link MetricRegistry}。
-     */
     public static MetricRegistry getDefaultMetricsRegistry() {
-        return defaultMetricsRegistry;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 返回当前注册的全部 {@link MetricRegistry}s。
-     */
     public static Map<String, MetricRegistry> allRegistries() {
-        return Collections.unmodifiableMap(getRegistryCache);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

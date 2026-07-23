@@ -9,7 +9,6 @@ import com.weibo.api.motan.registry.support.command.CommandListener;
 import com.weibo.api.motan.registry.support.command.ServiceListener;
 import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.util.LoggerUtil;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -19,17 +18,22 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 public class ConsulRegistry extends CommandFailbackRegistry implements Closable {
+
     private MotanConsulClient client;
+
     private ConsulHeartbeatManager heartbeatManager;
+
     private int lookupInterval;
 
     // service local cache. key: group, value: <service interface name, url list>
     private ConcurrentHashMap<String, ConcurrentHashMap<String, List<URL>>> serviceCache = new ConcurrentHashMap<String, ConcurrentHashMap<String, List<URL>>>();
+
     // command local cache. key: group, value: command content
     private ConcurrentHashMap<String, String> commandCache = new ConcurrentHashMap<String, String>();
 
     // record lookup service thread, insure each group start only one thread, <group, lastConsulIndexId>
     private ConcurrentHashMap<String, Long> lookupGroupServices = new ConcurrentHashMap<String, Long>();
+
     // record lookup command thread, <group, command>
     // TODO: 2016/6/17 change value to consul index
     private ConcurrentHashMap<String, String> lookupGroupCommands = new ConcurrentHashMap<String, String>();
@@ -37,18 +41,18 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
     // TODO: 2016/6/17 clientUrl support multiple listener
     // record subscribers service callback listeners, listener was called when corresponding service changes
     private ConcurrentHashMap<String, ConcurrentHashMap<URL, ServiceListener>> serviceListeners = new ConcurrentHashMap<String, ConcurrentHashMap<URL, ServiceListener>>();
+
     // record subscribers command callback listeners, listener was called when corresponding command changes
     private ConcurrentHashMap<String, ConcurrentHashMap<URL, CommandListener>> commandListeners = new ConcurrentHashMap<String, ConcurrentHashMap<URL, CommandListener>>();
+
     private ThreadPoolExecutor notifyExecutor;
 
     public ConsulRegistry(URL url, MotanConsulClient client) {
         super(url);
         this.client = client;
-
         heartbeatManager = new ConsulHeartbeatManager(client);
         heartbeatManager.start();
         lookupInterval = getUrl().getIntParameter(URLParamType.registrySessionTimeout.getName(), ConsulConstants.DEFAULT_LOOKUP_INTERVAL);
-
         ArrayBlockingQueue<Runnable> workQueue = new ArrayBlockingQueue<Runnable>(20000);
         notifyExecutor = new ThreadPoolExecutor(10, 30, 30 * 1000, TimeUnit.MILLISECONDS, workQueue);
         ShutDownHook.registerShutdownHook(this);
@@ -56,49 +60,36 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
     }
 
     public ConcurrentHashMap<String, ConcurrentHashMap<URL, ServiceListener>> getServiceListeners() {
-        return serviceListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConcurrentHashMap<String, ConcurrentHashMap<URL, CommandListener>> getCommandListeners() {
-        return commandListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doRegister(URL url) {
-        ConsulService service = ConsulUtils.buildService(url);
-        client.registerService(service);
-        heartbeatManager.addHeartbeatServcieId(service.getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doUnregister(URL url) {
-        ConsulService service = ConsulUtils.buildService(url);
-        client.unregisterService(service.getId());
-        heartbeatManager.removeHeartbeatServiceId(service.getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doAvailable(URL url) {
-        if (url == null) {
-            heartbeatManager.setHeartbeatOpen(true);
-        } else {
-            throw new UnsupportedOperationException("Command consul registry not support available by urls yet");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doUnavailable(URL url) {
-        if (url == null) {
-            heartbeatManager.setHeartbeatOpen(false);
-        } else {
-            throw new UnsupportedOperationException("Command consul registry not support unavailable by urls yet");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void subscribeService(URL url, ServiceListener serviceListener) {
-        addServiceListener(url, serviceListener);
-        startListenerThreadIfNewService(url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,8 +124,7 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
 
     @Override
     protected void subscribeCommand(URL url, CommandListener commandListener) {
-        addCommandListener(url, commandListener);
-        startListenerThreadIfNewCommand(url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void startListenerThreadIfNewCommand(URL url) {
@@ -163,52 +153,22 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
 
     @Override
     protected void unsubscribeService(URL url, ServiceListener listener) {
-        ConcurrentHashMap<URL, ServiceListener> listeners = serviceListeners.get(ConsulUtils.getUrlClusterInfo(url));
-        if (listeners != null) {
-            synchronized (listeners) {
-                listeners.remove(url);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void unsubscribeCommand(URL url, CommandListener listener) {
-        ConcurrentHashMap<URL, CommandListener> listeners = commandListeners.get(url.getGroup());
-        if (listeners != null) {
-            synchronized (listeners) {
-                listeners.remove(url);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<URL> discoverService(URL url) {
-        String service = ConsulUtils.getUrlClusterInfo(url);
-        String group = url.getGroup();
-        List<URL> serviceUrls = new ArrayList<URL>();
-        ConcurrentHashMap<String, List<URL>> serviceMap = serviceCache.get(group);
-        if (serviceMap == null) {
-            synchronized (group.intern()) {
-                serviceMap = serviceCache.get(group);
-                if (serviceMap == null) {
-                    ConcurrentHashMap<String, List<URL>> groupUrls = lookupServiceUpdate(group);
-                    updateServiceCache(group, groupUrls, false);
-                    serviceMap = serviceCache.get(group);
-                }
-            }
-        }
-        if (serviceMap != null) {
-            serviceUrls = serviceMap.get(service);
-        }
-        return serviceUrls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String discoverCommand(URL url) {
-        String group = url.getGroup();
-        String command = lookupCommandUpdate(group);
-        updateCommandCache(group, command, false);
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ConcurrentHashMap<String, List<URL>> lookupServiceUpdate(String group) {
@@ -217,8 +177,7 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
         ConsulResponse<List<ConsulService>> response = lookupConsulService(group, lastConsulIndexId);
         if (response != null) {
             List<ConsulService> services = response.getValue();
-            if (services != null && !services.isEmpty()
-                    && response.getConsulIndex() > lastConsulIndexId) {
+            if (services != null && !services.isEmpty() && response.getConsulIndex() > lastConsulIndexId) {
                 for (ConsulService service : services) {
                     try {
                         URL url = ConsulUtils.buildUrl(service);
@@ -255,9 +214,7 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
      * @return ConsulResponse or null
      */
     private ConsulResponse<List<ConsulService>> lookupConsulService(String serviceName, Long lastConsulIndexId) {
-        ConsulResponse<List<ConsulService>> response = client.lookupHealthService(
-                ConsulUtils.convertGroupToServiceName(serviceName),
-                lastConsulIndexId);
+        ConsulResponse<List<ConsulService>> response = client.lookupHealthService(ConsulUtils.convertGroupToServiceName(serviceName), lastConsulIndexId);
         return response;
     }
 
@@ -324,10 +281,11 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
 
     @Override
     public void close() {
-        heartbeatManager.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class ServiceLookupThread extends Thread {
+
         private String group;
 
         public ServiceLookupThread(String group) {
@@ -336,24 +294,12 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
 
         @Override
         public void run() {
-            LoggerUtil.info("start group lookup thread. lookup interval: " + lookupInterval + "ms, group: " + group);
-            while (true) {
-                try {
-                    sleep(lookupInterval);
-                    ConcurrentHashMap<String, List<URL>> groupUrls = lookupServiceUpdate(group);
-                    updateServiceCache(group, groupUrls, true);
-                } catch (Throwable e) {
-                    LoggerUtil.error("group lookup thread fail!", e);
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException ignored) {
-                    }
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private class CommandLookupThread extends Thread {
+
         private String group;
 
         public CommandLookupThread(String group) {
@@ -362,25 +308,14 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
 
         @Override
         public void run() {
-            LoggerUtil.info("start command lookup thread. lookup interval: " + lookupInterval + "ms, group: " + group);
-            while (true) {
-                try {
-                    sleep(lookupInterval);
-                    String command = lookupCommandUpdate(group);
-                    updateCommandCache(group, command, true);
-                } catch (Throwable e) {
-                    LoggerUtil.error("group lookup thread fail!", e);
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException ignored) {
-                    }
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private class NotifyService implements Runnable {
+
         private String service;
+
         private List<URL> urls;
 
         public NotifyService(String service, List<URL> urls) {
@@ -390,22 +325,14 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
 
         @Override
         public void run() {
-            ConcurrentHashMap<URL, ServiceListener> listeners = serviceListeners.get(service);
-            if (listeners != null) {
-                synchronized (listeners) {
-                    for (Map.Entry<URL, ServiceListener> entry : listeners.entrySet()) {
-                        ServiceListener serviceListener = entry.getValue();
-                        serviceListener.notifyService(entry.getKey(), getUrl(), urls);
-                    }
-                }
-            } else {
-                LoggerUtil.debug("need not notify service:" + service);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private class NotifyCommand implements Runnable {
+
         private String group;
+
         private String command;
 
         public NotifyCommand(String group, String command) {
@@ -415,13 +342,7 @@ public class ConsulRegistry extends CommandFailbackRegistry implements Closable 
 
         @Override
         public void run() {
-            ConcurrentHashMap<URL, CommandListener> listeners = commandListeners.get(group);
-            synchronized (listeners) {
-                for (Map.Entry<URL, CommandListener> entry : listeners.entrySet()) {
-                    CommandListener commandListener = entry.getValue();
-                    commandListener.notifyCommand(entry.getKey(), command);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

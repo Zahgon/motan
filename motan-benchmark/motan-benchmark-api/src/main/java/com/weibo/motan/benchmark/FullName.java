@@ -13,15 +13,15 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.benchmark;
 
 import com.alibaba.fastjson.JSON;
-
 import java.io.Serializable;
 
 public class FullName implements Serializable {
+
     private String firstName;
+
     private String lastName;
 
     public FullName(String lastName, String firstName) {
@@ -31,22 +31,22 @@ public class FullName implements Serializable {
 
     @Override
     public String toString() {
-        return JSON.toJSONString(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFirstName() {
-        return firstName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFirstName(String firstName) {
-        this.firstName = firstName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLastName() {
-        return lastName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLastName(String lastName) {
-        this.lastName = lastName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.support.command;
 
 import com.weibo.api.motan.registry.NotifyListener;
@@ -22,7 +21,6 @@ import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.runtime.RuntimeInfoKeys;
 import com.weibo.api.motan.util.LoggerUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,56 +38,21 @@ public abstract class CommandFailbackRegistry extends FailbackRegistry {
 
     @Override
     protected void doSubscribe(URL url, final NotifyListener listener) {
-        LoggerUtil.info("CommandFailbackRegistry subscribe. url: " + url.toSimpleString());
-        URL urlCopy = url.createCopy();
-        CommandServiceManager manager = getCommandServiceManager(urlCopy);
-        manager.addNotifyListener(listener);
-
-        subscribeService(urlCopy, manager);
-        subscribeCommand(urlCopy, manager);
-
-        List<URL> urls = doDiscover(urlCopy);
-        if (urls != null && !urls.isEmpty()) {
-            this.notify(urlCopy, listener, urls);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doUnsubscribe(URL url, NotifyListener listener) {
-        LoggerUtil.info("CommandFailbackRegistry unsubscribe. url: " + url.toSimpleString());
-        URL urlCopy = url.createCopy();
-        CommandServiceManager manager = commandManagerMap.get(urlCopy);
-
-        manager.removeNotifyListener(listener);
-        unsubscribeService(urlCopy, manager);
-        unsubscribeCommand(urlCopy, manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<URL> doDiscover(URL url) {
-        LoggerUtil.info("CommandFailbackRegistry discover. url: " + url.toSimpleString());
-        URL urlCopy = url.createCopy();
-        String commandStr = discoverCommand(urlCopy);
-        RpcCommand rpcCommand = null;
-        if (StringUtils.isNotEmpty(commandStr)) {
-            rpcCommand = RpcCommandUtil.stringToCommand(commandStr);
-        }
-        LoggerUtil.info("CommandFailbackRegistry discover command. commandStr: " + commandStr + ", rpc command "
-                + (rpcCommand == null ? "is null." : "is not null."));
-
-        CommandServiceManager manager = getCommandServiceManager(urlCopy);
-        List<URL> finalResult = manager.discoverServiceWithCommand(new HashMap<>(), rpcCommand);
-
-        // 在subscribeCommon时，可能订阅完马上就notify，导致首次notify指令时，可能还有其他service没有完成订阅，
-        // 此处先对manager更新指令，避免首次订阅无效的问题。
-        manager.setCommandCache(commandStr);
-        LoggerUtil.info("CommandFailbackRegistry discover size: " + (finalResult == null ? "0" : finalResult.size()));
-        return finalResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<URL> commandPreview(URL url, RpcCommand rpcCommand, String previewIP) {
-        CommandServiceManager manager = getCommandServiceManager(url.createCopy());
-        return manager.discoverServiceWithCommand(new HashMap<>(), rpcCommand, previewIP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CommandServiceManager getCommandServiceManager(URL urlCopy) {
@@ -98,14 +61,15 @@ public abstract class CommandFailbackRegistry extends FailbackRegistry {
             manager = new CommandServiceManager(urlCopy);
             manager.setRegistry(this);
             CommandServiceManager manager1 = commandManagerMap.putIfAbsent(urlCopy, manager);
-            if (manager1 != null) manager = manager1;
+            if (manager1 != null)
+                manager = manager1;
         }
         return manager;
     }
 
     // for UnitTest
     public ConcurrentHashMap<URL, CommandServiceManager> getCommandManagerMap() {
-        return commandManagerMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract void subscribeService(URL url, ServiceListener listener);
@@ -122,17 +86,6 @@ public abstract class CommandFailbackRegistry extends FailbackRegistry {
 
     @Override
     public Map<String, Object> getRuntimeInfo() {
-        Map<String, Object> infos = super.getRuntimeInfo();
-        Map<String, Object> subscribeInfo = new HashMap<>();
-        commandManagerMap.forEach((key, value) -> {
-            Map<String, Object> temp = value.getRuntimeInfo();
-            if (!temp.isEmpty()) {
-                subscribeInfo.put(key.getIdentity(), temp);
-            }
-        });
-        if (!subscribeInfo.isEmpty()) {
-            infos.put(RuntimeInfoKeys.SUBSCRIBE_INFO_KEY, subscribeInfo);
-        }
-        return infos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

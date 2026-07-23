@@ -15,13 +15,11 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.util;
 
 import com.weibo.api.motan.config.DefaultGlobalConfig;
 import com.weibo.api.motan.config.GlobalConfig;
 import org.apache.commons.lang3.StringUtils;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -36,8 +34,11 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 1.2.1
  */
 public class MotanGlobalConfigUtil {
+
     public static final String MOTAN_CONFIG_FILE = "motan.properties";
+
     private static final Map<String, String> DEFAULT_CONFIGS = new HashMap<>();
+
     private static volatile GlobalConfig innerGlobalConfig;
 
     static {
@@ -45,40 +46,35 @@ public class MotanGlobalConfigUtil {
     }
 
     public static Map<String, String> getDefaultConfigCopy() {
-        return new HashMap<>(DEFAULT_CONFIGS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getConfig(String key) {
-        return innerGlobalConfig.getConfig(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getConfig(String key, String defaultValue) {
-        return innerGlobalConfig.getConfig(key, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void putConfig(String key, String value) {
-        innerGlobalConfig.putConfig(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String remove(String key) {
-        return innerGlobalConfig.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void putConfigs(Map<String, String> configs, boolean override) {
-        innerGlobalConfig.putConfigs(configs, override);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ConcurrentHashMap<String, String> getConfigs() {
-        return innerGlobalConfig.getConfigs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static GlobalConfig setInnerGlobalConfig(GlobalConfig newConfig) {
-        if (newConfig != null) {
-            GlobalConfig oldConfig = innerGlobalConfig;
-            innerGlobalConfig = newConfig;
-            return oldConfig;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // load default motan configs from the file named "motan.properties" in resources
@@ -102,5 +98,4 @@ public class MotanGlobalConfigUtil {
         LoggerUtil.info("default motan properties:" + DEFAULT_CONFIGS);
         innerGlobalConfig = new DefaultGlobalConfig();
     }
-
 }

@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.switcher;
 
 /**
@@ -21,8 +20,11 @@ package com.weibo.api.motan.switcher;
  * @version 创建时间：2013-6-14
  */
 public class Switcher {
+
     private volatile boolean value;
-    private String name; // 开关名
+
+    // 开关名
+    private String name;
 
     public Switcher(String name, boolean value) {
         this.name = name;
@@ -30,33 +32,22 @@ public class Switcher {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * isOn: true，服务可用; isOn: false, 服务不可用
-     *
-     * @return
-     */
     public boolean isOn() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * turn on switcher
-     */
     public void onSwitcher() {
-        this.value = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * turn off switcher
-     */
     public void offSwitcher() {
-        this.value = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(boolean value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

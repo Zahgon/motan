@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.util;
 
 import com.weibo.api.motan.common.URLParamType;
@@ -26,9 +25,7 @@ import com.weibo.api.motan.rpc.DefaultResponseFuture;
 import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.rpc.ResponseFuture;
 import com.weibo.api.motan.rpc.RpcContext;
-
 import java.util.concurrent.ThreadPoolExecutor;
-
 import static com.weibo.api.motan.core.StandardThreadExecutor.DEFAULT_MAX_IDLE_TIME;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -38,29 +35,21 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
  * @since 1.2.3
  */
 public class AsyncUtil {
-    private static final int DEFAULT_ASYNC_TIMEOUT = 1000; // This variable has no practical meaning on the server side, because the server side does not use Future's getValue method to block waiting for results.
-    private static ThreadPoolExecutor defaultCallbackExecutor = new StandardThreadExecutor(20, 200,
-            DEFAULT_MAX_IDLE_TIME, MILLISECONDS, 5000,
-            new DefaultThreadFactory("defaultResponseCallbackPool-", true), new ThreadPoolExecutor.DiscardPolicy());
+
+    // This variable has no practical meaning on the server side, because the server side does not use Future's getValue method to block waiting for results.
+    private static final int DEFAULT_ASYNC_TIMEOUT = 1000;
+
+    private static ThreadPoolExecutor defaultCallbackExecutor = new StandardThreadExecutor(20, 200, DEFAULT_MAX_IDLE_TIME, MILLISECONDS, 5000, new DefaultThreadFactory("defaultResponseCallbackPool-", true), new ThreadPoolExecutor.DiscardPolicy());
 
     public static synchronized void setDefaultCallbackExecutor(ThreadPoolExecutor defaultCallbackExecutor) {
-        if (defaultCallbackExecutor == null) {
-            throw new MotanFrameworkException("defaultCallbackExecutor cannot be null");
-        }
-        ThreadPoolExecutor temp = AsyncUtil.defaultCallbackExecutor;
-        AsyncUtil.defaultCallbackExecutor = defaultCallbackExecutor;
-        temp.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ThreadPoolExecutor getDefaultCallbackExecutor() {
-        return defaultCallbackExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResponseFuture createResponseFutureForServerEnd() {
-        Request request = RpcContext.getContext().getRequest();
-        if (request == null) {
-            throw new MotanFrameworkException("can not get request from RpcContext");
-        }
-        return new DefaultResponseFuture(request, DEFAULT_ASYNC_TIMEOUT, request.getAttachment(URLParamType.host.getName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

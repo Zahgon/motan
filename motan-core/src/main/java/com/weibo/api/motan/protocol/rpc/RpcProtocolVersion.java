@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.protocol.rpc;
 
 /**
@@ -21,9 +20,16 @@ package com.weibo.api.motan.protocol.rpc;
  * @version 创建时间：2013-5-22
  */
 public enum RpcProtocolVersion {
-    VERSION_1((byte) 1, 16), VERSION_1_Compress((byte) 2, 16), VERSION_2((byte) 3, 13);//
+
+    //
+    VERSION_1((byte) 1, 16),
+    //
+    VERSION_1_Compress((byte) 2, 16),
+    //
+    VERSION_2((byte) 3, 13);
 
     private byte version;
+
     private int headerLength;
 
     RpcProtocolVersion(byte version, int headerLength) {
@@ -32,11 +38,10 @@ public enum RpcProtocolVersion {
     }
 
     public byte getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getHeaderLength() {
-        return headerLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.support;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -26,7 +25,6 @@ import com.weibo.api.motan.transport.Channel;
 import com.weibo.api.motan.transport.HeartbeatFactory;
 import com.weibo.api.motan.transport.MessageHandler;
 import com.weibo.api.motan.util.RequestIdGenerator;
-
 import java.util.Map;
 
 /**
@@ -38,53 +36,32 @@ public class DefaultRpcHeartbeatFactory implements HeartbeatFactory {
 
     @Override
     public Request createRequest() {
-        return getDefaultHeartbeatRequest(RequestIdGenerator.getRequestId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MessageHandler wrapMessageHandler(MessageHandler handler) {
-        return new HeartMessageHandleWrapper(handler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Request getDefaultHeartbeatRequest(long requestId) {
-        HeartbeatRequest request = new HeartbeatRequest();
-
-        request.setRequestId(requestId);
-        request.setInterfaceName(MotanConstants.HEARTBEAT_INTERFACE_NAME);
-        request.setMethodName(MotanConstants.HEARTBEAT_METHOD_NAME);
-        request.setParamtersDesc(MotanConstants.HHEARTBEAT_PARAM);
-
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isHeartbeatRequest(Object message) {
-        if (!(message instanceof Request)) {
-            return false;
-        }
-        if (message instanceof HeartbeatRequest) {
-            return true;
-        }
-
-        Request request = (Request) message;
-
-        return MotanConstants.HEARTBEAT_INTERFACE_NAME.equals(request.getInterfaceName())
-                && MotanConstants.HEARTBEAT_METHOD_NAME.equals(request.getMethodName())
-                && MotanConstants.HHEARTBEAT_PARAM.endsWith(request.getParamtersDesc());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Response getDefaultHeartbeatResponse(long requestId) {
-        HeartbeatResponse response = new HeartbeatResponse();
-        response.setRequestId(requestId);
-        response.setValue("heartbeat");
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isHeartbeatResponse(Object message) {
-        return message instanceof HeartbeatResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     private static class HeartMessageHandleWrapper implements MessageHandler {
+
         private MessageHandler messageHandler;
 
         public HeartMessageHandleWrapper(MessageHandler messageHandler) {
@@ -93,17 +70,12 @@ public class DefaultRpcHeartbeatFactory implements HeartbeatFactory {
 
         @Override
         public Object handle(Channel channel, Object message) {
-            if (isHeartbeatRequest(message)) {
-                Response response = getDefaultHeartbeatResponse(((Request) message).getRequestId());
-                response.setRpcProtocolVersion(((Request) message).getRpcProtocolVersion());
-                return response;
-            }
-            return messageHandler.handle(channel, message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Map<String, Object> getRuntimeInfo() {
-            return messageHandler.getRuntimeInfo();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 

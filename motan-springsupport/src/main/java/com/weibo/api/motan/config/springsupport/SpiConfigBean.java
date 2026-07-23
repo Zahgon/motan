@@ -13,11 +13,9 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config.springsupport;
 
 import org.springframework.beans.factory.InitializingBean;
-
 import com.weibo.api.motan.config.SpiConfig;
 import com.weibo.api.motan.core.extension.ExtensionLoader;
 
@@ -25,7 +23,6 @@ public class SpiConfigBean<T> extends SpiConfig<T> implements InitializingBean {
 
     @Override
     public void afterPropertiesSet() throws Exception {
-        ExtensionLoader.getExtensionLoader(getInterfaceClass()).addExtensionClass(getSpiClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

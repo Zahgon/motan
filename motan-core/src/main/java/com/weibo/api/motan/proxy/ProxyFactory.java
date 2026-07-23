@@ -13,11 +13,9 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.proxy;
 
 import java.util.List;
-
 import com.weibo.api.motan.core.extension.Spi;
 import com.weibo.api.motan.rpc.Caller;
 import com.weibo.api.motan.rpc.URL;
@@ -32,6 +30,6 @@ public interface ProxyFactory {
     <T> T getProxy(Class<T> clz, List<Caller<T>> callers);
 
     default <T> T getProxy(Class<T> clz, URL refUrl, MeshClient meshClient) {
-        throw new RuntimeException(this.getClass().getName() + " not support proxy with MeshClient");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

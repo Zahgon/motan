@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.support;
 
 import com.weibo.api.motan.exception.MotanErrorMsgConstant;
@@ -22,7 +21,6 @@ import com.weibo.api.motan.registry.Registry;
 import com.weibo.api.motan.registry.RegistryFactory;
 import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.runtime.GlobalRuntime;
-
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -32,7 +30,6 @@ import java.util.concurrent.locks.ReentrantLock;
  * @author fishermen
  * @version V1.0 created at: 2013-5-28
  */
-
 public abstract class AbstractRegistryFactory implements RegistryFactory {
 
     private static final ConcurrentHashMap<String, Registry> registries = new ConcurrentHashMap<>();
@@ -40,30 +37,12 @@ public abstract class AbstractRegistryFactory implements RegistryFactory {
     private static final ReentrantLock lock = new ReentrantLock();
 
     protected String getRegistryUri(URL url) {
-        return url.getUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Registry getRegistry(URL url) {
-        String registryUri = getRegistryUri(url);
-        try {
-            lock.lock();
-            Registry registry = registries.get(registryUri);
-            if (registry != null) {
-                return registry;
-            }
-            registry = createRegistry(url);
-            if (registry == null) {
-                throw new MotanFrameworkException("Create registry false for url:" + url, MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-            }
-            registries.put(registryUri, registry);
-            GlobalRuntime.addRegistry(registryUri, registry);
-            return registry;
-        } catch (Exception e) {
-            throw new MotanFrameworkException("Create registry false for url:" + url, e, MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract Registry createRegistry(URL url);

@@ -9,10 +9,8 @@ import com.weibo.api.motan.exception.MotanServiceException;
 import com.weibo.api.motan.filter.FaultInjectionFilter;
 import com.weibo.api.motan.util.MotanGlobalConfigUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.List;
 import java.util.Map;
-
 import static com.weibo.api.motan.common.MotanConstants.ENV_GLOBAL_FILTERS;
 
 /**
@@ -21,10 +19,8 @@ import static com.weibo.api.motan.common.MotanConstants.ENV_GLOBAL_FILTERS;
  */
 @SpiMeta(name = "faultInjection")
 public class FaultInjectCommandHandler extends AbstractAdminCommandHandler {
-    private static final String[] commands = new String[]{
-            "/faultInjection/config/update",
-            "/faultInjection/config/clear",
-            "/faultInjection/config/get"};
+
+    private static final String[] commands = new String[] { "/faultInjection/config/update", "/faultInjection/config/clear", "/faultInjection/config/get" };
 
     static {
         String filters = MotanGlobalConfigUtil.getConfig(ENV_GLOBAL_FILTERS);
@@ -34,23 +30,11 @@ public class FaultInjectCommandHandler extends AbstractAdminCommandHandler {
 
     @Override
     public String[] getCommandName() {
-        return commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void process(String command, Map<String, String> params, Map<String, String> attachments, JSONObject result) {
-        if (commands[0].equals(command)) {
-            String configs = params.get("configs");
-            List<FaultInjectionFilter.FaultInjectionConfig> configList = JSON.parseArray(configs, FaultInjectionFilter.FaultInjectionConfig.class);
-            if (configList == null) {
-                throw new MotanServiceException("param configs not correct");
-            }
-            FaultInjectionFilter.FaultInjectionUtil.updateConfigs(configList);
-        } else if (commands[1].equals(command)) {
-            FaultInjectionFilter.FaultInjectionUtil.clearConfigs();
-        } else if (commands[2].equals(command)) {
-            List<FaultInjectionFilter.FaultInjectionConfig> conf = FaultInjectionFilter.FaultInjectionUtil.getConfigs();
-            result.put("data", JSON.parseArray(JSON.toJSONString(conf)));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

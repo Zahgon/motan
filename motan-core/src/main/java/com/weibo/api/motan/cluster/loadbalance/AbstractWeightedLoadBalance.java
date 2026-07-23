@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.cluster.loadbalance;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -27,7 +26,6 @@ import com.weibo.api.motan.exception.MotanServiceException;
 import com.weibo.api.motan.rpc.Referer;
 import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.util.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -39,25 +37,36 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @date 2024/3/15.
  */
 public abstract class AbstractWeightedLoadBalance<T> extends AbstractLoadBalance<T> {
+
     // Save all LBs that need to refresh weights
     static final ConcurrentHashSet<AbstractWeightedLoadBalance<?>> dynamicWeightedLoadBalances = new ConcurrentHashSet<>();
-    private static final ScheduledExecutorService scheduledExecutor = Executors.newScheduledThreadPool(1);
-    private static final ThreadPoolExecutor taskExecutor; // thread pool that performs referer refresh tasks
-    public static final String WEIGHT_META_SUFFIX_KEY = "WEIGHT";
-    public static final int MIN_WEIGHT = 1;
-    public static final int MAX_WEIGHT = 500; // protective restrictions
-    protected static final int DEFAULT_WEIGHT = 10;
-    protected boolean supportDynamicWeight = true; // Whether the current cluster supports dynamic weights
 
-    protected volatile List<WeightedRefererHolder<T>> weightedRefererHolders; // The currently effective WeightedRefererHolders
+    private static final ScheduledExecutorService scheduledExecutor = Executors.newScheduledThreadPool(1);
+
+    // thread pool that performs referer refresh tasks
+    private static final ThreadPoolExecutor taskExecutor;
+
+    public static final String WEIGHT_META_SUFFIX_KEY = "WEIGHT";
+
+    public static final int MIN_WEIGHT = 1;
+
+    // protective restrictions
+    public static final int MAX_WEIGHT = 500;
+
+    protected static final int DEFAULT_WEIGHT = 10;
+
+    // Whether the current cluster supports dynamic weights
+    protected boolean supportDynamicWeight = true;
+
+    // The currently effective WeightedRefererHolders
+    protected volatile List<WeightedRefererHolder<T>> weightedRefererHolders;
 
     static {
         // default refresh period is 3 seconds
         long refreshPeriod = MathUtil.parseLong(MotanGlobalConfigUtil.getConfig(MotanConstants.WEIGHT_REFRESH_PERIOD_SECOND_KEY), 3);
         // default max thread is 100
         int maxThread = MathUtil.parseInt(MotanGlobalConfigUtil.getConfig(MotanConstants.WEIGHT_REFRESH_MAX_THREAD_KEY), 100);
-        taskExecutor = new StandardThreadExecutor(10, maxThread, 30, TimeUnit.SECONDS, 10000,
-                new DefaultThreadFactory("AbstractWeightedLoadBalance-refreshWeight-", true), new ThreadPoolExecutor.CallerRunsPolicy());
+        taskExecutor = new StandardThreadExecutor(10, maxThread, 30, TimeUnit.SECONDS, 10000, new DefaultThreadFactory("AbstractWeightedLoadBalance-refreshWeight-", true), new ThreadPoolExecutor.CallerRunsPolicy());
         long initDelay = refreshPeriod + ThreadLocalRandom.current().nextInt(10);
         scheduledExecutor.scheduleWithFixedDelay(AbstractWeightedLoadBalance::refreshAll, initDelay, refreshPeriod, TimeUnit.SECONDS);
     }
@@ -72,23 +81,16 @@ public abstract class AbstractWeightedLoadBalance<T> extends AbstractLoadBalance
 
     @Override
     public void destroy() {
-        if (supportDynamicWeight) {
-            dynamicWeightedLoadBalances.remove(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void init(URL clusterUrl) {
-        super.init(clusterUrl);
-        supportDynamicWeight = clusterUrl.getBooleanParameter(URLParamType.dynamicMeta.getName(), URLParamType.dynamicMeta.getBooleanValue());
-        if (supportDynamicWeight) {
-            dynamicWeightedLoadBalances.add(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onRefresh(List<Referer<T>> referers) {
-        super.onRefresh(referers);
-        refreshRefererHolders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void refreshRefererHolders() {
@@ -100,14 +102,15 @@ public abstract class AbstractWeightedLoadBalance<T> extends AbstractLoadBalance
             if (weightedRefererHolders != null) {
                 // Check whether referer can be reused
                 for (WeightedRefererHolder<T> refererHolder : weightedRefererHolders) {
-                    if (refererHolder.getReferer() == referer) { // reuse same referer object
+                    if (refererHolder.getReferer() == referer) {
+                        // reuse same referer object
                         holder = refererHolder;
                         break;
                     }
                 }
             }
-
-            if (holder == null) { // create new holder
+            if (holder == null) {
+                // create new holder
                 int staticWeight = DEFAULT_WEIGHT;
                 try {
                     staticWeight = getRefererWeight(referer, false, DEFAULT_WEIGHT);
@@ -118,7 +121,6 @@ public abstract class AbstractWeightedLoadBalance<T> extends AbstractLoadBalance
             }
             allHolders.add(holder);
         }
-
         // Only refresh new holders dynamic weight
         if (!newHolders.isEmpty()) {
             refreshDynamicWeight(newHolders, 15 * 1000);
@@ -137,16 +139,7 @@ public abstract class AbstractWeightedLoadBalance<T> extends AbstractLoadBalance
     abstract void notifyWeightChange();
 
     protected void refreshHoldersDynamicWeightTask() {
-        // Only refresh historical holders
-        List<WeightedRefererHolder<T>> tempHolders = weightedRefererHolders;
-        try {
-            boolean needNotify = refreshDynamicWeight(tempHolders, 30 * 1000);
-            if (needNotify) {
-                notifyWeightChange();
-            }
-        } catch (Exception e) {
-            LoggerUtil.warn("refreshHoldersDynamicWeightTask fail. cluster:" + clusterUrl.getIdentity() + ", e:" + e.getMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean refreshDynamicWeight(List<WeightedRefererHolder<T>> holders, long taskTimeout) {
@@ -160,13 +153,14 @@ public abstract class AbstractWeightedLoadBalance<T> extends AbstractLoadBalance
                         try {
                             int oldWeight = holder.dynamicWeight;
                             holder.dynamicWeight = getRefererWeight(holder.referer, true, 0);
-                            if (oldWeight != holder.dynamicWeight) { // dynamic weight changed
+                            if (oldWeight != holder.dynamicWeight) {
+                                // dynamic weight changed
                                 needNotify.set(true);
                             }
                         } catch (Exception e) {
-                            if (e.getCause() instanceof MotanServiceException
-                                    && ((MotanServiceException) e.getCause()).getStatus() == MotanErrorMsgConstant.SERVICE_NOT_SUPPORT_ERROR.getStatus()) {
-                                holder.supportDynamicWeight = false; // if remote service not support dynamic weight, set holder supportDynamicWeight to false
+                            if (e.getCause() instanceof MotanServiceException && ((MotanServiceException) e.getCause()).getStatus() == MotanErrorMsgConstant.SERVICE_NOT_SUPPORT_ERROR.getStatus()) {
+                                // if remote service not support dynamic weight, set holder supportDynamicWeight to false
+                                holder.supportDynamicWeight = false;
                             } else {
                                 LoggerUtil.warn("refresh dynamic weight fail! url:" + holder.getReferer().getUrl().getIdentity() + ", error:" + e.getMessage());
                             }
@@ -186,51 +180,23 @@ public abstract class AbstractWeightedLoadBalance<T> extends AbstractLoadBalance
         return needNotify.get();
     }
 
-    /**
-     * Get weight from referer.
-     * Subclasses can override this method to implement custom logic
-     *
-     * @param referer         Referer to get the weight
-     * @param fromDynamicMeta true：from dynamic meta, false: from static meta
-     * @param defaultWeight   default weight
-     * @return weight
-     */
     protected int getRefererWeight(Referer<T> referer, boolean fromDynamicMeta, int defaultWeight) throws ExecutionException {
-        Map<String, String> meta;
-        if (fromDynamicMeta) {
-            meta = MetaUtil.getRefererDynamicMeta(referer);
-        } else {
-            meta = MetaUtil.getRefererStaticMeta(referer);
-        }
-        String weightString = MetaUtil.getMetaValue(meta, WEIGHT_META_SUFFIX_KEY);
-        // Other weight calculation logic can be expanded here, such as calculating based on the number of cpu cores.
-        return adjustWeight(referer, weightString, defaultWeight);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected int adjustWeight(Referer<T> referer, String weight, int defaultWeight) {
-        int w = defaultWeight;
-        if (weight != null) {
-            try {
-                int temp = Integer.parseInt(weight);
-                if (temp < MIN_WEIGHT) {
-                    temp = MIN_WEIGHT;
-                } else if (temp > MAX_WEIGHT) {
-                    temp = MAX_WEIGHT;
-                }
-                w = temp;
-            } catch (NumberFormatException e) {
-                LoggerUtil.warn("WeightedRefererHolder parse weight fail. " + referer.getUrl().getIdentity() + ", use default weight " + defaultWeight + ", org weight:" + weight + ", error:" + e.getMessage());
-            }
-        }
-        return w;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     //Retaining Referer’s backward extension compatibility，just use as a holder, not a wrapper
     protected static class WeightedRefererHolder<T> {
+
         public Referer<T> referer;
+
         public int staticWeight;
+
         public boolean supportDynamicWeight;
+
         public volatile int dynamicWeight = 0;
 
         public WeightedRefererHolder(Referer<T> referer, int staticWeight) {
@@ -240,13 +206,11 @@ public abstract class AbstractWeightedLoadBalance<T> extends AbstractLoadBalance
         }
 
         public Referer<T> getReferer() {
-            return referer;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getWeight() {
-            if (dynamicWeight > 0)
-                return dynamicWeight;
-            return staticWeight;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

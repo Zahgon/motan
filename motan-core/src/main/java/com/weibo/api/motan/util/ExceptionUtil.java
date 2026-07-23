@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.util;
 
 import com.alibaba.fastjson.JSON;
@@ -27,8 +26,7 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class ExceptionUtil {
 
-    public static final StackTraceElement[] REMOTE_MOCK_STACK = new StackTraceElement[]{new StackTraceElement("remoteClass",
-            "remoteMethod", "remoteFile", 1)};
+    public static final StackTraceElement[] REMOTE_MOCK_STACK = new StackTraceElement[] { new StackTraceElement("remoteClass", "remoteMethod", "remoteFile", 1) };
 
     /**
      * 判定是否是业务方的逻辑抛出的异常
@@ -47,9 +45,8 @@ public class ExceptionUtil {
     }
 
     public static boolean isBizException(Throwable t) {
-        return t instanceof MotanBizException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * 是否框架包装过的异常
@@ -63,80 +60,18 @@ public class ExceptionUtil {
     }
 
     public static boolean isMotanException(Throwable t) {
-        return t instanceof MotanAbstractException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String toMessage(Exception e) {
-        JSONObject jsonObject = new JSONObject();
-        int type = 1;
-        int code = 500;
-        String errmsg = null;
-
-        if (e instanceof MotanFrameworkException) {
-            MotanFrameworkException mfe = (MotanFrameworkException) e;
-            type = 0;
-            code = mfe.getErrorCode();
-            errmsg = mfe.getOriginMessage();
-        } else if (e instanceof MotanServiceException) {
-            MotanServiceException mse = (MotanServiceException) e;
-            type = 1;
-            code = mse.getErrorCode();
-            errmsg = mse.getOriginMessage();
-        } else if (e instanceof MotanBizException) {
-            MotanBizException mbe = (MotanBizException) e;
-            type = 2;
-            code = mbe.getErrorCode();
-            errmsg = mbe.getOriginMessage();
-            if(mbe.getCause() != null){
-                errmsg = errmsg + ", org err:" + mbe.getCause().getMessage();
-            }
-        } else {
-            errmsg = e.getMessage();
-        }
-        jsonObject.put("errcode", code);
-        jsonObject.put("errmsg", errmsg);
-        jsonObject.put("errtype", type);
-        return jsonObject.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MotanAbstractException fromMessage(String msg) {
-        if (StringUtils.isNotBlank(msg)) {
-            try {
-                JSONObject jsonObject = JSON.parseObject(msg);
-                int type = jsonObject.getIntValue("errtype");
-                int errcode = jsonObject.getIntValue("errcode");
-                String errmsg = jsonObject.getString("errmsg");
-                MotanAbstractException e = null;
-                switch (type) {
-                    case 1:
-                        e = new MotanServiceException(errmsg, new MotanErrorMsg(errcode, errcode, errmsg));
-                        break;
-                    case 2:
-                        e = new MotanBizException(errmsg, new MotanErrorMsg(errcode, errcode, errmsg));
-                        break;
-                    default:
-                        e = new MotanFrameworkException(errmsg, new MotanErrorMsg(errcode, errcode, errmsg));
-                }
-                return e;
-            } catch (Exception e) {
-                LoggerUtil.warn("build exception from msg fail. msg:" + msg);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * 覆盖给定exception的stack信息，server端产生业务异常时调用此类屏蔽掉server端的异常栈。
-     *
-     * @param e
-     */
     public static void setMockStackTrace(Throwable e) {
-        if (e != null) {
-            try {
-                e.setStackTrace(REMOTE_MOCK_STACK);
-            } catch (Exception e1) {
-                LoggerUtil.warn("replace remote exception stack fail!" + e1.getMessage());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

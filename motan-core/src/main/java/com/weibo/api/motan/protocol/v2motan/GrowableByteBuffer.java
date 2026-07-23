@@ -15,11 +15,9 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.protocol.v2motan;
 
 import com.weibo.api.motan.exception.MotanServiceException;
-
 import java.nio.ByteBuffer;
 
 /**
@@ -28,19 +26,19 @@ import java.nio.ByteBuffer;
 public class GrowableByteBuffer {
 
     public static int encodeZigZag32(int value) {
-        return (value << 1) ^ (value >> 31);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static long encodeZigZag64(long value) {
-        return (value << 1) ^ (value >> 63);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int decodeZigZag32(int n) {
-        return (n >>> 1) ^ -(n & 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static long decodeZigZag64(long n) {
-        return (n >>> 1) ^ -(n & 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ByteBuffer buf;
@@ -54,190 +52,163 @@ public class GrowableByteBuffer {
     }
 
     public void put(byte b) {
-        ensureBufferEnough(1);
-        buf.put(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void put(int index, byte b) {
-        buf.put(index, b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void put(byte[] b) {
-        ensureBufferEnough(b.length);
-        buf.put(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putShort(short value) {
-        ensureBufferEnough(2);
-        buf.putShort(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putShort(int index, short value) {
-        buf.putShort(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putInt(int value) {
-        ensureBufferEnough(4);
-        buf.putInt(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putInt(int index, int value) {
-        buf.putInt(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putLong(long value) {
-        ensureBufferEnough(8);
-        buf.putLong(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putLong(int index, long value) {
-        buf.putLong(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putFloat(float value) {
-        ensureBufferEnough(4);
-        buf.putFloat(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putFloat(int index, float value) {
-        buf.putFloat(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putDouble(double value) {
-        ensureBufferEnough(8);
-        buf.putDouble(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putDouble(int index, double value) {
-        buf.putDouble(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int putZigzag32(int value) {
-        return putVarint(encodeZigZag32(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int putZigzag64(long value) {
-        return putVarint(encodeZigZag64(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int putVarint(long value) {
-        int count = 0;
-        while (true) {
-            count++;
-            if ((value & ~0x7fL) == 0) {
-                put((byte) value);
-                break;
-            } else {
-                put((byte) ((value & 0x7f) | 0x80));
-                value >>>= 7;
-            }
-        }
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte get() {
-        return buf.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte get(int index) {
-        return buf.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void get(byte[] dst) {
-        buf.get(dst);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public short getShort() {
-        return buf.getShort();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public short getShort(int index) {
-        return buf.getShort(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getInt() {
-        return buf.getInt();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getInt(int index) {
-        return buf.getInt(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getLong() {
-        return buf.getLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getLong(int index) {
-        return buf.getLong(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float getFloat() {
-        return buf.getFloat();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float getFloat(int index) {
-        return buf.getFloat(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double getDouble() {
-        return buf.getDouble();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double getDouble(int index) {
-        return buf.getDouble(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getZigZag32() {
-        return decodeZigZag32((int) getVarint());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getZigZag64() {
-        return decodeZigZag64(getVarint());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getVarint() {
-        long result = 0;
-        for (int shift = 0; shift < 64; shift += 7) {
-            final byte b = buf.get();
-            result |= (long) (b & 0x7F) << shift;
-            if ((b & 0x80) == 0) {
-                return result;
-            }
-        }
-        throw new MotanServiceException("Integer overflow");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void flip() {
-        buf.flip();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int position() {
-        return buf.position();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void position(int newPosition) {
-        ensureBufferEnough(newPosition - buf.position());
-        buf.position(newPosition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int limit() {
-        return buf.limit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void limit(int newLimit) {
-        buf.limit(newLimit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int capacity() {
-        return buf.capacity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int remaining() {
-        return buf.remaining();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clear() {
-        buf.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ByteBuffer grow(int size) {

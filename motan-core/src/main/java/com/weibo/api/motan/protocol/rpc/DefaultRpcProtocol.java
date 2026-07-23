@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.protocol.rpc;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -23,7 +22,6 @@ import com.weibo.api.motan.rpc.Provider;
 import com.weibo.api.motan.rpc.Referer;
 import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.transport.ProviderMessageRouter;
-
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -38,12 +36,11 @@ public class DefaultRpcProtocol extends AbstractProtocol {
 
     @Override
     protected <T> Exporter<T> createExporter(Provider<T> provider, URL url) {
-        return new DefaultRpcExporter<T>(provider, url, this.ipPort2RequestRouter, this.exporterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected <T> Referer<T> createReferer(Class<T> clz, URL url, URL serviceUrl) {
-        return new DefaultRpcReferer<T>(clz, url, serviceUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

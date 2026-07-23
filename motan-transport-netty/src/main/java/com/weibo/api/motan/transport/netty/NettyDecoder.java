@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty;
 
 import com.weibo.api.motan.codec.Codec;
@@ -29,7 +28,6 @@ import org.jboss.netty.buffer.ChannelBuffer;
 import org.jboss.netty.channel.Channel;
 import org.jboss.netty.channel.ChannelHandlerContext;
 import org.jboss.netty.handler.codec.frame.FrameDecoder;
-
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 
@@ -42,7 +40,9 @@ import java.net.SocketAddress;
 public class NettyDecoder extends FrameDecoder {
 
     private Codec codec;
+
     private com.weibo.api.motan.transport.Channel client;
+
     private int maxContentLength = 0;
 
     public NettyDecoder(Codec codec, com.weibo.api.motan.transport.Channel client, int maxContentLength) {
@@ -53,46 +53,7 @@ public class NettyDecoder extends FrameDecoder {
 
     @Override
     protected Object decode(ChannelHandlerContext ctx, Channel channel, ChannelBuffer buffer) throws Exception {
-        //根据版本号决定走哪个分支
-        if (buffer.readableBytes() <= MotanConstants.NETTY_HEADER) {
-            return null;
-        }
-        buffer.markReaderIndex();
-        int startIndex = buffer.readerIndex();
-        short type = buffer.readShort();
-
-        if (type != MotanConstants.NETTY_MAGIC_TYPE) {
-            buffer.resetReaderIndex();
-            throw new MotanFrameworkException("NettyDecoder transport header not support, type: " + type);
-        }
-        long requestStart = System.currentTimeMillis();
-
-        buffer.skipBytes(1);
-        int rpcVersion = (buffer.readByte() & 0xff) >>> 3;
-        Object result;
-        switch (rpcVersion) {
-            case 0:
-                result = decodeV1(ctx, channel, buffer);
-                break;
-            case 1:
-                result = decodeV2(ctx, channel, buffer);
-                break;
-            default:
-                result = decodeV2(ctx, channel, buffer);
-        }
-
-        if (result instanceof Request) {
-            Request request = (Request) result;
-            MotanFrameworkUtil.logEvent(request, MotanConstants.TRACE_SRECEIVE, requestStart);
-            MotanFrameworkUtil.logEvent(request, MotanConstants.TRACE_SDECODE);
-            request.setAttachment(MotanConstants.CONTENT_LENGTH, String.valueOf(buffer.readerIndex() - startIndex));
-        } else if (result instanceof Response) {
-            Response response = (Response) result;
-            MotanFrameworkUtil.logEvent(response, MotanConstants.TRACE_CRECEIVE, requestStart);
-            MotanFrameworkUtil.logEvent(response, MotanConstants.TRACE_CDECODE);
-            response.setAttachment(MotanConstants.CONTENT_LENGTH, String.valueOf(buffer.readerIndex() - startIndex));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object decodeV2(ChannelHandlerContext ctx, Channel channel, ChannelBuffer buffer) throws Exception {
@@ -141,28 +102,25 @@ public class NettyDecoder extends FrameDecoder {
 
     private Object decodeV1(ChannelHandlerContext ctx, Channel channel, ChannelBuffer buffer) throws Exception {
         buffer.resetReaderIndex();
-        buffer.skipBytes(2);// skip magic num
+        // skip magic num
+        buffer.skipBytes(2);
         byte messageType = (byte) buffer.readShort();
         long requestId = buffer.readLong();
         int dataLength = buffer.readInt();
-
         // FIXME 如果dataLength过大，可能导致问题
         if (buffer.readableBytes() < dataLength) {
             buffer.resetReaderIndex();
             return null;
         }
         checkMaxContext(dataLength, ctx, channel, messageType == MotanConstants.FLAG_REQUEST, requestId, RpcProtocolVersion.VERSION_1);
-
         byte[] data = new byte[dataLength];
-
         buffer.readBytes(data);
         return decode(data, channel, messageType == MotanConstants.FLAG_REQUEST, requestId, RpcProtocolVersion.VERSION_1);
     }
 
     private void checkMaxContext(int dataLength, ChannelHandlerContext ctx, Channel channel, boolean isRequest, long requestId, RpcProtocolVersion version) throws Exception {
         if (maxContentLength > 0 && dataLength > maxContentLength) {
-            LoggerUtil.warn("NettyDecoder transport data content length over of limit, size: {}  > {}. remote={} local={}",
-                    dataLength, maxContentLength, ctx.getChannel().getRemoteAddress(), ctx.getChannel().getLocalAddress());
+            LoggerUtil.warn("NettyDecoder transport data content length over of limit, size: {}  > {}. remote={} local={}", dataLength, maxContentLength, ctx.getChannel().getRemoteAddress(), ctx.getChannel().getLocalAddress());
             Exception e = new MotanServiceException("NettyDecoder transport data content length over of limit, size: " + dataLength + " > " + maxContentLength);
             if (isRequest) {
                 Response response = MotanFrameworkUtil.buildErrorResponse(requestId, version.getVersion(), e);
@@ -201,6 +159,5 @@ public class NettyDecoder extends FrameDecoder {
             }
         }
         return ip;
-
     }
 }

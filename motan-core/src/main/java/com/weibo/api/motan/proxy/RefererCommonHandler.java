@@ -1,7 +1,6 @@
 package com.weibo.api.motan.proxy;
 
 import java.util.List;
-
 import com.weibo.api.motan.rpc.Caller;
 import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.util.MotanClientUtil;
@@ -19,31 +18,31 @@ public class RefererCommonHandler<T> extends AbstractRefererHandler<T> implement
 
     @Override
     public Object call(String methodName, Object[] arguments, Class<?> returnType) throws Throwable {
-        return invokeRequest(buildRequest(methodName, arguments), returnType, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object asyncCall(String methodName, Object[] arguments, Class<?> returnType) throws Throwable {
-        return invokeRequest(buildRequest(methodName, arguments), returnType, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object call(Request request, Class<?> returnType) throws Throwable {
-        return invokeRequest(request, returnType, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object asyncCall(Request request, Class<?> returnType) throws Throwable {
-        return invokeRequest(request, returnType, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Request buildRequest(String methodName, Object[] arguments) {
-        return buildRequest(interfaceName, methodName, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Request buildRequest(String interfaceName, String methodName, Object[] arguments) {
-        return MotanClientUtil.buildRequest(interfaceName, methodName, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

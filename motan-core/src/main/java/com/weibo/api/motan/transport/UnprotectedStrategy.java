@@ -4,7 +4,6 @@ import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.rpc.Provider;
 import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.rpc.Response;
-
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -18,10 +17,11 @@ public class UnprotectedStrategy implements ProviderProtectedStrategy {
 
     @Override
     public Response call(Request request, Provider<?> provider) {
-        return provider.call(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setMethodCounter(AtomicInteger methodCounter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,11 +13,9 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.rpc;
 
 import com.weibo.api.motan.runtime.RuntimeInfoKeys;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,6 +27,7 @@ import java.util.Map;
  * AbstractExporter
  */
 public abstract class AbstractExporter<T> extends AbstractNode implements Exporter<T> {
+
     protected Provider<T> provider;
 
     public AbstractExporter(Provider<T> provider, URL url) {
@@ -37,29 +36,20 @@ public abstract class AbstractExporter<T> extends AbstractNode implements Export
     }
 
     public Provider<T> getProvider() {
-        return provider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String desc() {
-        return "[" + this.getClass().getSimpleName() + "] url=" + url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * update real listened port
-     *
-     * @param port real listened port
-     */
     protected void updateRealServerPort(int port) {
-        getUrl().setPort(port);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getRuntimeInfo() {
-        Map<String, Object> infos = new HashMap<>();
-        infos.put(RuntimeInfoKeys.URL_KEY, url.toFullStr());
-        infos.put(RuntimeInfoKeys.STATE_KEY, init ? "init" : "unInit");
-        infos.put(RuntimeInfoKeys.PROVIDER_KEY, provider.getRuntimeInfo());
-        return infos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

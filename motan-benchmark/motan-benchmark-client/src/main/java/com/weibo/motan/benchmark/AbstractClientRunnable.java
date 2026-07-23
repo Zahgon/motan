@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.motan.benchmark;
 
 import java.util.concurrent.BrokenBarrierException;
@@ -23,11 +22,17 @@ import java.util.concurrent.CyclicBarrier;
 public abstract class AbstractClientRunnable implements ClientRunnable {
 
     RunnableStatistics statistics;
+
     private CyclicBarrier cyclicBarrier;
+
     private CountDownLatch countDownLatch;
+
     private long startTime;
+
     private long endTime;
+
     private int statisticTime;
+
     private BenchmarkService benchmarkService;
 
     public AbstractClientRunnable(BenchmarkService benchmarkService, CyclicBarrier barrier, CountDownLatch latch, long startTime, long endTime) {
@@ -36,25 +41,18 @@ public abstract class AbstractClientRunnable implements ClientRunnable {
         this.startTime = startTime;
         this.endTime = endTime;
         this.benchmarkService = benchmarkService;
-
         statisticTime = (int) ((endTime - startTime) / 1000000);
         statistics = new RunnableStatistics(statisticTime);
     }
 
     @Override
     public RunnableStatistics getStatistics() {
-        return statistics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run() {
-        try {
-            cyclicBarrier.await();
-        } catch (InterruptedException | BrokenBarrierException e) {
-            e.printStackTrace();
-        }
-        callService();
-        countDownLatch.countDown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void callService() {
@@ -105,5 +103,4 @@ public abstract class AbstractClientRunnable implements ClientRunnable {
     }
 
     protected abstract Object call(BenchmarkService benchmarkService);
-
 }

@@ -15,13 +15,11 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.admin;
 
 import com.alibaba.fastjson.JSONObject;
 import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.rpc.Response;
-
 import java.util.Map;
 
 /**
@@ -32,11 +30,7 @@ public abstract class AbstractAdminCommandHandler implements AdminCommandHandler
 
     @Override
     public Response handle(Request request) {
-        JSONObject result = new JSONObject();
-        result.put("from", "Motan Admin");
-        result.put("result", "ok"); // default result.
-        process(request.getMethodName(), AdminUtil.getParams(request), request.getAttachments(), result);
-        return AdminUtil.buildResponse(request, result.toJSONString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

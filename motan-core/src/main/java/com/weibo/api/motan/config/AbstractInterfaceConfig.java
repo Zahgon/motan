@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
 import com.weibo.api.motan.exception.MotanErrorMsgConstant;
@@ -23,7 +22,6 @@ import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.util.NetUtils;
 import com.weibo.api.motan.util.ReflectUtil;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.*;
 
 /**
@@ -40,7 +38,6 @@ import java.util.*;
  * @author fishermen
  * @version V1.0 created at: 2013-5-27
  */
-
 public class AbstractInterfaceConfig extends AbstractConfig {
 
     private static final long serialVersionUID = 4776516803466933310L;
@@ -136,145 +133,149 @@ public class AbstractInterfaceConfig extends AbstractConfig {
 
     protected Integer connectTimeout;
 
-    protected String sandboxGroups; // the group name of the sandbox
+    // the group name of the sandbox
+    protected String sandboxGroups;
 
-    protected String backupGroups; // the group name of the backup
-    protected String greyGroups; // the group name of the grey
+    // the group name of the backup
+    protected String backupGroups;
+
+    // the group name of the grey
+    protected String greyGroups;
 
     public String getGreyGroups() {
-        return greyGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGreyGroups(String greyGroups) {
-        this.greyGroups = greyGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSandboxGroups() {
-        return sandboxGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSandboxGroups(String sandboxGroups) {
-        this.sandboxGroups = sandboxGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBackupGroups() {
-        return backupGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBackupGroups(String backupGroups) {
-        this.backupGroups = backupGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRetries() {
-        return retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRetries(Integer retries) {
-        this.retries = retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(String version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProxy() {
-        return proxy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProxy(String proxy) {
-        this.proxy = proxy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFilter() {
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFilter(String filter) {
-        this.filter = filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getApplication() {
-        return application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setApplication(String application) {
-        this.application = application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getModule() {
-        return module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setModule(String module) {
-        this.module = module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getGroup() {
-        return group;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGroup(String group) {
-        this.group = group;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAccessLog() {
-        return accessLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAccessLog(String accessLog) {
-        this.accessLog = accessLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<RegistryConfig> getRegistries() {
-        return registries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegistries(List<RegistryConfig> registries) {
-        this.registries = registries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExtConfig getExtConfig() {
-        return extConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExtConfig(ExtConfig extConfig) {
-        this.extConfig = extConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegistry(RegistryConfig registry) {
-        this.registries = Collections.singletonList(registry);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getActives() {
-        return actives;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActives(Integer actives) {
-        this.actives = actives;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAsync() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsync(Boolean async) {
-        this.async = async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMock() {
-        return mock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMock(String mock) {
-        this.mock = mock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCheck() {
-        return check;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated
@@ -283,244 +284,187 @@ public class AbstractInterfaceConfig extends AbstractConfig {
     }
 
     public void setCheck(String check) {
-        this.check = check;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getShareChannel() {
-        return shareChannel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setShareChannel(Boolean shareChannel) {
-        this.shareChannel = shareChannel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProtocolConfig> getProtocols() {
-        return protocols;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProtocols(List<ProtocolConfig> protocols) {
-        this.protocols = protocols;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProtocol(ProtocolConfig protocol) {
-        this.protocols = Collections.singletonList(protocol);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getThrowException() {
-        return throwException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThrowException(Boolean throwException) {
-        this.throwException = throwException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRequestTimeout() {
-        return requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestTimeout(Integer requestTimeout) {
-        this.requestTimeout = requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasProtocol() {
-        return this.protocols != null && !this.protocols.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getRegister() {
-        return register;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegister(Boolean register) {
-        this.register = register;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLocalServiceAddress() {
-        return localServiceAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalServiceAddress(String localServiceAddress) {
-        this.localServiceAddress = localServiceAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getUsegz() {
-        return usegz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUsegz(Boolean usegz) {
-        this.usegz = usegz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMingzSize() {
-        return mingzSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMingzSize(Integer mingzSize) {
-        this.mingzSize = mingzSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCodec() {
-        return codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCodec(String codec) {
-        this.codec = codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getBackupRequestDelayTime() {
-        return backupRequestDelayTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBackupRequestDelayTime(Integer backupRequestDelayTime) {
-        this.backupRequestDelayTime = backupRequestDelayTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBackupRequestDelayRatio() {
-        return backupRequestDelayRatio;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBackupRequestDelayRatio(String backupRequestDelayRatio) {
-        this.backupRequestDelayRatio = backupRequestDelayRatio;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBackupRequestSwitcherName() {
-        return backupRequestSwitcherName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBackupRequestSwitcherName(String backupRequestSwitcherName) {
-        this.backupRequestSwitcherName = backupRequestSwitcherName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBackupRequestMaxRetryRatio() {
-        return backupRequestMaxRetryRatio;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBackupRequestMaxRetryRatio(String backupRequestMaxRetryRatio) {
-        this.backupRequestMaxRetryRatio = backupRequestMaxRetryRatio;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getTransExceptionStack() {
-        return transExceptionStack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTransExceptionStack(Boolean transExceptionStack) {
-        this.transExceptionStack = transExceptionStack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMixGroups() {
-        return mixGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMixGroups(String mixGroups) {
-        this.mixGroups = mixGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRegistryUrls(List<URL> registryUrls) {
-        this.registryUrls = registryUrls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAsyncInitConnection() {
-        return asyncInitConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsyncInitConnection(Boolean asyncInitConnection) {
-        this.asyncInitConnection = asyncInitConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getFusingThreshold() {
-        return fusingThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFusingThreshold(Integer fusingThreshold) {
-        this.fusingThreshold = fusingThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getConnectTimeout() {
-        return connectTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectTimeout(Integer connectTimeout) {
-        this.connectTimeout = connectTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // 解析注册中心URL
     protected void loadRegistryUrls() {
-        registryUrls.clear();
-        if (registries != null && !registries.isEmpty()) {
-            for (RegistryConfig config : registries) {
-                List<URL> urls = config.toURLs();
-                if (urls != null && !urls.isEmpty()) {
-                    registryUrls.addAll(urls);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void checkInterfaceAndMethods(Class<?> interfaceClass, List<MethodConfig> methods) {
-        if (interfaceClass == null) {
-            throw new IllegalStateException("interface not allow null!");
-        }
-        if (!interfaceClass.isInterface()) {
-            throw new IllegalStateException("The interface class " + interfaceClass + " is not a interface!");
-        }
-        // 检查方法是否在接口中存在
-        if (methods != null && !methods.isEmpty()) {
-            for (MethodConfig methodBean : methods) {
-                String methodName = methodBean.getName();
-                if (methodName == null || methodName.length() == 0) {
-                    throw new IllegalStateException("<motan:method> name attribute is required! Please check: <motan:service interface=\""
-                            + interfaceClass.getName() + "\" ... ><motan:method name=\"\" ... /></<motan:referer>");
-                }
-                java.lang.reflect.Method hasMethod = null;
-                for (java.lang.reflect.Method method : interfaceClass.getMethods()) {
-                    if (method.getName().equals(methodName)) {
-                        if (methodBean.getArgumentTypes() != null
-                                && ReflectUtil.getMethodParamDesc(method).equals(methodBean.getArgumentTypes())) {
-                            hasMethod = method;
-                            break;
-                        }
-                        if (methodBean.getArgumentTypes() != null) {
-                            continue;
-                        }
-                        if (hasMethod != null) {
-                            throw new MotanFrameworkException("The interface " + interfaceClass.getName() + " has more than one method "
-                                    + methodName + " , must set argumentTypes attribute.", MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-                        }
-                        hasMethod = method;
-                    }
-                }
-                if (hasMethod == null) {
-                    throw new MotanFrameworkException("The interface " + interfaceClass.getName() + " not found method " + methodName,
-                            MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-                }
-                methodBean.setArgumentTypes(ReflectUtil.getMethodParamDesc(hasMethod));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getLocalHostAddress() {
-        Map<String, Integer> regHostPorts = new HashMap<String, Integer>();
-        for (URL ru : registryUrls) {
-            if (StringUtils.isNotBlank(ru.getHost()) && ru.getPort() > 0) {
-                regHostPorts.put(ru.getHost(), ru.getPort());
-            }
-        }
-        String localAddress = NetUtils.getLocalIpString(regHostPorts);
-        if (NetUtils.isValidLocalHost(localAddress)) {
-            return localAddress;
-        }
-        throw new MotanServiceException("Please config local server hostname with intranet IP first!",
-                MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getSlowThreshold() {
-        return slowThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSlowThreshold(int slowThreshold) {
-        this.slowThreshold = slowThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<URL> getRegistryUrls() {
-        return registryUrls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

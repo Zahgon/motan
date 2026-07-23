@@ -35,3 +35,7 @@ target/
 Thumbs.db
 logs/
 .vscode/
+
+.aider*
+.commit0_scripts/
+.github/workflows/

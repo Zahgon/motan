@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
 import com.weibo.api.motan.cluster.Cluster;
@@ -34,7 +33,6 @@ import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.runtime.GlobalRuntime;
 import com.weibo.api.motan.util.*;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -45,17 +43,19 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @author fishermen
  * @version V1.0 created at: 2013-5-17
  */
-
 public class RefererConfig<T> extends AbstractRefererConfig {
-    private static final ConcurrentHashSet<String> NONE_EXTRA_GROUP_PROTOCOL_SET = new ConcurrentHashSet<>(); // The set of protocols that do not support sandbox/grey grouping.
-    private static final ConcurrentHashSet<String> NONE_EXTRA_GROUP_REGISTRY_SET = new ConcurrentHashSet<>(); // The set of registries that do not support sandbox/grey grouping.
+
+    // The set of protocols that do not support sandbox/grey grouping.
+    private static final ConcurrentHashSet<String> NONE_EXTRA_GROUP_PROTOCOL_SET = new ConcurrentHashSet<>();
+
+    // The set of registries that do not support sandbox/grey grouping.
+    private static final ConcurrentHashSet<String> NONE_EXTRA_GROUP_REGISTRY_SET = new ConcurrentHashSet<>();
 
     static {
         NONE_EXTRA_GROUP_PROTOCOL_SET.add(MotanConstants.PROTOCOL_INJVM);
         NONE_EXTRA_GROUP_PROTOCOL_SET.add("memcache");
         NONE_EXTRA_GROUP_PROTOCOL_SET.add("memcacheq");
         NONE_EXTRA_GROUP_PROTOCOL_SET.add("redis");
-
         NONE_EXTRA_GROUP_REGISTRY_SET.add("direct");
         NONE_EXTRA_GROUP_REGISTRY_SET.add("local");
         NONE_EXTRA_GROUP_REGISTRY_SET.add("weibomesh");
@@ -64,24 +64,31 @@ public class RefererConfig<T> extends AbstractRefererConfig {
     private static final long serialVersionUID = -2299754608229467887L;
 
     protected static final String MASTER_CLUSTER_KEY = "master-";
-    protected static final String SANDBOX_CLUSTER_KEY = "sandbox-";
-    protected static final String GREY_CLUSTER_KEY = "grey-";
-    protected static final String BACKUP_CLUSTER_KEY = "backup-";
-    protected static final String NONE_GROUP_STRING = "none";
-    public static String DEFAULT_SANDBOX_GROUPS = MotanGlobalConfigUtil.getConfig("DEFAULT_SANDBOX_GROUPS", ""); // 可以通过设置全局配置修改默认值
-    public static String DEFAULT_GREY_GROUPS = MotanGlobalConfigUtil.getConfig("DEFAULT_GREY_GROUPS", ""); // 可以通过设置全局配置修改默认值
 
+    protected static final String SANDBOX_CLUSTER_KEY = "sandbox-";
+
+    protected static final String GREY_CLUSTER_KEY = "grey-";
+
+    protected static final String BACKUP_CLUSTER_KEY = "backup-";
+
+    protected static final String NONE_GROUP_STRING = "none";
+
+    // 可以通过设置全局配置修改默认值
+    public static String DEFAULT_SANDBOX_GROUPS = MotanGlobalConfigUtil.getConfig("DEFAULT_SANDBOX_GROUPS", "");
+
+    // 可以通过设置全局配置修改默认值
+    public static String DEFAULT_GREY_GROUPS = MotanGlobalConfigUtil.getConfig("DEFAULT_GREY_GROUPS", "");
 
     private Class<T> interfaceClass;
 
     private String serviceInterface;
 
     public String getServiceInterface() {
-        return serviceInterface;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setServiceInterface(String serviceInterface) {
-        this.serviceInterface = serviceInterface;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // 具体到方法的配置
@@ -97,63 +104,42 @@ public class RefererConfig<T> extends AbstractRefererConfig {
     private BasicRefererInterfaceConfig basicReferer;
 
     private Map<String, ClusterSupport<T>> clusterSupports;
+
     private List<Caller<T>> clusterGroups;
 
     public List<MethodConfig> getMethods() {
-        return methods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethods(List<MethodConfig> methods) {
-        this.methods = methods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethods(MethodConfig methods) {
-        this.methods = Collections.singletonList(methods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasMethods() {
-        return this.methods != null && !this.methods.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T getRef() {
-        if (ref == null) {
-            initRef();
-        }
-        return ref;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     public synchronized void initRef() {
-        if (initialized.get()) {
-            return;
-        }
-        // common check
-        try {
-            interfaceClass = (Class) Class.forName(interfaceClass.getName(), true, Thread.currentThread().getContextClassLoader());
-        } catch (ClassNotFoundException e) {
-            throw new MotanFrameworkException("RefererConfig initRef Error: Class not found " + interfaceClass.getName(), e,
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-        }
-        checkInterfaceAndMethods(interfaceClass, methods);
-
-        if (meshClient != null) { // use mesh client
-            initMeshClientRef();
-        } else { // use cluster
-            initClusterRef();
-        }
-        initialized.set(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void initClusterRef() {
         if (CollectionUtil.isEmpty(protocols)) {
-            throw new MotanFrameworkException(String.format("%s RefererConfig is malformed, for protocol not set correctly!",
-                    interfaceClass.getName()));
+            throw new MotanFrameworkException(String.format("%s RefererConfig is malformed, for protocol not set correctly!", interfaceClass.getName()));
         }
         clusterSupports = new HashMap<>();
         clusterGroups = new ArrayList<>();
         String proxy = null;
         ConfigHandler configHandler = ExtensionLoader.getExtensionLoader(ConfigHandler.class).getExtension(MotanConstants.DEFAULT_VALUE);
-
         loadRegistryUrls();
         String localIp = getLocalHostAddress();
         for (ProtocolConfig protocol : protocols) {
@@ -161,10 +147,8 @@ public class RefererConfig<T> extends AbstractRefererConfig {
             params.put(URLParamType.nodeType.getName(), MotanConstants.NODE_TYPE_REFERER);
             params.put(URLParamType.version.getName(), URLParamType.version.getValue());
             params.put(URLParamType.refreshTimestamp.getName(), String.valueOf(System.currentTimeMillis()));
-
             collectConfigParams(params, protocol, basicReferer, extConfig, this);
             collectMethodConfigParams(params, this.getMethods());
-
             String path = StringUtils.isBlank(serviceInterface) ? interfaceClass.getName() : serviceInterface;
             URL refUrl = new URL(protocol.getName(), localIp, MotanConstants.DEFAULT_INT_VALUE, path, params);
             ClusterGroup<T> clusterGroup = createClusterGroup(configHandler, refUrl);
@@ -173,7 +157,6 @@ public class RefererConfig<T> extends AbstractRefererConfig {
                 proxy = getProxyType(refUrl);
             }
         }
-
         ref = configHandler.refer(interfaceClass, clusterGroups, proxy);
     }
 
@@ -204,21 +187,18 @@ public class RefererConfig<T> extends AbstractRefererConfig {
                 String sandboxGroups = refUrl.getParameter(URLParamType.sandboxGroups.getName(), DEFAULT_SANDBOX_GROUPS);
                 // set sandbox clusters
                 if (StringUtils.isNotBlank(sandboxGroups) && !NONE_GROUP_STRING.equals(sandboxGroups)) {
-                    clusterGroup.setSandboxClusters(createMultiClusters(refUrl, configHandler,
-                            sandboxGroups, SANDBOX_CLUSTER_KEY, false, true));
+                    clusterGroup.setSandboxClusters(createMultiClusters(refUrl, configHandler, sandboxGroups, SANDBOX_CLUSTER_KEY, false, true));
                     LoggerUtil.info("init sandbox clusters success. master cluster url:" + refUrl.toSimpleString() + ", sandbox groups:" + sandboxGroups);
                 }
                 // set grey clusters
                 String greyGroups = refUrl.getParameter(URLParamType.greyGroups.getName(), DEFAULT_GREY_GROUPS);
                 if (StringUtils.isNotBlank(greyGroups) && !NONE_GROUP_STRING.equals(greyGroups)) {
-                    clusterGroup.setGreyClusters(createMultiClusters(refUrl, configHandler,
-                            greyGroups, GREY_CLUSTER_KEY, false, true));
+                    clusterGroup.setGreyClusters(createMultiClusters(refUrl, configHandler, greyGroups, GREY_CLUSTER_KEY, false, true));
                     LoggerUtil.info("init grey clusters success. master cluster url:" + refUrl.toSimpleString() + ", grey groups:" + greyGroups);
                 }
                 // set backup clusters
                 if (StringUtils.isNotBlank(refUrl.getParameter(URLParamType.backupGroups.getName()))) {
-                    clusterGroup.setBackupClusters(createMultiClusters(refUrl, configHandler,
-                            refUrl.getParameter(URLParamType.backupGroups.getName()), BACKUP_CLUSTER_KEY, true, false));
+                    clusterGroup.setBackupClusters(createMultiClusters(refUrl, configHandler, refUrl.getParameter(URLParamType.backupGroups.getName()), BACKUP_CLUSTER_KEY, true, false));
                     LoggerUtil.info("init backup clusters success. master cluster url:" + refUrl.toSimpleString() + ", backup groups:" + refUrl.getParameter(URLParamType.backupGroups.getName()));
                 }
             } catch (Exception e) {
@@ -259,8 +239,7 @@ public class RefererConfig<T> extends AbstractRefererConfig {
         return true;
     }
 
-    private List<Cluster<T>> createMultiClusters(URL baseUrl, ConfigHandler configHandler, String groupString,
-                                                 String prefixKey, boolean lazyInit, boolean emptyNodeNotify) {
+    private List<Cluster<T>> createMultiClusters(URL baseUrl, ConfigHandler configHandler, String groupString, String prefixKey, boolean lazyInit, boolean emptyNodeNotify) {
         String baseGroup = baseUrl.getGroup();
         List<Cluster<T>> clusters = new ArrayList<>();
         Set<String> groupNames = StringTools.splitSet(groupString, MotanConstants.COMMA_SEPARATOR);
@@ -268,7 +247,8 @@ public class RefererConfig<T> extends AbstractRefererConfig {
             if (groupName.startsWith(MotanConstants.SUFFIX_STRING)) {
                 groupName = baseGroup + groupName.substring(MotanConstants.SUFFIX_STRING.length());
             }
-            if (!baseGroup.equals(groupName)) { // not master group, then create new cluster
+            if (!baseGroup.equals(groupName)) {
+                // not master group, then create new cluster
                 URL groupUrl = baseUrl.createCopy();
                 groupUrl.addParameter(URLParamType.group.getName(), groupName);
                 groupUrl.addParameter(URLParamType.check.getName(), "false");
@@ -300,12 +280,9 @@ public class RefererConfig<T> extends AbstractRefererConfig {
     private ClusterSupport<T> createClusterSupport(URL refUrl, ConfigHandler configHandler) {
         LoggerUtil.info("create cluster for refer url :" + refUrl.toFullStr());
         List<URL> regUrls = new ArrayList<>();
-
         // 如果用户指定directUrls 或者 inJvm协议访问，则使用local registry
         if (StringUtils.isNotBlank(directUrl) || MotanConstants.PROTOCOL_INJVM.equals(refUrl.getProtocol())) {
-            URL regUrl =
-                    new URL(MotanConstants.REGISTRY_PROTOCOL_LOCAL, NetUtils.LOCALHOST, MotanConstants.DEFAULT_INT_VALUE,
-                            RegistryService.class.getName());
+            URL regUrl = new URL(MotanConstants.REGISTRY_PROTOCOL_LOCAL, NetUtils.LOCALHOST, MotanConstants.DEFAULT_INT_VALUE, RegistryService.class.getName());
             if (StringUtils.isNotBlank(directUrl)) {
                 List<URL> directUrls = new ArrayList<>();
                 String[] dus = MotanConstants.COMMA_SPLIT_PATTERN.split(directUrl);
@@ -327,83 +304,53 @@ public class RefererConfig<T> extends AbstractRefererConfig {
                 }
             }
             regUrls.add(regUrl);
-        } else { // 通过注册中心配置拼装URL，注册中心可能在本地，也可能在远端
+        } else {
+            // 通过注册中心配置拼装URL，注册中心可能在本地，也可能在远端
             if (registryUrls == null || registryUrls.isEmpty()) {
-                throw new IllegalStateException(
-                        String.format(
-                                "No registry to reference %s on the consumer %s , please config <motan:registry address=\"...\" /> in your spring config.",
-                                interfaceClass, NetUtils.LOCALHOST));
+                throw new IllegalStateException(String.format("No registry to reference %s on the consumer %s , please config <motan:registry address=\"...\" /> in your spring config.", interfaceClass, NetUtils.LOCALHOST));
             }
             for (URL url : registryUrls) {
                 regUrls.add(url.createCopy());
             }
         }
-
         return configHandler.buildClusterSupport(interfaceClass, regUrls, refUrl);
     }
 
     public synchronized void destroy() {
-        if (clusterSupports != null) {
-            for (Entry<String, ClusterSupport<T>> entry : clusterSupports.entrySet()) {
-                try {
-                    GlobalRuntime.removeCluster(entry.getKey());
-                    entry.getValue().destroy();
-                } catch (Exception e) {
-                    LoggerUtil.error("destroy cluster error. key: " + entry.getKey() + ", url:" + entry.getValue().getUrl().toFullStr(), e);
-                }
-            }
-            clusterSupports.clear();
-        }
-        if (clusterGroups != null) {
-            for (Caller<T> clusterGroup : clusterGroups) {
-                try {
-                    clusterGroup.destroy();
-                } catch (Exception e) {
-                    LoggerUtil.error("destroy cluster group error. url:" + clusterGroup.getUrl().toFullStr(), e);
-                }
-            }
-            clusterGroups.clear();
-        }
-        // Mesh client will not be destroyed with the referer。Its life cycle is consistent with the spring context
-        ref = null;
-        initialized.set(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInterface(Class<T> interfaceClass) {
-        if (interfaceClass != null && !interfaceClass.isInterface()) {
-            throw new IllegalStateException("The interface class " + interfaceClass + " is not a interface!");
-        }
-        this.interfaceClass = interfaceClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getInterface() {
-        return interfaceClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDirectUrl() {
-        return directUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDirectUrl(String directUrl) {
-        this.directUrl = directUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ConfigDesc(excluded = true)
     public BasicRefererInterfaceConfig getBasicReferer() {
-        return basicReferer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBasicReferer(BasicRefererInterfaceConfig basicReferer) {
-        this.basicReferer = basicReferer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // only for test
     public Map<String, ClusterSupport<T>> getClusterSupports() {
-        return clusterSupports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AtomicBoolean getInitialized() {
-        return initialized;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

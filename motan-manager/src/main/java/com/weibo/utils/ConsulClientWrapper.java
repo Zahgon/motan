@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 
@@ -17,27 +16,20 @@ public class ConsulClientWrapper {
 
     @Value("${registry.url}")
     private String registryUrl;
+
     private ConsulClient consulClient;
 
     @PostConstruct
     void init() {
-        try {
-            String[] arr = registryUrl.split(":");
-            String host = arr[0];
-            int port = Integer.parseInt(arr[1]);
-            consulClient = new ConsulClient(host, port);
-        } catch (Exception e) {
-            throw new MotanFrameworkException("Fail to connect consul, cause: " + e.getMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @PreDestroy
     void destory() {
-        consulClient = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConsulClient getConsulClient() {
-        return consulClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

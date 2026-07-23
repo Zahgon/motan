@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -26,7 +25,6 @@ import com.weibo.api.motan.transport.Channel;
 import com.weibo.api.motan.transport.MessageHandler;
 import com.weibo.api.motan.util.*;
 import org.jboss.netty.channel.*;
-
 import java.util.Map;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -37,9 +35,13 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @version 创建时间：2013-5-31
  */
 public class NettyChannelHandler extends SimpleChannelHandler implements StatisticCallback {
+
     private ThreadPoolExecutor threadPoolExecutor;
+
     private MessageHandler messageHandler;
+
     private Channel serverChannel;
+
     private AtomicInteger rejectCounter = new AtomicInteger(0);
 
     public NettyChannelHandler(Channel serverChannel) {
@@ -51,8 +53,7 @@ public class NettyChannelHandler extends SimpleChannelHandler implements Statist
         this.messageHandler = messageHandler;
     }
 
-    public NettyChannelHandler(Channel serverChannel, MessageHandler messageHandler,
-                               ThreadPoolExecutor threadPoolExecutor) {
+    public NettyChannelHandler(Channel serverChannel, MessageHandler messageHandler, ThreadPoolExecutor threadPoolExecutor) {
         this.serverChannel = serverChannel;
         this.messageHandler = messageHandler;
         this.threadPoolExecutor = threadPoolExecutor;
@@ -60,28 +61,17 @@ public class NettyChannelHandler extends SimpleChannelHandler implements Statist
 
     @Override
     public void channelConnected(ChannelHandlerContext ctx, ChannelStateEvent e) throws Exception {
-        LoggerUtil.info("NettyChannelHandler channelConnected: remote=" + ctx.getChannel().getRemoteAddress()
-                + " local=" + ctx.getChannel().getLocalAddress() + " event=" + e.getClass().getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelDisconnected(ChannelHandlerContext ctx, ChannelStateEvent e) throws Exception {
-        LoggerUtil.info("NettyChannelHandler channelDisconnected: remote=" + ctx.getChannel().getRemoteAddress()
-                + " local=" + ctx.getChannel().getLocalAddress() + " event=" + e.getClass().getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void messageReceived(ChannelHandlerContext ctx, MessageEvent e) throws Exception {
-        Object message = e.getMessage();
-
-        if (message instanceof Request) {
-            processRequest(ctx, e);
-        } else if (message instanceof Response) {
-            processResponse(ctx, e);
-        } else {
-            LoggerUtil.error("NettyChannelHandler messageReceived type not support: class=" + message.getClass());
-            throw new MotanFrameworkException("NettyChannelHandler messageReceived type not support: class=" + message.getClass());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,9 +82,7 @@ public class NettyChannelHandler extends SimpleChannelHandler implements Statist
     private void processRequest(final ChannelHandlerContext ctx, MessageEvent e) {
         final Request request = (Request) e.getMessage();
         request.setAttachment(URLParamType.host.getName(), NetUtils.getHostName(ctx.getChannel().getRemoteAddress()));
-
         final long processStartTime = System.currentTimeMillis();
-
         // 使用线程池方式处理
         try {
             threadPoolExecutor.execute(() -> {
@@ -107,15 +95,10 @@ public class NettyChannelHandler extends SimpleChannelHandler implements Statist
                 }
             });
         } catch (RejectedExecutionException rejectException) {
-            DefaultResponse response = MotanFrameworkUtil.buildErrorResponse(request, new MotanServiceException("process thread pool is full, reject",
-                    MotanErrorMsgConstant.SERVICE_REJECT, false));
+            DefaultResponse response = MotanFrameworkUtil.buildErrorResponse(request, new MotanServiceException("process thread pool is full, reject", MotanErrorMsgConstant.SERVICE_REJECT, false));
             response.setProcessTime(System.currentTimeMillis() - processStartTime);
             e.getChannel().write(response);
-
-            LoggerUtil.warn("process thread pool is full, reject, active={} poolSize={} corePoolSize={} maxPoolSize={} taskCount={} requestId={}",
-                    threadPoolExecutor.getActiveCount(), threadPoolExecutor.getPoolSize(),
-                    threadPoolExecutor.getCorePoolSize(), threadPoolExecutor.getMaximumPoolSize(),
-                    threadPoolExecutor.getTaskCount(), request.getRequestId());
+            LoggerUtil.warn("process thread pool is full, reject, active={} poolSize={} corePoolSize={} maxPoolSize={} taskCount={} requestId={}", threadPoolExecutor.getActiveCount(), threadPoolExecutor.getPoolSize(), threadPoolExecutor.getCorePoolSize(), threadPoolExecutor.getMaximumPoolSize(), threadPoolExecutor.getTaskCount(), request.getRequestId());
             rejectCounter.incrementAndGet();
         }
     }
@@ -163,7 +146,8 @@ public class NettyChannelHandler extends SimpleChannelHandler implements Statist
                 MotanFrameworkUtil.logEvent(response, MotanConstants.TRACE_SSEND, System.currentTimeMillis());
                 response.onFinish();
             });
-        } else { // execute the onFinish method of response if write fail
+        } else {
+            // execute the onFinish method of response if write fail
             response.onFinish();
         }
     }
@@ -178,19 +162,11 @@ public class NettyChannelHandler extends SimpleChannelHandler implements Statist
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, ExceptionEvent e) throws Exception {
-        LoggerUtil.error("NettyChannelHandler exceptionCaught: remote=" + ctx.getChannel().getRemoteAddress()
-                + " local=" + ctx.getChannel().getLocalAddress() + " event=" + e.getCause(), e.getCause());
-
-        ctx.getChannel().close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String statisticCallback() {
-        int count = rejectCounter.getAndSet(0);
-        if (count > 0) {
-            return String.format("type: motan name: reject_request_pool total_count: %s reject_count: %s", threadPoolExecutor.getPoolSize(), count);
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

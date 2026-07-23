@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.runtime;
 
 import java.util.HashMap;
@@ -26,8 +25,9 @@ import java.util.Map;
  * @date 2024/2/29.
  */
 public interface RuntimeInfo {
+
     // The value of map must be composed of nested map, list, and basic data types.
     default Map<String, Object> getRuntimeInfo() {
-        return new HashMap<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

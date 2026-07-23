@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config.springsupport;
 
 import com.weibo.api.motan.config.ProtocolConfig;
@@ -28,7 +27,6 @@ public class ProtocolConfigBean extends ProtocolConfig implements BeanNameAware 
 
     @Override
     public void setBeanName(String name) {
-        setId(name);
-        MotanNamespaceHandler.protocolDefineNames.add(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

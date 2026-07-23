@@ -13,14 +13,12 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.cluster.loadbalance;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
 import com.weibo.api.motan.rpc.Referer;
 import com.weibo.api.motan.rpc.Request;
 import com.weibo.api.motan.util.MathUtil;
-
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -32,21 +30,17 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 @SpiMeta(name = "roundrobin")
 public class RoundRobinLoadBalance<T> extends AbstractLoadBalance<T> {
+
     private final AtomicInteger idx = new AtomicInteger(0);
 
     @Override
     protected Referer<T> doSelect(Request request) {
-        List<Referer<T>> referers = getReferers();
-        Referer<T> ref = referers.get(getNextNonNegative() % referers.size());
-        if (ref.isAvailable()) {
-            return ref;
-        }
-        return selectFromRandomStart(referers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doSelectToHolder(Request request, List<Referer<T>> refersHolder) {
-        addToSelectHolderFromStart(getReferers(), refersHolder, getNextNonNegative());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // get non-negative int
@@ -56,6 +50,6 @@ public class RoundRobinLoadBalance<T> extends AbstractLoadBalance<T> {
 
     @Override
     public boolean canSelectMulti() {
-        return false; //Obtaining multiple referers may cause uneven requests
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

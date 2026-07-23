@@ -13,17 +13,14 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
 import com.weibo.api.motan.config.annotation.ConfigDesc;
-
 import java.util.Map;
 
 /**
- * 
  * protocol
- * 
+ *
  * @author fishermen
  * @version V1.0 created at: 2013-5-16
  */
@@ -42,24 +39,33 @@ public class ProtocolConfig extends AbstractConfig {
 
     // IO线程池大小
     private Integer iothreads;
+
     // 请求超时
     protected Integer requestTimeout;
+
     // client最小连接数
     protected Integer minClientConnection;
+
     // client最大连接数
     protected Integer maxClientConnection;
+
     protected Integer maxConnectionPerGroup;
+
     // 最小工作pool线程数
     protected Integer minWorkerThread;
+
     // 最大工作pool线程数
     protected Integer maxWorkerThread;
+
     // 请求响应包的最大长度限制
     protected Integer maxContentLength;
+
     // server支持的最大连接数
     protected Integer maxServerConnection;
 
     // 连接池管理方式，是否lifo
     protected Boolean poolLifo;
+
     // 是否延迟init
     protected Boolean lazyInit;
 
@@ -68,21 +74,28 @@ public class ProtocolConfig extends AbstractConfig {
 
     // 采用哪种cluster 的实现
     protected String cluster;
+
     // loadbalance 方式
     protected String loadbalance;
+
     // high available strategy
     protected String haStrategy;
+
     // server worker queue size
     protected Integer workerQueueSize;
+
     // server accept connections count
     protected Integer acceptConnections;
 
     // proxy type, like jdk or javassist
     protected String proxy;
+
     // filter, 多个filter用","分割，blank string 表示采用默认的filter配置
     protected String filter;
+
     // retry count if call failure
     protected Integer retries;
+
     // if the request is called async, a taskFuture result will be sent back.
     protected Boolean async;
 
@@ -94,218 +107,218 @@ public class ProtocolConfig extends AbstractConfig {
 
     @ConfigDesc(key = "protocol", required = true)
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSerialization() {
-        return serialization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSerialization(String serialization) {
-        this.serialization = serialization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParameters(Map<String, String> parameters) {
-        this.parameters = parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getIothreads() {
-        return iothreads;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIothreads(Integer iothreads) {
-        this.iothreads = iothreads;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCodec() {
-        return codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCodec(String codec) {
-        this.codec = codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getIsDefault() {
-        return isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIsDefault(Boolean isDefault) {
-        this.isDefault = isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRequestTimeout() {
-        return requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestTimeout(Integer requestTimeout) {
-        this.requestTimeout = requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMinClientConnection() {
-        return minClientConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMinClientConnection(Integer minClientConnection) {
-        this.minClientConnection = minClientConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxClientConnection() {
-        return maxClientConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxClientConnection(Integer maxClientConnection) {
-        this.maxClientConnection = maxClientConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxConnectionPerGroup() {
-        return maxConnectionPerGroup;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxConnectionPerGroup(Integer maxConnectionPerGroup) {
-        this.maxConnectionPerGroup = maxConnectionPerGroup;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMinWorkerThread() {
-        return minWorkerThread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMinWorkerThread(Integer minWorkerThread) {
-        this.minWorkerThread = minWorkerThread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxWorkerThread() {
-        return maxWorkerThread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxWorkerThread(Integer maxWorkerThread) {
-        this.maxWorkerThread = maxWorkerThread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxContentLength() {
-        return maxContentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxContentLength(Integer maxContentLength) {
-        this.maxContentLength = maxContentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxServerConnection() {
-        return maxServerConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxServerConnection(Integer maxServerConnection) {
-        this.maxServerConnection = maxServerConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getPoolLifo() {
-        return poolLifo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPoolLifo(Boolean poolLifo) {
-        this.poolLifo = poolLifo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getLazyInit() {
-        return lazyInit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLazyInit(Boolean lazyInit) {
-        this.lazyInit = lazyInit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEndpointFactory() {
-        return endpointFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEndpointFactory(String endpointFactory) {
-        this.endpointFactory = endpointFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCluster() {
-        return cluster;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCluster(String cluster) {
-        this.cluster = cluster;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLoadbalance() {
-        return loadbalance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLoadbalance(String loadbalance) {
-        this.loadbalance = loadbalance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHaStrategy() {
-        return haStrategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHaStrategy(String haStrategy) {
-        this.haStrategy = haStrategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getWorkerQueueSize() {
-        return workerQueueSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWorkerQueueSize(Integer workerQueueSize) {
-        this.workerQueueSize = workerQueueSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getAcceptConnections() {
-        return acceptConnections;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAcceptConnections(Integer acceptConnections) {
-        this.acceptConnections = acceptConnections;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProxy() {
-        return proxy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProxy(String proxy) {
-        this.proxy = proxy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFilter() {
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFilter(String filter) {
-        this.filter = filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRetries() {
-        return retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRetries(Integer retries) {
-        this.retries = retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAsync() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsync(Boolean async) {
-        this.async = async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefault(boolean isDefault) {
-        this.isDefault = isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean isDefault() {
-        return isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

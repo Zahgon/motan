@@ -13,14 +13,12 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.support;
 
 import com.weibo.api.motan.common.MotanConstants;
 import com.weibo.api.motan.exception.MotanFrameworkException;
 import com.weibo.api.motan.registry.NotifyListener;
 import com.weibo.api.motan.rpc.URL;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -31,6 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class DirectRegistry extends AbstractRegistry {
 
     private ConcurrentHashMap<URL, Object> subscribeUrls = new ConcurrentHashMap();
+
     private List<URL> directUrls = new ArrayList<URL>();
 
     public DirectRegistry(URL url) {
@@ -43,8 +42,7 @@ public class DirectRegistry extends AbstractRegistry {
                     parseDirectUrl(directUrl);
                 }
             } catch (Exception e) {
-                throw new MotanFrameworkException(
-                        String.format("parse direct url error, invalid direct registry address %s, address should be ip1:port1,ip2:port2 ...", address));
+                throw new MotanFrameworkException(String.format("parse direct url error, invalid direct registry address %s, address should be ip1:port1,ip2:port2 ...", address));
             }
         } else {
             registerDirectUrl(url.getHost(), url.getPort());
@@ -62,7 +60,7 @@ public class DirectRegistry extends AbstractRegistry {
     }
 
     private void registerDirectUrl(String ip, Integer port) {
-        URL url = new URL(MotanConstants.REGISTRY_PROTOCOL_DIRECT,ip,port,"");
+        URL url = new URL(MotanConstants.REGISTRY_PROTOCOL_DIRECT, ip, port, "");
         directUrls.add(url);
     }
 
@@ -71,29 +69,27 @@ public class DirectRegistry extends AbstractRegistry {
 
     @Override
     protected void doRegister(URL url) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doUnregister(URL url) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doSubscribe(URL url, NotifyListener listener) {
-        subscribeUrls.putIfAbsent(url, 1);
-        listener.notify(this.getUrl(), doDiscover(url));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doUnsubscribe(URL url, NotifyListener listener) {
-        subscribeUrls.remove(url);
-        listener.notify(this.getUrl(), doDiscover(url));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<URL> doDiscover(URL subscribeUrl) {
-        return createSubscribeUrl(subscribeUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<URL> createSubscribeUrl(URL subscribeUrl) {
@@ -110,11 +106,11 @@ public class DirectRegistry extends AbstractRegistry {
 
     @Override
     protected void doAvailable(URL url) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doUnavailable(URL url) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

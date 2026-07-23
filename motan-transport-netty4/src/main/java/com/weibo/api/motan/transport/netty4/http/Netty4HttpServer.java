@@ -34,7 +34,6 @@ import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import io.netty.handler.codec.http.*;
 import io.netty.handler.stream.ChunkedWriteHandler;
-
 import java.net.InetSocketAddress;
 
 /**
@@ -43,10 +42,15 @@ import java.net.InetSocketAddress;
  * @date 2016-5-31
  */
 public class Netty4HttpServer extends AbstractServer implements StatisticCallback {
+
     private HttpMessageHandler httpMessageHandler;
+
     private Channel channel;
+
     private EventLoopGroup bossGroup;
+
     private EventLoopGroup workerGroup;
+
     private StandardThreadExecutor standardThreadExecutor;
 
     public Netty4HttpServer(URL url, HttpMessageHandler httpMessageHandler) {
@@ -56,74 +60,7 @@ public class Netty4HttpServer extends AbstractServer implements StatisticCallbac
 
     @Override
     public synchronized boolean open() {
-        if (isAvailable()) {
-            return true;
-        }
-        if (channel != null) {
-            channel.close();
-        }
-        if (bossGroup == null) {
-            bossGroup = new NioEventLoopGroup();
-            workerGroup = new NioEventLoopGroup();
-        }
-        boolean shareChannel = url.getBooleanParameter(URLParamType.shareChannel.getName(), URLParamType.shareChannel.getBooleanValue());
-        int workerQueueSize = url.getIntParameter(URLParamType.workerQueueSize.getName(), 500);
-
-        int minWorkerThread, maxWorkerThread;
-
-        if (shareChannel) {
-            minWorkerThread = url.getIntParameter(URLParamType.minWorkerThread.getName(), MotanConstants.NETTY_SHARECHANNEL_MIN_WORKDER);
-            maxWorkerThread = url.getIntParameter(URLParamType.maxWorkerThread.getName(), MotanConstants.NETTY_SHARECHANNEL_MAX_WORKDER);
-        } else {
-            minWorkerThread =
-                    url.getIntParameter(URLParamType.minWorkerThread.getName(), MotanConstants.NETTY_NOT_SHARECHANNEL_MIN_WORKDER);
-            maxWorkerThread =
-                    url.getIntParameter(URLParamType.maxWorkerThread.getName(), MotanConstants.NETTY_NOT_SHARECHANNEL_MAX_WORKDER);
-        }
-        final int maxContentLength = url.getIntParameter(URLParamType.maxContentLength.getName(), URLParamType.maxContentLength.getIntValue());
-        standardThreadExecutor = (standardThreadExecutor != null && !standardThreadExecutor.isShutdown()) ? standardThreadExecutor
-                : new StandardThreadExecutor(minWorkerThread, maxWorkerThread, workerQueueSize, new DefaultThreadFactory("NettyServer-" + url.getServerPortStr(), true));
-        standardThreadExecutor.prestartAllCoreThreads();
-
-        ServerBootstrap b = new ServerBootstrap();
-        b.group(bossGroup, workerGroup).channel(NioServerSocketChannel.class).childHandler(new ChannelInitializer<SocketChannel>() {
-            @Override
-            public void initChannel(SocketChannel ch) {
-                ch.pipeline().addLast("http-decoder", new HttpRequestDecoder());
-                ch.pipeline().addLast("http-aggregator", new HttpObjectAggregator(maxContentLength));
-                ch.pipeline().addLast("http-encoder", new HttpResponseEncoder());
-                ch.pipeline().addLast("http-chunked", new ChunkedWriteHandler());
-                ch.pipeline().addLast("serverHandler", new SimpleChannelInboundHandler<FullHttpRequest>() {
-                    protected void channelRead0(final ChannelHandlerContext ctx, final FullHttpRequest httpRequest) {
-                        httpRequest.content().retain();
-                        try {
-                            standardThreadExecutor.execute(() -> processHttpRequest(ctx, httpRequest));
-                        } catch (Exception e) {
-                            LoggerUtil.error("request is rejected by threadPool!", e);
-                            httpRequest.content().release();
-                            sendResponse(ctx, NettyHttpUtil.buildErrorResponse("request is rejected by thread pool!"));
-                        }
-                    }
-                });
-            }
-        }).option(ChannelOption.SO_BACKLOG, 1024).childOption(ChannelOption.SO_KEEPALIVE, false);
-
-        ChannelFuture f;
-        try {
-            f = b.bind(url.getPort()).sync();
-            channel = f.channel();
-        } catch (InterruptedException e) {
-            LoggerUtil.error("init http server fail.", e);
-            return false;
-        }
-        setLocalAddress((InetSocketAddress) channel.localAddress());
-        if (url.getPort() == 0) {
-            url.setPort(getLocalAddress().getPort());
-        }
-        state = ChannelState.ALIVE;
-        StatsUtil.registryStatisticCallback(this);
-        LoggerUtil.info("Netty4HttpServer ServerChannel finish Open: url=" + url);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void processHttpRequest(ChannelHandlerContext ctx, FullHttpRequest httpRequest) {
@@ -158,69 +95,41 @@ public class Netty4HttpServer extends AbstractServer implements StatisticCallbac
 
     @Override
     public void close() {
-        close(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAvailable() {
-        return state.isAliveState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBound() {
-        return channel != null && channel.isActive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response request(Request request) throws TransportException {
-        throw new MotanFrameworkException("Netty4HttpServer request(Request request) method unSupport: url: " + url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void close(int timeout) {
-        if (state.isCloseState()) {
-            LoggerUtil.info("Netty4HttpServer close fail: already close, url={}", url.getUri());
-            return;
-        }
-
-        if (state.isUnInitState()) {
-            LoggerUtil.info("Netty4HttpServer close Fail: don't need to close because node is unInit state: url={}",
-                    url.getUri());
-            return;
-        }
-        if (channel != null) {
-            channel.close();
-        }
-        if (bossGroup != null) {
-            bossGroup.shutdownGracefully();
-        }
-        if (workerGroup != null) {
-            workerGroup.shutdownGracefully();
-        }
-        if (standardThreadExecutor != null) {
-            standardThreadExecutor.shutdownNow();
-        }
-        workerGroup = null;
-        bossGroup = null;
-        standardThreadExecutor = null;
-        channel = null;
-        state = ChannelState.CLOSE;
-        StatsUtil.unRegistryStatisticCallback(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() {
-        return state.isCloseState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String statisticCallback() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

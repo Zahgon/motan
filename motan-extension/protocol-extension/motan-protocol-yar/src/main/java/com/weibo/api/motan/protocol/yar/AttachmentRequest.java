@@ -14,18 +14,16 @@
 package com.weibo.api.motan.protocol.yar;
 
 import java.util.Map;
-
 import com.weibo.yar.YarRequest;
 
 /**
- * 
  * @Description YarRequest with attachments. rpc attachments such as auth，application can pass with
  *              this class.
  * @author zhanglei
  * @date 2016-7-26
- *
  */
 public class AttachmentRequest extends YarRequest {
+
     private Map<String, String> attachments;
 
     public AttachmentRequest(String packagerName, String methodName, Object[] parameters) {
@@ -46,11 +44,10 @@ public class AttachmentRequest extends YarRequest {
     }
 
     public Map<String, String> getAttachments() {
-        return attachments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttachments(Map<String, String> attachments) {
-        this.attachments = attachments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

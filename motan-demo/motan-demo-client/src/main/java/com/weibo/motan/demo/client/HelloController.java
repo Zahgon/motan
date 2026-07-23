@@ -16,7 +16,6 @@ package com.weibo.motan.demo.client;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.weibo.api.motan.config.springsupport.annotation.MotanReferer;
 import com.weibo.motan.demo.service.MotanDemoService;
 
@@ -29,7 +28,6 @@ public class HelloController {
     @RequestMapping("/")
     @ResponseBody
     public String home() {
-        String result = service.hello("test");
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

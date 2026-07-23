@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport;
 
 import com.weibo.api.motan.codec.Codec;
@@ -23,7 +22,6 @@ import com.weibo.api.motan.core.extension.ExtensionLoader;
 import com.weibo.api.motan.exception.MotanFrameworkException;
 import com.weibo.api.motan.rpc.URL;
 import com.weibo.api.motan.runtime.RuntimeInfoKeys;
-
 import java.net.InetSocketAddress;
 import java.util.Collection;
 import java.util.HashMap;
@@ -34,67 +32,63 @@ import java.util.Map;
  * @version 创建时间：2013-5-21
  */
 public abstract class AbstractServer implements Server {
+
     protected InetSocketAddress localAddress;
+
     protected InetSocketAddress remoteAddress;
 
     protected URL url;
+
     protected Codec codec;
 
     protected volatile ChannelState state = ChannelState.UNINIT;
-
 
     public AbstractServer() {
     }
 
     public AbstractServer(URL url) {
         this.url = url;
-        this.codec =
-                ExtensionLoader.getExtensionLoader(Codec.class).getExtension(
-                        url.getParameter(URLParamType.codec.getName(), URLParamType.codec.getValue()));
+        this.codec = ExtensionLoader.getExtensionLoader(Codec.class).getExtension(url.getParameter(URLParamType.codec.getName(), URLParamType.codec.getValue()));
     }
 
     @Override
     public InetSocketAddress getLocalAddress() {
-        return localAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getRemoteAddress() {
-        return remoteAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalAddress(InetSocketAddress localAddress) {
-        this.localAddress = localAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRemoteAddress(InetSocketAddress remoteAddress) {
-        this.remoteAddress = remoteAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<Channel> getChannels() {
-        throw new MotanFrameworkException(this.getClass().getName() + " getChannels() method unSupport " + url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Channel getChannel(InetSocketAddress remoteAddress) {
-        throw new MotanFrameworkException(this.getClass().getName() + " getChannel(InetSocketAddress) method unSupport " + url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUrl(URL url) {
-        this.url = url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCodec(Codec codec) {
-        this.codec = codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getRuntimeInfo() {
-        Map<String, Object> infos = new HashMap<>();
-        infos.put(RuntimeInfoKeys.URL_KEY, url.toFullStr());
-        infos.put(RuntimeInfoKeys.CODEC_KEY, codec.getClass().getSimpleName());
-        infos.put(RuntimeInfoKeys.STATE_KEY, state.name());
-        return infos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

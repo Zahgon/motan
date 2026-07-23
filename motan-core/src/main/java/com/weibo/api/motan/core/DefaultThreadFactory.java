@@ -13,26 +13,28 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.core;
 
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import com.weibo.api.motan.common.MotanConstants;
 
 /**
- * 
  * @author maijunsheng
  * @version 创建时间：2013-6-6
- * 
  */
 public class DefaultThreadFactory implements ThreadFactory {
+
     private static final AtomicInteger poolNumber = new AtomicInteger(1);
+
     private final ThreadGroup threadGroup;
+
     private final AtomicInteger currentThreadNumber = new AtomicInteger(1);
+
     private final String namePrefix;
+
     private int priority = Thread.NORM_PRIORITY;
+
     private boolean isDaemon = false;
 
     public DefaultThreadFactory() {
@@ -57,9 +59,6 @@ public class DefaultThreadFactory implements ThreadFactory {
 
     @Override
     public Thread newThread(Runnable r) {
-        Thread thread = new Thread(threadGroup, r, namePrefix + currentThreadNumber.getAndIncrement(), 0);
-        thread.setDaemon(isDaemon);
-        thread.setPriority(priority);
-        return thread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,21 +13,20 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.exception;
 
 import com.weibo.api.motan.rpc.RpcContext;
 
-
 /**
  * @author maijunsheng
  * @version 创建时间：2013-5-30
- * 
  */
 public abstract class MotanAbstractException extends RuntimeException {
+
     private static final long serialVersionUID = -8742311167276890503L;
 
     protected MotanErrorMsg motanErrorMsg = MotanErrorMsgConstant.FRAMEWORK_DEFAULT_ERROR;
+
     protected String errorMsg = null;
 
     public MotanAbstractException() {
@@ -80,36 +79,22 @@ public abstract class MotanAbstractException extends RuntimeException {
 
     @Override
     public String getMessage() {
-        String message = getOriginMessage();
-
-        return "error_message: " + message + ", status: " + motanErrorMsg.getStatus() + ", error_code: " + motanErrorMsg.getErrorCode()
-                + ",r=" + RpcContext.getContext().getRequestId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String getOriginMessage(){
-        if (motanErrorMsg == null) {
-            return super.getMessage();
-        }
-
-        String message;
-
-        if (errorMsg != null && !"".equals(errorMsg)) {
-            message = errorMsg;
-        } else {
-            message = motanErrorMsg.getMessage();
-        }
-        return message;
+    public String getOriginMessage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getStatus() {
-        return motanErrorMsg != null ? motanErrorMsg.getStatus() : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getErrorCode() {
-        return motanErrorMsg != null ? motanErrorMsg.getErrorCode() : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MotanErrorMsg getMotanErrorMsg() {
-        return motanErrorMsg;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

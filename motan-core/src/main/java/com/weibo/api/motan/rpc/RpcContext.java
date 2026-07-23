@@ -13,11 +13,9 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.rpc;
 
 import com.weibo.api.motan.common.URLParamType;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,121 +25,99 @@ import java.util.Map;
  * @author maijunsheng
  */
 public class RpcContext {
+
     private static final ThreadLocal<RpcContext> LOCAL_CONTEXT = new ThreadLocal<RpcContext>() {
+
         @Override
         protected RpcContext initialValue() {
-            return new RpcContext();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     private Map<Object, Object> attributes = new HashMap<Object, Object>();
-    private Map<String, String> attachments = new HashMap<String, String>();// attachment in rpc context. not same with request's attachments
+
+    // attachment in rpc context. not same with request's attachments
+    private Map<String, String> attachments = new HashMap<String, String>();
+
     private Request request;
+
     private Response response;
+
     private String clientRequestId = null;
 
     public static RpcContext getContext() {
-        return LOCAL_CONTEXT.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * init new rpcContext with request
-     *
-     * @param request
-     * @return
-     */
     public static RpcContext init(Request request) {
-        RpcContext context = new RpcContext();
-        if (request != null) {
-            context.setRequest(request);
-            context.setClientRequestId(request.getAttachments().get(URLParamType.requestIdFromClient.getName()));
-        }
-        LOCAL_CONTEXT.set(context);
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static RpcContext init() {
-        RpcContext context = new RpcContext();
-        LOCAL_CONTEXT.set(context);
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void destroy() {
-        LOCAL_CONTEXT.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * clientRequestId > request.id
-     *
-     * @return
-     */
     public String getRequestId() {
-        if (clientRequestId != null) {
-            return clientRequestId;
-        } else {
-            return request == null ? null : String.valueOf(request.getRequestId());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putAttribute(Object key, Object value) {
-        attributes.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getAttribute(Object key) {
-        return attributes.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeAttribute(Object key) {
-        attributes.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Object, Object> getAttributes() {
-        return attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRpcAttachment(String key, String value) {
-        attachments.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * get attachments from rpccontext only. not from request or response
-     *
-     * @param key
-     * @return
-     */
     public String getRpcAttachment(String key) {
-        return attachments.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeRpcAttachment(String key) {
-        attachments.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getRpcAttachments() {
-        return attachments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Request getRequest() {
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequest(Request request) {
-        this.request = request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Response getResponse() {
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResponse(Response response) {
-        this.response = response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClientRequestId() {
-        return clientRequestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClientRequestId(String clientRequestId) {
-        this.clientRequestId = clientRequestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

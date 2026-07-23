@@ -22,9 +22,9 @@ import org.jboss.resteasy.spi.ResteasyDeployment;
  * 内嵌resteasy server
  *
  * @author zhouhaocheng
- *
  */
 public class EmbedRestServer implements RestServer {
+
     private EmbeddedJaxrsServer server;
 
     public EmbedRestServer(EmbeddedJaxrsServer server) {
@@ -33,16 +33,15 @@ public class EmbedRestServer implements RestServer {
 
     @Override
     public ResteasyDeployment getDeployment() {
-        return server.getDeployment();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        server.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void stop() {
-        server.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

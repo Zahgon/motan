@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.support;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -25,7 +24,6 @@ import com.weibo.api.motan.runtime.RuntimeInfoKeys;
 import com.weibo.api.motan.util.ConcurrentHashSet;
 import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanSwitcherUtil;
-
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
@@ -41,13 +39,14 @@ import java.util.stream.Collectors;
  * @author fishermen
  * @version V1.0 created at: 2013-5-28
  */
-
 public abstract class AbstractRegistry implements Registry {
 
     private ConcurrentHashMap<URL, Map<String, List<URL>>> subscribedCategoryResponses = new ConcurrentHashMap<>();
 
     private URL registryUrl;
+
     private Set<URL> registeredServiceUrls = new ConcurrentHashSet<>();
+
     protected String registryClassName = this.getClass().getSimpleName();
 
     public AbstractRegistry(URL url) {
@@ -67,151 +66,56 @@ public abstract class AbstractRegistry implements Registry {
 
     @Override
     public void register(URL url) {
-        if (url == null) {
-            LoggerUtil.warn("[{}] register with malformed param, url is null", registryClassName);
-            return;
-        }
-        LoggerUtil.info("[{}] Url ({}) will register to Registry [{}]", registryClassName, url, registryUrl.getIdentity());
-        doRegister(removeUnnecessaryParams(url.createCopy()));
-        registeredServiceUrls.add(url);
-        // available if heartbeat switcher already open
-        if (MotanSwitcherUtil.isOpen(MotanConstants.REGISTRY_HEARTBEAT_SWITCHER)) {
-            available(url);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregister(URL url) {
-        if (url == null) {
-            LoggerUtil.warn("[{}] unregister with malformed param, url is null", registryClassName);
-            return;
-        }
-        LoggerUtil.info("[{}] Url ({}) will unregister to Registry [{}]", registryClassName, url, registryUrl.getIdentity());
-        doUnregister(removeUnnecessaryParams(url.createCopy()));
-        registeredServiceUrls.remove(url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void subscribe(URL url, NotifyListener listener) {
-        if (url == null || listener == null) {
-            LoggerUtil.warn("[{}] subscribe with malformed param, url:{}, listener:{}", registryClassName, url, listener);
-            return;
-        }
-        LoggerUtil.info("[{}] Listener ({}) will subscribe to url ({}) in Registry [{}]", registryClassName, listener, url,
-                registryUrl.getIdentity());
-        doSubscribe(url.createCopy(), listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unsubscribe(URL url, NotifyListener listener) {
-        if (url == null || listener == null) {
-            LoggerUtil.warn("[{}] unsubscribe with malformed param, url:{}, listener:{}", registryClassName, url, listener);
-            return;
-        }
-        LoggerUtil.info("[{}] Listener ({}) will unsubscribe from url ({}) in Registry [{}]", registryClassName, listener, url,
-                registryUrl.getIdentity());
-        doUnsubscribe(url.createCopy(), listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public List<URL> discover(URL url) {
-        if (url == null) {
-            LoggerUtil.warn("[{}] discover with malformed param, refUrl is null", registryClassName);
-            return Collections.EMPTY_LIST;
-        }
-        url = url.createCopy();
-        List<URL> results = new ArrayList<>();
-
-        Map<String, List<URL>> categoryUrls = subscribedCategoryResponses.get(url);
-        if (categoryUrls != null && !categoryUrls.isEmpty()) {
-            for (List<URL> urls : categoryUrls.values()) {
-                for (URL tempUrl : urls) {
-                    results.add(tempUrl.createCopy());
-                }
-            }
-        } else {
-            List<URL> urlsDiscovered = doDiscover(url);
-            if (urlsDiscovered != null) {
-                for (URL u : urlsDiscovered) {
-                    results.add(u.createCopy());
-                }
-            }
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getUrl() {
-        return registryUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<URL> getRegisteredServiceUrls() {
-        return registeredServiceUrls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void available(URL url) {
-        LoggerUtil.info("[{}] Url ({}) will set to available to Registry [{}]", registryClassName, url, registryUrl.getIdentity());
-        if (url != null) {
-            doAvailable(removeUnnecessaryParams(url.createCopy()));
-        } else {
-            doAvailable(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unavailable(URL url) {
-        LoggerUtil.info("[{}] Url ({}) will set to unavailable to Registry [{}]", registryClassName, url, registryUrl.getIdentity());
-        if (url != null) {
-            doUnavailable(removeUnnecessaryParams(url.createCopy()));
-        } else {
-            doUnavailable(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<URL> getCachedUrls(URL url) {
-        Map<String, List<URL>> rsUrls = subscribedCategoryResponses.get(url);
-        if (rsUrls == null || rsUrls.isEmpty()) {
-            return null;
-        }
-
-        List<URL> urls = new ArrayList<>();
-        for (List<URL> us : rsUrls.values()) {
-            for (URL tempUrl : us) {
-                urls.add(tempUrl.createCopy());
-            }
-        }
-        return urls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void notify(URL refUrl, NotifyListener listener, List<URL> urls) {
-        if (listener == null || urls == null) {
-            return;
-        }
-        Map<String, List<URL>> nodeTypeUrlsInRs = new HashMap<>();
-        for (URL surl : urls) {
-            String nodeType = surl.getParameter(URLParamType.nodeType.getName(), URLParamType.nodeType.getValue());
-            List<URL> oneNodeTypeUrls = nodeTypeUrlsInRs.get(nodeType);
-            if (oneNodeTypeUrls == null) {
-                nodeTypeUrlsInRs.put(nodeType, new ArrayList<>());
-                oneNodeTypeUrls = nodeTypeUrlsInRs.get(nodeType);
-            }
-            oneNodeTypeUrls.add(surl);
-        }
-        Map<String, List<URL>> curls = subscribedCategoryResponses.get(refUrl);
-        if (curls == null) {
-            subscribedCategoryResponses.putIfAbsent(refUrl, new ConcurrentHashMap<>());
-            curls = subscribedCategoryResponses.get(refUrl);
-        }
-
-        // refresh local urls cache
-        curls.putAll(nodeTypeUrlsInRs);
-
-        for (List<URL> us : nodeTypeUrlsInRs.values()) {
-            listener.notify(getUrl(), us);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,13 +145,6 @@ public abstract class AbstractRegistry implements Registry {
 
     @Override
     public Map<String, Object> getRuntimeInfo() {
-        Map<String, Object> infos = new HashMap<>();
-        infos.put(RuntimeInfoKeys.REGISTERED_SERVICE_URLS_KEY, registeredServiceUrls.stream().map(URL::getIdentity).collect(Collectors.toList()));
-        Map<String, List<String>> subscribedInfos = new HashMap<>();
-        for (Map.Entry<URL, Map<String, List<URL>>> entry : subscribedCategoryResponses.entrySet()) {
-            subscribedInfos.put(entry.getKey().getIdentity(), entry.getValue().values().stream().flatMap(List::stream).map(URL::toTinyString).collect(Collectors.toList()));
-        }
-        infos.put(RuntimeInfoKeys.SUBSCRIBED_SERVICE_URLS_KEY, subscribedInfos);
-        return infos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

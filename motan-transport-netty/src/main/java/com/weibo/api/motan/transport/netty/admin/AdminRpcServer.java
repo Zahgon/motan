@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.transport.netty.admin;
 
 import com.weibo.api.motan.admin.AbstractAdminServer;
@@ -29,6 +28,7 @@ import com.weibo.api.motan.transport.netty.NettyServer;
  * @date 2023/11/29.
  */
 public class AdminRpcServer extends AbstractAdminServer {
+
     private final NettyServer server;
 
     public AdminRpcServer(URL url, AdminHandler adminHandler) {
@@ -40,11 +40,11 @@ public class AdminRpcServer extends AbstractAdminServer {
 
     @Override
     public boolean open() {
-        return server.open();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        server.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

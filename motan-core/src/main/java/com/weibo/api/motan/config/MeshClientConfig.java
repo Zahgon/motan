@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.config;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -25,7 +24,6 @@ import com.weibo.api.motan.runtime.GlobalRuntime;
 import com.weibo.api.motan.transport.DefaultMeshClient;
 import com.weibo.api.motan.transport.MeshClient;
 import com.weibo.api.motan.util.LoggerUtil;
-
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -34,226 +32,219 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @date 2022/12/23.
  */
 public class MeshClientConfig extends AbstractConfig {
+
     // ---------- configuration items ------------
     // mesh proxy port
     protected Integer port;
+
     // mesh management port
     protected Integer mport;
+
     // mesh host ip
     protected String host;
+
     // default application for all services
     protected String application;
+
     protected Integer minClientConnection;
+
     protected Integer maxClientConnection;
+
     protected String serialization;
+
     protected Integer connectTimeout;
+
     protected Integer requestTimeout;
+
     // the maximum length limit of the request or response packet
     protected Integer maxContentLength;
+
     // the filters decorated on the mesh client
     protected String filter;
+
     protected String accessLog;
+
     // min gzip size
     protected Integer mingzSize;
+
     // specify the endpoint used, such as using unix socket
     protected String endpointFactory;
+
     // specify motan protocol codec (such as 'motan' using the motan1 protocol)
     protected String codec;
+
     protected String check;
+
     protected Boolean asyncInitConnection;
+
     protected Integer fusingThreshold;
 
     // ---------- internal variable ------------
     protected MeshClient meshClient;
+
     protected URL url;
+
     protected AtomicBoolean initialized = new AtomicBoolean(false);
 
     public MeshClient getMeshClient() {
-        if (meshClient == null) {
-            initMeshClient();
-        }
-        return meshClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected synchronized void initMeshClient() {
-        if (initialized.get()) {
-            return;
-        }
-        buildMeshClientUrl();
-        DefaultMeshClient defaultMeshClient = new DefaultMeshClient(url);
-        try {
-            defaultMeshClient.init();
-        } catch (Exception e) {
-            LoggerUtil.error("mesh client init fail. url:" + url.toFullStr(), e);
-            boolean check = Boolean.parseBoolean(url.getParameter(URLParamType.check.getName(), URLParamType.check.getValue()));
-            if (check) {
-                throw e;
-            }
-        }
-        meshClient = defaultMeshClient;
-        GlobalRuntime.addMeshClient(meshClient.getUrl().getIdentity(), meshClient);
-        initialized.set(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected synchronized void destroy() throws Exception {
-        if (meshClient != null) {
-            GlobalRuntime.removeMeshClient(meshClient.getUrl().getIdentity());
-            meshClient.destroy();
-            meshClient = null;
-        }
-        initialized.set(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void buildMeshClientUrl() {
         Map<String, String> params = DefaultMeshClient.getDefaultParams();
         appendConfigParams(params);
-        url = new URL(params.get(URLParamType.protocol.getName()),
-                host == null ? MotanConstants.MESH_DEFAULT_HOST : host,
-                port == null ? MotanConstants.MESH_DEFAULT_PORT : port,
-                MeshClient.class.getName(), params);
+        url = new URL(params.get(URLParamType.protocol.getName()), host == null ? MotanConstants.MESH_DEFAULT_HOST : host, port == null ? MotanConstants.MESH_DEFAULT_PORT : port, MeshClient.class.getName(), params);
     }
 
     public Integer getPort() {
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPort(Integer port) {
-        this.port = port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMport() {
-        return mport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMport(Integer mport) {
-        this.mport = mport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHost() {
-        return host;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHost(String host) {
-        this.host = host;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getApplication() {
-        return application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setApplication(String application) {
-        this.application = application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMinClientConnection() {
-        return minClientConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMinClientConnection(Integer minClientConnection) {
-        this.minClientConnection = minClientConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxClientConnection() {
-        return maxClientConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxClientConnection(Integer maxClientConnection) {
-        this.maxClientConnection = maxClientConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSerialization() {
-        return serialization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSerialization(String serialization) {
-        this.serialization = serialization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getConnectTimeout() {
-        return connectTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectTimeout(Integer connectTimeout) {
-        this.connectTimeout = connectTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRequestTimeout() {
-        return requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestTimeout(Integer requestTimeout) {
-        this.requestTimeout = requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxContentLength() {
-        return maxContentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxContentLength(Integer maxContentLength) {
-        this.maxContentLength = maxContentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFilter() {
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFilter(String filter) {
-        this.filter = filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAccessLog() {
-        return accessLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAccessLog(String accessLog) {
-        this.accessLog = accessLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMingzSize() {
-        return mingzSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMingzSize(Integer mingzSize) {
-        this.mingzSize = mingzSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEndpointFactory() {
-        return endpointFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEndpointFactory(String endpointFactory) {
-        this.endpointFactory = endpointFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCodec() {
-        return codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCodec(String codec) {
-        this.codec = codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCheck() {
-        return check;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCheck(String check) {
-        this.check = check;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAsyncInitConnection() {
-        return asyncInitConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsyncInitConnection(Boolean asyncInitConnection) {
-        this.asyncInitConnection = asyncInitConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getFusingThreshold() {
-        return fusingThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFusingThreshold(Integer fusingThreshold) {
-        this.fusingThreshold = fusingThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,11 +13,9 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.rpc;
 
 import com.weibo.api.motan.protocol.rpc.RpcProtocolVersion;
-
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.HashMap;
@@ -34,115 +32,121 @@ public class DefaultRequest implements Request, Traceable, Serializable {
     private static final long serialVersionUID = 1168814620391610215L;
 
     private String interfaceName;
+
     private String methodName;
+
     private String paramtersDesc;
+
     private Object[] arguments;
+
     private Map<String, String> attachments;
+
     private int retries = 0;
+
     private long requestId;
+
     private byte rpcProtocolVersion = RpcProtocolVersion.VERSION_1.getVersion();
-    private int serializeNumber = 0;// default serialization is hession2
+
+    // default serialization is hession2
+    private int serializeNumber = 0;
+
     private TraceableContext traceableContext = new TraceableContext();
 
     @Override
     public String getInterfaceName() {
-        return interfaceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInterfaceName(String interfaceName) {
-        this.interfaceName = interfaceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMethodName() {
-        return methodName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethodName(String methodName) {
-        this.methodName = methodName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParamtersDesc() {
-        return paramtersDesc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParamtersDesc(String paramtersDesc) {
-        this.paramtersDesc = paramtersDesc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setArguments(Object[] arguments) {
-        this.arguments = arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, String> getAttachments() {
-        return attachments != null ? attachments : Collections.<String, String>emptyMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttachments(Map<String, String> attachments) {
-        this.attachments = attachments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAttachment(String key, String value) {
-        if (this.attachments == null) {
-            this.attachments = new HashMap<>();
-        }
-
-        this.attachments.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getRequestId() {
-        return requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestId(long requestId) {
-        this.requestId = requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return interfaceName + "." + methodName + "(" + paramtersDesc + ") requestId=" + requestId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getRetries() {
-        return retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setRetries(int retries) {
-        this.retries = retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getRpcProtocolVersion() {
-        return rpcProtocolVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setRpcProtocolVersion(byte rpcProtocolVersion) {
-        this.rpcProtocolVersion = rpcProtocolVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSerializeNumber(int number) {
-        this.serializeNumber = number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSerializeNumber() {
-        return serializeNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TraceableContext getTraceableContext() {
-        return traceableContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

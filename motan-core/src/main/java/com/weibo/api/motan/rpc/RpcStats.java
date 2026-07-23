@@ -13,12 +13,10 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.rpc;
 
 import com.weibo.api.motan.closable.Closable;
 import com.weibo.api.motan.closable.ShutDownHook;
-
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -26,64 +24,45 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * 
  * rpc call statistic.
  *
  * @author fishermen
  * @version V1.0 created at: 2013-5-23
  */
-
 public class RpcStats {
 
     private static final String SEPERATOR_METHOD_AND_PARAM = "|";
 
     private static ConcurrentHashMap<String, StatInfo> serviceStat = new ConcurrentHashMap<String, RpcStats.StatInfo>();
-    private static ConcurrentHashMap<String, ConcurrentHashMap<String, StatInfo>> methodStat =
-            new ConcurrentHashMap<String, ConcurrentHashMap<String, StatInfo>>();
+
+    private static ConcurrentHashMap<String, ConcurrentHashMap<String, StatInfo>> methodStat = new ConcurrentHashMap<String, ConcurrentHashMap<String, StatInfo>>();
 
     private static ScheduledExecutorService scheduledExecutor = Executors.newScheduledThreadPool(1);
-    static{
+
+    static {
         ShutDownHook.registerShutdownHook(new Closable() {
+
             @Override
             public void close() {
-                if(!scheduledExecutor.isShutdown()){
-                    scheduledExecutor.shutdown();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
-    /**
-     * call before invoke the request
-     * 
-     * @param url
-     * @param request
-     */
+
     public static void beforeCall(URL url, Request request) {
-        String uri = url.getUri();
-        onBeforeCall(getServiceStat(uri));
-        onBeforeCall(getMethodStat(uri, request.getMethodName(), request.getParamtersDesc()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * call after invoke the request
-     * 
-     * @param url
-     * @param request
-     * @param success
-     * @param procTimeMills
-     */
     public static void afterCall(URL url, Request request, boolean success, long procTimeMills) {
-        String uri = url.getUri();
-        onAfterCall(getServiceStat(uri), success, procTimeMills);
-        onAfterCall(getMethodStat(uri, request.getMethodName(), request.getParamtersDesc()), success, procTimeMills);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static StatInfo getServiceStat(URL url) {
-        return getServiceStat(url.getUri());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static StatInfo getMethodStat(URL url, Request request) {
-        return getMethodStat(url.getUri(), request.getMethodName(), request.getParamtersDesc());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static StatInfo getServiceStat(String uri) {
@@ -103,7 +82,6 @@ public class RpcStats {
             methodStat.putIfAbsent(uri, sstats);
             sstats = methodStat.get(uri);
         }
-
         String methodNameAndParams = methodName + SEPERATOR_METHOD_AND_PARAM + methodParaDesc;
         StatInfo mstat = sstats.get(methodNameAndParams);
         if (mstat == null) {
@@ -128,7 +106,6 @@ public class RpcStats {
     }
 
     private static void startCleaner() {
-
     }
 
     private static void cleanLatestStat() {
@@ -138,39 +115,43 @@ public class RpcStats {
         for (StatInfo si : serviceStat.values()) {
             si.resetLatestStat();
         }
-
     }
 
     public static class StatInfo {
 
         private AtomicInteger activeCount = new AtomicInteger();
+
         private AtomicLong failCount = new AtomicLong();
+
         private CountTime totalCountTime = new CountTime();
+
         private CountTime latestCountTime = new CountTime();
 
         public int getActiveCount() {
-            return activeCount.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getFailCount() {
-            return failCount.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CountTime getTotalCountTime() {
-            return totalCountTime;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CountTime getLatestCountTime() {
-            return latestCountTime;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void resetLatestStat() {
-            latestCountTime.reset();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class CountTime {
+
         private AtomicLong count;
+
         private AtomicLong timeMills;
 
         public CountTime() {
@@ -184,15 +165,11 @@ public class RpcStats {
         }
 
         public long getCount() {
-            return count.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void reset() {
-            count.set(0);
-            timeMills.set(0);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
-
 }

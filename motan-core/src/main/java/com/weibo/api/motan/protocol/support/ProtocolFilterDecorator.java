@@ -11,7 +11,6 @@
  * or implied. See the License for the specific language governing permissions and limitations under
  * the License.
  */
-
 package com.weibo.api.motan.protocol.support;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -31,10 +30,8 @@ import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MotanGlobalConfigUtil;
 import com.weibo.api.motan.util.StringTools;
 import org.apache.commons.lang3.StringUtils;
-
 import java.lang.reflect.Method;
 import java.util.*;
-
 import static com.weibo.api.motan.common.MotanConstants.DISABLE_FILTER_PREFIX;
 
 /**
@@ -43,36 +40,34 @@ import static com.weibo.api.motan.common.MotanConstants.DISABLE_FILTER_PREFIX;
  * @author fishermen
  * @version V1.0 created at: 2013-5-30
  */
-
 public class ProtocolFilterDecorator implements Protocol {
 
     private Protocol protocol;
 
     public ProtocolFilterDecorator(Protocol protocol) {
         if (protocol == null) {
-            throw new MotanFrameworkException("Protocol is null when construct ProtocolFilterDecorator",
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
+            throw new MotanFrameworkException("Protocol is null when construct ProtocolFilterDecorator", MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
         }
         this.protocol = protocol;
     }
 
     @Override
     public <T> Exporter<T> export(Provider<T> provider, URL url) {
-        return protocol.export(decorateWithFilter(provider, url), url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Referer<T> refer(Class<T> clz, URL url, URL serviceUrl) {
-        return decorateWithFilter(protocol.refer(clz, url, serviceUrl), url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
-        protocol.destroy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> Referer<T> decorateRefererFilter(Referer<T> referer, URL url) {
-        return decorateWithFilter(referer, url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> Referer<T> decorateWithFilter(Referer<T> referer, URL url) {
@@ -85,59 +80,55 @@ public class ProtocolFilterDecorator implements Protocol {
             }
             final Referer<T> lr = lastRef;
             lastRef = new Referer<T>() {
+
                 @Override
                 public Response call(Request request) {
-                    Activation activation = f.getClass().getAnnotation(Activation.class);
-                    if (activation != null && !activation.retry() && request.getRetries() != 0) {
-                        return lr.call(request);
-                    }
-                    return f.filter(lr, request);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public String desc() {
-                    return lr.desc();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void destroy() {
-                    lr.destroy();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Class<T> getInterface() {
-                    return lr.getInterface();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public URL getUrl() {
-                    return lr.getUrl();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void init() {
-                    lr.init();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isAvailable() {
-                    return lr.isAvailable();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public int activeRefererCount() {
-                    return lr.activeRefererCount();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
 
                 @Override
                 public URL getServiceUrl() {
-                    return lr.getServiceUrl();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Map<String, Object> getRuntimeInfo() {
-                    return addFilterRuntimeInfo(lr.getRuntimeInfo(), f);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             };
         }
@@ -157,54 +148,55 @@ public class ProtocolFilterDecorator implements Protocol {
             }
             final Provider<T> lp = lastProvider;
             lastProvider = new Provider<T>() {
+
                 @Override
                 public Response call(Request request) {
-                    return f.filter(lp, request);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public String desc() {
-                    return lp.desc();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void destroy() {
-                    lp.destroy();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Class<T> getInterface() {
-                    return lp.getInterface();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Method lookupMethod(String methodName, String methodDesc) {
-                    return lp.lookupMethod(methodName, methodDesc);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public URL getUrl() {
-                    return lp.getUrl();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void init() {
-                    lp.init();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isAvailable() {
-                    return lp.isAvailable();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public T getImpl() {
-                    return provider.getImpl();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Map<String, Object> getRuntimeInfo() {
-                    return addFilterRuntimeInfo(lp.getRuntimeInfo(), f);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             };
         }
@@ -228,61 +220,7 @@ public class ProtocolFilterDecorator implements Protocol {
         return baseRuntimeInfo;
     }
 
-    /**
-     * <pre>
-     * 获取方式：
-     * 1）先获取默认的filter列表；
-     * 2）根据filter配置获取新的filters，并和默认的filter列表合并；
-     * 3）如果filter配置中有'-'开头的filter name，表示disable某个filter，对应的filter不会装配
-     * </pre>
-     *
-     * @param url url
-     * @param key filter extension type.
-     * @return filter list
-     */
     protected List<Filter> getFilters(URL url, String key) {
-        // load default filters
-        List<Filter> filters = new ArrayList<>();
-        List<Filter> defaultFilters = ExtensionLoader.getExtensionLoader(Filter.class).getExtensions(key);
-        if (defaultFilters != null && !defaultFilters.isEmpty()) {
-            filters.addAll(defaultFilters);
-        }
-
-        // add filters from "filter" config, env, global config
-        String filterStr = StringTools.joinNotBlank(MotanConstants.COMMA_SEPARATOR,
-                url.getParameter(URLParamType.filter.getName()),
-                System.getenv(MotanConstants.ENV_GLOBAL_FILTERS),
-                MotanGlobalConfigUtil.getConfig(MotanConstants.ENV_GLOBAL_FILTERS));
-
-        if (StringUtils.isNotBlank(filterStr)) {
-            HashSet<String> removedFilters = new HashSet<>();
-            Set<String> filterNames = StringTools.splitSet(filterStr, MotanConstants.COMMA_SEPARATOR);
-            for (String fn : filterNames) {
-                if (fn.startsWith(DISABLE_FILTER_PREFIX)) { // disable filter
-                    if (fn.length() > DISABLE_FILTER_PREFIX.length()) {
-                        removedFilters.add(fn.substring(DISABLE_FILTER_PREFIX.length()).trim());
-                    }
-                } else {
-                    Filter extFilter = ExtensionLoader.getExtensionLoader(Filter.class).getExtension(fn, false);
-                    if (extFilter == null) {
-                        LoggerUtil.warn("filter extension not found. filer name: " + fn);
-                        continue;
-                    }
-                    filters.add(extFilter);
-                }
-            }
-
-            // remove disabled filters
-            if (!removedFilters.isEmpty()) {
-                for (String removedName : removedFilters) {
-                    filters.removeIf((filter) -> removedName.equals(filter.getClass().getAnnotation(SpiMeta.class).name()));
-                }
-            }
-        }
-
-        // sort the filters
-        filters.sort(new ActivationComparator<>());
-        Collections.reverse(filters);
-        return filters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

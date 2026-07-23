@@ -15,18 +15,18 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.serialize;
 
 import com.weibo.api.motan.codec.Serialization;
-
 import java.io.IOException;
 
 /**
  * Created by zhanglei28 on 2017/5/9.
  */
 public class DeserializableObject {
+
     private Serialization serialization;
+
     private byte[] objBytes;
 
     public DeserializableObject(Serialization serialization, byte[] objBytes) {
@@ -35,14 +35,10 @@ public class DeserializableObject {
     }
 
     public <T> T deserialize(Class<T> clz) throws IOException {
-        return serialization.deserialize(objBytes, clz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object[] deserializeMulti(Class<?>[] paramTypes) throws IOException {
-        Object[] ret = null;
-        if (paramTypes != null && paramTypes.length > 0) {
-            ret = serialization.deserializeMulti(objBytes, paramTypes);
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

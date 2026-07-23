@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.exception;
 
 import java.io.Serializable;
@@ -23,10 +22,13 @@ import java.io.Serializable;
  * @version 创建时间：2013-5-30
  */
 public class MotanErrorMsg implements Serializable {
+
     private static final long serialVersionUID = 4909459500370103048L;
 
     private int status;
+
     private int errorcode;
+
     private String message;
 
     public MotanErrorMsg() {
@@ -39,15 +41,14 @@ public class MotanErrorMsg implements Serializable {
     }
 
     public int getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getErrorCode() {
-        return errorcode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

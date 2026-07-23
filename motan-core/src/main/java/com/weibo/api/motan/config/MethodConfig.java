@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.config;
 
 import com.weibo.api.motan.config.annotation.ConfigDesc;
@@ -24,64 +23,69 @@ public class MethodConfig extends AbstractConfig {
 
     // 方法名
     private String name;
+
     // 超时时间
     private Integer requestTimeout;
+
     // 失败重试次数（默认为0，不重试）
     private Integer retries;
+
     // 最大并发调用
     // TODO 暂未实现
     private Integer actives;
+
     // 参数类型（逗号分隔）
     private String argumentTypes;
+
     private Integer slowThreshold;
 
     @ConfigDesc(excluded = true)
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRequestTimeout() {
-        return requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestTimeout(Integer requestTimeout) {
-        this.requestTimeout = requestTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getRetries() {
-        return retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRetries(Integer retries) {
-        this.retries = retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getActives() {
-        return actives;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActives(Integer actives) {
-        this.actives = actives;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @ConfigDesc(excluded = true)
     public String getArgumentTypes() {
-        return argumentTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setArgumentTypes(String argumentTypes) {
-        this.argumentTypes = argumentTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getSlowThreshold() {
-        return slowThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSlowThreshold(Integer slowThreshold) {
-        this.slowThreshold = slowThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

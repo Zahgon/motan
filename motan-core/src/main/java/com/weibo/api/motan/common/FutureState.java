@@ -13,39 +13,44 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.common;
 
 /**
  * future task state
- * 
+ *
  * @author maijunsheng
  * @version 创建时间：2013-6-3
- * 
  */
 public enum FutureState {
-	/** the task is doing **/
-	DOING(0),
-	/** the task is done **/
-	DONE(1),
-	/** ths task is cancelled **/
-	CANCELLED(2);
 
-	public final int value;
+    /**
+     * the task is doing *
+     */
+    DOING(0),
+    /**
+     * the task is done *
+     */
+    DONE(1),
+    /**
+     * ths task is cancelled *
+     */
+    CANCELLED(2);
 
-	private FutureState(int value) {
-		this.value = value;
-	}
+    public final int value;
 
-	public boolean isCancelledState() {
-		return this == CANCELLED;
-	}
+    private FutureState(int value) {
+        this.value = value;
+    }
 
-	public boolean isDoneState() {
-		return this == DONE;
-	}
+    public boolean isCancelledState() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isDoingState() {
-		return this == DOING;
-	}
+    public boolean isDoneState() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isDoingState() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

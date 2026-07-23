@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.transport.netty;
 
 import com.weibo.api.motan.common.ChannelState;
@@ -29,7 +28,6 @@ import com.weibo.api.motan.util.LoggerUtil;
 import com.weibo.api.motan.util.MathUtil;
 import com.weibo.api.motan.util.MotanFrameworkUtil;
 import org.jboss.netty.channel.ChannelFuture;
-
 import java.net.InetSocketAddress;
 import java.util.concurrent.TimeUnit;
 
@@ -38,6 +36,7 @@ import java.util.concurrent.TimeUnit;
  * @version 创建时间：2013-5-31
  */
 public class NettyChannel implements com.weibo.api.motan.transport.Channel {
+
     private volatile ChannelState state = ChannelState.UNINIT;
 
     private NettyClient nettyClient;
@@ -45,6 +44,7 @@ public class NettyChannel implements com.weibo.api.motan.transport.Channel {
     private org.jboss.netty.channel.Channel channel = null;
 
     private InetSocketAddress remoteAddress;
+
     private InetSocketAddress localAddress = null;
 
     public NettyChannel(NettyClient nettyClient) {
@@ -54,164 +54,46 @@ public class NettyChannel implements com.weibo.api.motan.transport.Channel {
 
     @Override
     public Response request(Request request) throws TransportException {
-        int timeout = 0;
-        if (request.getAttachments().get(MotanConstants.M2_TIMEOUT) != null) { // timeout from request
-            timeout = MathUtil.parseInt(request.getAttachments().get(MotanConstants.M2_TIMEOUT), 0);
-        }
-        if (timeout == 0) { // timeout from url
-            timeout = nettyClient.getUrl().getMethodParameter(request.getMethodName(), request.getParamtersDesc(), URLParamType.requestTimeout.getName(), URLParamType.requestTimeout.getIntValue());
-        }
-        if (timeout <= 0) {
-            throw new MotanFrameworkException("NettyClient init Error: timeout(" + timeout + ") <= 0 is forbid.",
-                    MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-        }
-        ResponseFuture response = new DefaultResponseFuture(request, timeout, this.nettyClient.getUrl());
-        this.nettyClient.registerCallback(request.getRequestId(), response);
-
-        ChannelFuture writeFuture = this.channel.write(request);
-
-        boolean result = writeFuture.awaitUninterruptibly(timeout, TimeUnit.MILLISECONDS);
-
-        if (result && writeFuture.isSuccess()) {
-            MotanFrameworkUtil.logEvent(request, MotanConstants.TRACE_CSEND, System.currentTimeMillis());
-            response.addListener(future -> {
-                if (future.isSuccess() || (future.isDone() && ExceptionUtil.isBizException(future.getException()))) {
-                    // 成功的调用
-                    nettyClient.resetErrorCount();
-                } else {
-                    // 失败的调用
-                    nettyClient.incrErrorCount(future.getException());
-                }
-            });
-            return response;
-        }
-
-        writeFuture.cancel();
-        response = this.nettyClient.removeCallback(request.getRequestId());
-
-        if (response != null) {
-            response.cancel();
-        }
-
-        // 失败的调用
-        nettyClient.incrErrorCount(null);
-
-        if (writeFuture.getCause() != null) {
-            throw new MotanServiceException("NettyChannel send request to server Error: url="
-                    + nettyClient.getUrl().getUri() + " local=" + localAddress + " "
-                    + MotanFrameworkUtil.toString(request), writeFuture.getCause());
-        } else {
-            throw new MotanServiceException("NettyChannel send request to server Timeout: url="
-                    + nettyClient.getUrl().getUri() + " local=" + localAddress + " "
-                    + MotanFrameworkUtil.toString(request), false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean open() {
-        if (isAvailable()) {
-            LoggerUtil.warn("the channel already open, local: " + localAddress + " remote: " + remoteAddress + " url: "
-                    + nettyClient.getUrl().getUri());
-            return true;
-        }
-
-        ChannelFuture channelFuture = null;
-        try {
-            synchronized (this) {
-                channelFuture = nettyClient.getBootstrap().connect(
-                        new InetSocketAddress(nettyClient.getUrl().getHost(), nettyClient.getUrl().getPort()));
-
-                long start = System.currentTimeMillis();
-
-                int timeout = nettyClient.getUrl().getIntParameter(URLParamType.connectTimeout.getName(), URLParamType.connectTimeout.getIntValue());
-                if (timeout <= 0) {
-                    throw new MotanFrameworkException("NettyClient init Error: timeout(" + timeout + ") <= 0 is forbid.",
-                            MotanErrorMsgConstant.FRAMEWORK_INIT_ERROR);
-                }
-                // 不去依赖于connectTimeout
-                boolean result = channelFuture.awaitUninterruptibly(timeout, TimeUnit.MILLISECONDS);
-                boolean success = channelFuture.isSuccess();
-
-                if (result && success) {
-                    channel = channelFuture.getChannel();
-                    if (channel.getLocalAddress() != null && channel.getLocalAddress() instanceof InetSocketAddress) {
-                        localAddress = (InetSocketAddress) channel.getLocalAddress();
-                    }
-
-                    state = ChannelState.ALIVE;
-                    return true;
-                }
-
-                boolean connected = false;
-                if (channelFuture.getChannel() != null) {
-                    connected = channelFuture.getChannel().isConnected();
-                }
-
-                if (channelFuture.getCause() != null) {
-                    channelFuture.cancel();
-                    throw new MotanServiceException("NettyChannel failed to connect to server, url: "
-                            + nettyClient.getUrl().getUri() + ", result: " + result + ", success: " + success + ", connected: " + connected, channelFuture.getCause());
-                } else {
-                    channelFuture.cancel();
-                    throw new MotanServiceException("NettyChannel connect to server timeout url: "
-                            + nettyClient.getUrl().getUri() + ", cost: " + (System.currentTimeMillis() - start) + ", result: " + result + ", success: " + success + ", connected: " + connected, false);
-                }
-            }
-        } catch (MotanServiceException e) {
-            throw e;
-        } catch (Exception e) {
-            if (channelFuture != null) {
-                channelFuture.getChannel().close();
-            }
-            throw new MotanServiceException("NettyChannel failed to connect to server, url: "
-                    + nettyClient.getUrl().getUri(), e);
-        } finally {
-            if (!state.isAliveState()) {
-                nettyClient.incrErrorCount(2, false); // 为避免死锁，client错误计数方法需在同步块外调用。
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void close() {
-        close(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void close(int timeout) {
-        try {
-            state = ChannelState.CLOSE;
-
-            if (channel != null) {
-                channel.close();
-            }
-        } catch (Exception e) {
-            LoggerUtil.error("NettyChannel close Error: " + nettyClient.getUrl().getUri() + " local=" + localAddress, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getLocalAddress() {
-        return localAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getRemoteAddress() {
-        return remoteAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() {
-        return state.isCloseState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAvailable() {
-        return state.isAliveState() && channel != null && channel.isConnected();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getUrl() {
-        return nettyClient.getUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

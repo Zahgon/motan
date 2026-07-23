@@ -15,7 +15,6 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.transport.netty.admin;
 
 import com.weibo.api.motan.admin.AbstractAdminServer;
@@ -37,14 +36,12 @@ import org.jboss.netty.buffer.DynamicChannelBuffer;
 import org.jboss.netty.channel.*;
 import org.jboss.netty.channel.socket.nio.NioServerSocketChannelFactory;
 import org.jboss.netty.handler.codec.http.*;
-
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
-
 import static org.jboss.netty.handler.codec.http.HttpResponseStatus.OK;
 import static org.jboss.netty.handler.codec.http.HttpResponseStatus.SERVICE_UNAVAILABLE;
 import static org.jboss.netty.handler.codec.http.HttpVersion.HTTP_1_1;
@@ -54,11 +51,13 @@ import static org.jboss.netty.handler.codec.http.HttpVersion.HTTP_1_1;
  * @date 2023/11/29.
  */
 public class AdminHttpServer extends AbstractAdminServer {
-    private final static ChannelFactory channelFactory = new NioServerSocketChannelFactory(
-            Executors.newCachedThreadPool(new DefaultThreadFactory("AdminHttpServerBoss", true)),
-            Executors.newCachedThreadPool(new DefaultThreadFactory("AdminHttpServerWorker", true)));
+
+    private final static ChannelFactory channelFactory = new NioServerSocketChannelFactory(Executors.newCachedThreadPool(new DefaultThreadFactory("AdminHttpServerBoss", true)), Executors.newCachedThreadPool(new DefaultThreadFactory("AdminHttpServerWorker", true)));
+
     private StandardThreadExecutor standardThreadExecutor = null;
+
     private Channel serverChannel;
+
     private volatile ChannelState state = ChannelState.UNINIT;
 
     public AdminHttpServer(URL url, AdminHandler adminHandler) {
@@ -68,45 +67,7 @@ public class AdminHttpServer extends AbstractAdminServer {
 
     @Override
     public boolean open() {
-        if (state.isAliveState()) {
-            return true;
-        }
-        final int maxContentLength = url.getIntParameter(URLParamType.maxContentLength.getName(),
-                URLParamType.maxContentLength.getIntValue());
-        standardThreadExecutor = (standardThreadExecutor != null && !standardThreadExecutor.isShutdown()) ? standardThreadExecutor
-                : new StandardThreadExecutor(5, 50, 500,
-                new DefaultThreadFactory("AdminHttpServer-" + url.getServerPortStr(), true));
-        standardThreadExecutor.prestartAllCoreThreads();
-        ServerBootstrap bootstrap = new ServerBootstrap(channelFactory);
-        bootstrap.setPipelineFactory(() -> {
-            ChannelPipeline pipeline = Channels.pipeline();
-            pipeline.addLast("decoder", new HttpRequestDecoder(4096, 8192, maxContentLength));
-            pipeline.addLast("encoder", new HttpResponseEncoder());
-            pipeline.addLast("nettyChannelHandler", new SimpleChannelUpstreamHandler() {
-                @Override
-                public void messageReceived(ChannelHandlerContext ctx, MessageEvent event) {
-                    try {
-                        standardThreadExecutor.execute(() -> processHttpRequest(event));
-                    } catch (Exception e) {
-                        LoggerUtil.error("AdminHttpServer request is rejected by threadPool!", e);
-                        sendResponse(event.getChannel(), buildErrorResponse(AdminUtil.toJsonErrorMessage("request is rejected by thread pool")));
-                    }
-                }
-            });
-            return pipeline;
-        });
-        try {
-            serverChannel = bootstrap.bind(new InetSocketAddress(url.getPort()));
-            if (url.getPort() == 0) {
-                url.setPort(((InetSocketAddress) serverChannel.getLocalAddress()).getPort());
-            }
-            state = ChannelState.ALIVE;
-            LoggerUtil.info("AdminHttpServer Open: url=" + url);
-            return true;
-        } catch (Exception e) {
-            LoggerUtil.error("AdminHttpServer Open fail: url=" + url, e);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void processHttpRequest(MessageEvent event) {
@@ -124,41 +85,11 @@ public class AdminHttpServer extends AbstractAdminServer {
     }
 
     Request convertRequest(HttpRequest httpRequest) {
-        DefaultRequest request = new DefaultRequest();
-        Map<String, String> params = new ConcurrentHashMap<>();
-
-        // decode path and query params
-        QueryStringDecoder decoder = new QueryStringDecoder(httpRequest.getUri());
-        for (Map.Entry<String, List<String>> entry : decoder.getParameters().entrySet()) {
-            params.put(entry.getKey(), entry.getValue().get(0));
-        }
-        request.setMethodName(decoder.getPath());
-
-        // decode post form params
-        decoder = new QueryStringDecoder("?" + httpRequest.getContent().toString(StandardCharsets.UTF_8));
-        for (Map.Entry<String, List<String>> entry : decoder.getParameters().entrySet()) {
-            params.put(entry.getKey(), entry.getValue().get(0));
-        }
-        request.setArguments(new Object[]{params});
-
-        // add headers to attachments
-        for (Map.Entry<String, String> entry : httpRequest.getHeaders()) {
-            request.setAttachment(entry.getKey(), entry.getValue());
-        }
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     HttpResponse convertHttpResponse(Response response) {
-        if (response.getException() != null) {
-            String errMsg;
-            if (response.getException() instanceof MotanAbstractException) {
-                errMsg = ((MotanAbstractException) response.getException()).getOriginMessage();
-            } else {
-                errMsg = response.getException().getMessage();
-            }
-            return buildErrorResponse(errMsg);
-        }
-        return buildOkResponse(response.getValue().toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private HttpResponse buildErrorResponse(String errorMessage) {
@@ -191,18 +122,6 @@ public class AdminHttpServer extends AbstractAdminServer {
 
     @Override
     public void close() {
-        if (state.isCloseState()) {
-            return;
-        }
-        if (serverChannel != null) {
-            serverChannel.close();
-            serverChannel = null;
-        }
-        if (standardThreadExecutor != null) {
-            standardThreadExecutor.shutdownNow();
-            standardThreadExecutor = null;
-        }
-        state = ChannelState.CLOSE;
-        LoggerUtil.info("AdminHttpServer close Success: url={}", url.getUri());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

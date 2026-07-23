@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.support;
 
 import com.weibo.api.motan.common.MotanConstants;
@@ -23,7 +22,6 @@ import com.weibo.api.motan.registry.Registry;
 import com.weibo.api.motan.rpc.URL;
 
 /**
- * 
  * 类说明
  *
  * @author fishermen
@@ -34,8 +32,6 @@ public class LocalRegistryFactory extends AbstractRegistryFactory {
 
     @Override
     protected Registry createRegistry(URL url) {
-        return ExtensionLoader.getExtensionLoader(Registry.class).getExtension(MotanConstants.REGISTRY_PROTOCOL_LOCAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

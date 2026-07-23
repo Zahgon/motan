@@ -13,13 +13,11 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.util;
 
 import com.weibo.api.motan.common.MotanConstants;
 import com.weibo.api.motan.common.URLParamType;
 import com.weibo.api.motan.rpc.URL;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,54 +29,26 @@ import java.util.Map;
  * @author fishermen
  * @version V1.0 created at: 2013-5-28
  */
-
 public class UrlUtils {
 
-
     public static List<URL> parseURLs(String address, Map<String, String> defaults) {
-        if (address == null || address.length() == 0) {
-            return null;
-        }
-        String[] addresses = MotanConstants.REGISTRY_SPLIT_PATTERN.split(address);
-        if (addresses == null || addresses.length == 0) {
-            return null; // here won't be empty
-        }
-        List<URL> registries = new ArrayList<URL>();
-        for (String addr : addresses) {
-            registries.add(parseURL(addr, defaults));
-        }
-        return registries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public static Map<String, String> parseQueryParams(String rawRefer) {
-        Map<String, String> map = new HashMap<>();
-        String refer = StringTools.urlDecode(rawRefer);
-        String[] kvs = MotanConstants.QUERY_PARAM_PATTERN.split(refer);
-        for (String kv : kvs) {
-            if (kv != null && kv.contains(MotanConstants.EQUAL_SIGN_SEPERATOR)) {
-                String[] kvArr = MotanConstants.EQUAL_SIGN_PATTERN.split(kv);
-                if (kvArr.length == 2) {
-                    map.put(kvArr[0].trim(), kvArr[1].trim());
-                }
-            }
-        }
-        return map;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static URL parseURL(String address, Map<String, String> defaults) {
         if (address == null || address.length() == 0) {
             return null;
         }
-
         String[] addresses = MotanConstants.COMMA_SPLIT_PATTERN.split(address);
         String url = addresses[0];
-
         String defaultProtocol = defaults == null ? null : defaults.get("protocol");
         if (defaultProtocol == null || defaultProtocol.length() == 0) {
             defaultProtocol = URLParamType.protocol.getValue();
         }
-
         int defaultPort = StringTools.parseInteger(defaults == null ? null : defaults.get("port"));
         String defaultPath = defaults == null ? null : defaults.get("path");
         Map<String, String> defaultParameters = defaults == null ? null : new HashMap<String, String>(defaults);
@@ -100,7 +70,6 @@ public class UrlUtils {
             changed = true;
             protocol = defaultProtocol;
         }
-
         if (port <= 0) {
             if (defaultPort > 0) {
                 changed = true;
@@ -136,28 +105,10 @@ public class UrlUtils {
     }
 
     public static String urlsToString(List<URL> urls) {
-        StringBuilder sb = new StringBuilder(128);
-        if (!CollectionUtil.isEmpty(urls)) {
-            for (URL url : urls) {
-                sb.append(StringTools.urlEncode(url.toFullStr())).append(MotanConstants.COMMA_SEPARATOR);
-            }
-            if (sb.length() > 0) {
-                sb.deleteCharAt(sb.length() - 1);
-                return sb.toString();
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<URL> stringToURLs(String urlsStr) {
-        String[] urls = MotanConstants.COMMA_SPLIT_PATTERN.split(urlsStr);
-        List<URL> result = new ArrayList<>();
-        for (String u : urls) {
-            URL url = URL.valueOf(StringTools.urlDecode(u));
-            if (url != null) {
-                result.add(url);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

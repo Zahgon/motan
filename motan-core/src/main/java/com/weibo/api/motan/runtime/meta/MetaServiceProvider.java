@@ -15,12 +15,10 @@
  *     limitations under the License.
  *
  */
-
 package com.weibo.api.motan.runtime.meta;
 
 import com.weibo.api.motan.rpc.*;
 import com.weibo.api.motan.runtime.GlobalRuntime;
-
 import java.lang.reflect.Method;
 
 /**
@@ -30,6 +28,7 @@ import java.lang.reflect.Method;
  * @date 2024/3/13.
  */
 public class MetaServiceProvider implements Provider<MetaService> {
+
     // singleton
     private static final MetaServiceProvider instance = new MetaServiceProvider();
 
@@ -37,51 +36,51 @@ public class MetaServiceProvider implements Provider<MetaService> {
     }
 
     public static MetaServiceProvider getInstance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response call(Request request) {
-        DefaultResponse response = new DefaultResponse();
-        response.setValue(GlobalRuntime.getDynamicMeta());
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void init() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAvailable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String desc() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public URL getUrl() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<MetaService> getInterface() {
-        return MetaService.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Method lookupMethod(String methodName, String methodDesc) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MetaService getImpl() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

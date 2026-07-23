@@ -13,27 +13,23 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.cluster.ha;
 
 import com.weibo.api.motan.cluster.HaStrategy;
 import com.weibo.api.motan.rpc.URL;
 
 /**
- * 
  * Abstract ha strategy.
  *
  * @author fishermen
  * @version V1.0 created at: 2013-5-22
  */
-
 public abstract class AbstractHaStrategy<T> implements HaStrategy<T> {
 
     protected URL url;
 
     @Override
     public void setUrl(URL url) {
-        this.url = url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

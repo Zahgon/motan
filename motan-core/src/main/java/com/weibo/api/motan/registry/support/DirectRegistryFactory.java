@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.registry.support;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -28,8 +27,6 @@ public class DirectRegistryFactory extends AbstractRegistryFactory {
 
     @Override
     protected Registry createRegistry(URL url) {
-        return new DirectRegistry(url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

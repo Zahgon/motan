@@ -13,7 +13,6 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
 package com.weibo.api.motan.serialize;
 
 import com.weibo.api.motan.core.extension.SpiMeta;
@@ -27,6 +26,6 @@ public class GrpcPbJsonSerialization extends GrpcPbSerialization {
 
     @Override
     public int getSerializationNumber() {
-        return 7;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
